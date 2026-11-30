@@ -1,0 +1,14 @@
+[project]
+name = "bfcl-sglang-server"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = ["sglang==0.5.23", "cuda-toolkit[cccl,crt,nvcc,nvvm]==13.0.3.0"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+prerelease = "allow"
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"
+default = true

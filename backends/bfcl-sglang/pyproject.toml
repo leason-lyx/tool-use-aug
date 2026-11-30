@@ -1,0 +1,18 @@
+[project]
+name = "bfcl-upstream-sglang-server"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = ["bfcl-eval[oss-eval-sglang]==2026.3.23"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+build-constraint-dependencies = ["torch==2.7.1"]
+
+# FlashInfer 0.2 embeds the build environment's torch ABI in its wheel metadata.
+[tool.uv.extra-build-dependencies]
+flashinfer-python = ["torch==2.7.1", "ninja"]
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"
+default = true

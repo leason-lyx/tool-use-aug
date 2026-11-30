@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+model_checkpoints/
+runs/
+backends/.cuda-compat/
+traceboard/.cache/
+traceboard/web/node_modules/
+traceboard/web/dist/
