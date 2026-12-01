@@ -1,0 +1,29 @@
+Scored cases: 4906 including prerequisites: 5017
+Traceback (most recent call last):
+  File "/home/lijishuo/tool-use-aug/scripts/run_extended_eval.py", line 151, in <module>
+    main()
+  File "/home/lijishuo/tool-use-aug/scripts/run_extended_eval.py", line 103, in main
+    sock.bind(('127.0.0.1',args.port))
+OSError: [Errno 98] Address already in use
+Scored cases: 4906 including prerequisites: 5017
+irrelevance: 240 responses
+live_irrelevance: 884 responses
+live_multiple: 1053 responses
+live_parallel: 16 responses
+live_parallel_multiple: 24 responses
+live_relevance: 16 responses
+live_simple: 258 responses
+memory_kv: 155 responses
+memory_rec_sum: 155 responses
+memory_vector: 155 responses
+multi_turn_base: 200 responses
+multi_turn_long_context: 200 responses
+multi_turn_miss_func: 200 responses
+multi_turn_miss_param: 200 responses
+multiple: 200 responses
+parallel: 200 responses
+parallel_multiple: 200 responses
+simple_java: 100 responses
+simple_javascript: 50 responses
+simple_python: 400 responses
+Recorded inference errors: 35 (context_length_exceeded: 31, malformed_tool_call: 4)

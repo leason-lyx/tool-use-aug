@@ -1,0 +1,363 @@
+[
+  {
+    "id": "multiple_124",
+    "category": "multiple",
+    "before": {
+      "id": "multiple_124",
+      "result": "The probability of drawing a king from a well-shuffled standard deck of 52 cards is calculated by dividing the number of kings by the total number of cards. There are 4 kings in a standard deck of 52 cards.\n\nSo, the probability is:\n\n$$\n\\frac{4}{52} = \\frac{1}{13}\n$$\n\nThe probability is approximately 0.0769 or 7.69%.",
+      "input_token_count": 486,
+      "output_token_count": 94,
+      "latency": 3.6154932975769043,
+      "hit_token_limit": false,
+      "category": "multiple",
+      "correct": false,
+      "error_type": "multiple_function_checker:wrong_count"
+    },
+    "after": {
+      "id": "multiple_124",
+      "result": "<tool_call>\n{\"name\": \"probabilities.calculate_single\", \"arguments\": {\"total_outcomes\": 52, \"event_outcomes\": 4}}\n</tool_call>",
+      "input_token_count": 486,
+      "output_token_count": 33,
+      "latency": 3.8531129360198975,
+      "hit_token_limit": false,
+      "category": "multiple",
+      "correct": true,
+      "error_type": null
+    },
+    "question": [
+      [
+        {
+          "role": "user",
+          "content": "What's the probability of drawing a king from a well shuffled standard deck of 52 cards?"
+        }
+      ]
+    ],
+    "functions": [
+      {
+        "name": "math.power",
+        "description": "Calculate the power of one number raised to another.",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "base": {
+              "type": "float",
+              "description": "The base number."
+            },
+            "exponent": {
+              "type": "float",
+              "description": "The exponent."
+            },
+            "mod": {
+              "type": "integer",
+              "description": "The modulus. Default is None. Calculates pow(base, exponent) % mod when provided."
+            }
+          },
+          "required": [
+            "base",
+            "exponent"
+          ]
+        }
+      },
+      {
+        "name": "probabilities.calculate_single",
+        "description": "Calculate the probability of an event.",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "total_outcomes": {
+              "type": "integer",
+              "description": "The total number of outcomes."
+            },
+            "event_outcomes": {
+              "type": "integer",
+              "description": "The number of outcomes where the event occurs."
+            },
+            "round": {
+              "type": "integer",
+              "description": "Round the answer to a specified number of decimal places. Defaults to 2."
+            }
+          },
+          "required": [
+            "total_outcomes",
+            "event_outcomes"
+          ]
+        }
+      },
+      {
+        "name": "fetch_DNA_sequence",
+        "description": "Retrieve the sequence of a DNA molecule with the given id from a public database.",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "DNA_id": {
+              "type": "string",
+              "description": "Unique ID of the DNA molecule in the database."
+            },
+            "format": {
+              "type": "string",
+              "description": "Optional parameter to get sequence in specific format (default to 'fasta')."
+            },
+            "upstream": {
+              "type": "integer",
+              "description": "Optional parameter to include certain number of base pairs upstream the DNA sequence (default to 0)."
+            }
+          },
+          "required": [
+            "DNA_id"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "parallel_multiple_103",
+    "category": "parallel_multiple",
+    "before": {
+      "id": "parallel_multiple_103",
+      "result": "<tool_call>\n{\"name\": \"lawyer.search\", \"arguments\": {\"location\": \"New York, NY\", \"expertise\": \"Divorce\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"lawyer.search\", \"arguments\": {\"location\": \"Los Angeles, CA\", \"expertise\": \"Criminal\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"doctor.search\", \"arguments\": {\"location\": \"Chicago, IL\", \"specialization\": \"Cardiology\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"doctor.search\", \"arguments\": {\"location\": \"Houston, TX\", \"specialization\": \"Orthopedics\"}}",
+      "input_token_count": 360,
+      "output_token_count": 124,
+      "latency": 4.683135509490967,
+      "hit_token_limit": false,
+      "category": "parallel_multiple",
+      "correct": false,
+      "error_type": "parallel_function_checker_no_order:wrong_count"
+    },
+    "after": {
+      "id": "parallel_multiple_103",
+      "result": "<tool_call>\n{\"name\": \"lawyer.search\", \"arguments\": {\"location\": \"New York, NY\", \"expertise\": \"Divorce\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"lawyer.search\", \"arguments\": {\"location\": \"Los Angeles, CA\", \"expertise\": \"Criminal\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"doctor.search\", \"arguments\": {\"location\": \"Chicago, IL\", \"specialization\": \"Cardiology\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"doctor.search\", \"arguments\": {\"location\": \"Houston, TX\", \"specialization\": \"Orthopedics\"}}\n</tool_call>",
+      "input_token_count": 360,
+      "output_token_count": 125,
+      "latency": 4.502622604370117,
+      "hit_token_limit": false,
+      "category": "parallel_multiple",
+      "correct": true,
+      "error_type": null
+    },
+    "question": [
+      [
+        {
+          "role": "user",
+          "content": "\"Can you help me find a divorce lawyer in New York, NY and then a criminal lawyer in Los Angeles, CA? After that, I need to find a cardiologist in Chicago, IL and an orthopedic doctor in Houston, TX.\""
+        }
+      ]
+    ],
+    "functions": [
+      {
+        "name": "lawyer.search",
+        "description": "Search for a lawyer based on area of expertise and location",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. Los Angeles, CA"
+            },
+            "expertise": {
+              "type": "string",
+              "description": "Area of legal expertise. For example, 'Divorce', 'Criminal', 'Business'."
+            }
+          },
+          "required": [
+            "location",
+            "expertise"
+          ]
+        }
+      },
+      {
+        "name": "doctor.search",
+        "description": "Search for a doctor based on area of expertise and location",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. Los Angeles, CA"
+            },
+            "specialization": {
+              "type": "string",
+              "description": "Medical specialization. For example, 'Cardiology', 'Orthopedics', 'Gynecology'."
+            }
+          },
+          "required": [
+            "location",
+            "specialization"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "irrelevance_10",
+    "category": "irrelevance",
+    "before": {
+      "id": "irrelevance_10",
+      "result": "The derivative of the function $2x$ is $2$. At the point $1$, the value of the derivative is $2$.",
+      "input_token_count": 245,
+      "output_token_count": 29,
+      "latency": 1.0037994384765625,
+      "hit_token_limit": false,
+      "category": "irrelevance",
+      "correct": true,
+      "error_type": null
+    },
+    "after": {
+      "id": "irrelevance_10",
+      "result": "<tool_call>\n{\"name\": \"calculus.compute_derivative\", \"arguments\": {\"function\": \"2x\", \"point\": 1}}\n</tool_call>",
+      "input_token_count": 245,
+      "output_token_count": 29,
+      "latency": 1.8905272483825684,
+      "hit_token_limit": false,
+      "category": "irrelevance",
+      "correct": false,
+      "error_type": "irrelevance_error:decoder_success"
+    },
+    "question": [
+      [
+        {
+          "role": "user",
+          "content": "Compute the derivative of the function '2x' within the at 1."
+        }
+      ]
+    ],
+    "functions": [
+      {
+        "name": "calculus.compute_definite_integral",
+        "description": "Compute the definite integral of a function within a given interval.",
+        "parameters": {
+          "type": "dict",
+          "properties": {
+            "function": {
+              "type": "string",
+              "description": "The function to be integrated."
+            },
+            "interval": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "The interval within which the definite integral needs to be computed."
+            },
+            "num_of_partitions": {
+              "type": "integer",
+              "description": "The number of partitions for approximation. Default is 1000."
+            }
+          },
+          "required": [
+            "function",
+            "interval"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "live_irrelevance_171-25-0",
+    "category": "live_irrelevance",
+    "before": {
+      "id": "live_irrelevance_171-25-0",
+      "result": "I'll add a todo item for \"Go for shopping at 9 pm\" with a default priority of \"medium\" and no due date.",
+      "input_token_count": 490,
+      "output_token_count": 30,
+      "latency": 4.062925100326538,
+      "hit_token_limit": false,
+      "category": "live_irrelevance",
+      "correct": true,
+      "error_type": null
+    },
+    "after": {
+      "id": "live_irrelevance_171-25-0",
+      "result": "<tool_call>\n{\"name\": \"todo.add\", \"arguments\": {\"content\": \"Go for shopping\", \"priority\": \"medium\", \"due_date\": \"2023-12-31\", \"completed\": false}}\n</tool_call>",
+      "input_token_count": 490,
+      "output_token_count": 49,
+      "latency": 7.131780385971069,
+      "hit_token_limit": false,
+      "category": "live_irrelevance",
+      "correct": false,
+      "error_type": "irrelevance_error:decoder_success"
+    },
+    "question": [
+      [
+        {
+          "role": "user",
+          "content": "Go for shopping at 9 pm"
+        }
+      ]
+    ],
+    "functions": [
+      {
+        "name": "todo.add",
+        "description": "Creates a new todo entry in the list with the provided content.",
+        "parameters": {
+          "type": "dict",
+          "required": [
+            "content"
+          ],
+          "properties": {
+            "content": {
+              "type": "string",
+              "description": "The text content of the todo item to be added."
+            },
+            "priority": {
+              "type": "string",
+              "description": "The priority level of the todo item.",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "default": "medium"
+            },
+            "due_date": {
+              "type": "string",
+              "description": "The due date for the todo item in the format 'YYYY-MM-DD', such as '2023-12-31'.",
+              "default": null
+            },
+            "completed": {
+              "type": "boolean",
+              "description": "Flag indicating whether the todo item is completed.",
+              "default": false
+            }
+          }
+        }
+      },
+      {
+        "name": "todo_delete",
+        "description": "Deletes a to-do item from the list based on the specified content.",
+        "parameters": {
+          "type": "dict",
+          "required": [
+            "content"
+          ],
+          "properties": {
+            "content": {
+              "type": "string",
+              "description": "The specific content of the to-do item to be identified and removed from the list."
+            }
+          }
+        }
+      },
+      {
+        "name": "todo.update",
+        "description": "Update a specific to-do item identified by its old content with new content in the to-do list.",
+        "parameters": {
+          "type": "dict",
+          "required": [
+            "old_content",
+            "new_content"
+          ],
+          "properties": {
+            "old_content": {
+              "type": "string",
+              "description": "The original content of the to-do item that needs to be updated. This is used to find and identify the specific item in the to-do list."
+            },
+            "new_content": {
+              "type": "string",
+              "description": "The new content that will replace the old content of the identified to-do item."
+            }
+          }
+        }
+      }
+    ]
+  }
+]

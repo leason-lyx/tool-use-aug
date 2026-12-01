@@ -1,4 +1,9 @@
 .venv/
+.venv-sft/
+.venv-infer/
+.venv-report/
+.venv-download/
+data/
 __pycache__/
 .env
 model_checkpoints/
@@ -7,3 +12,10 @@ backends/.cuda-compat/
 traceboard/.cache/
 traceboard/web/node_modules/
 traceboard/web/dist/
+artifacts/**/*.pid
+artifacts/*.pid
+artifacts/**/paired_cases.jsonl
+artifacts/extended_single_scores_base/
+artifacts/extended_single_scores_sft/
+artifacts/format_original_parser_score/
+reports/preview/

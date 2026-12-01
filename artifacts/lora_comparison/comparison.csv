@@ -1,0 +1,10 @@
+category,n,baseline_correct,sft_correct,baseline_accuracy,sft_accuracy,delta_pp,wrong_to_right,right_to_wrong,paired_bootstrap_95ci_pp
+simple_python,100,93,93,0.93,0.93,0.0,1,1,"[-3.0, 3.0]"
+multiple,100,92,96,0.92,0.96,4.0,4,0,"[1.0, 8.0]"
+parallel,100,84,83,0.84,0.83,-1.0,2,3,"[-5.0, 3.0]"
+parallel_multiple,100,74,83,0.74,0.83,9.0,11,2,"[2.0, 16.0]"
+irrelevance,100,87,70,0.87,0.7,-17.0,0,17,"[-25.0, -10.0]"
+live_simple,100,66,75,0.66,0.75,9.0,12,3,"[2.0, 17.0]"
+live_multiple,100,57,63,0.57,0.63,6.0,13,7,"[-3.0, 15.0]"
+live_irrelevance,100,81,70,0.81,0.7,-11.0,2,13,"[-19.0, -4.0]"
+live_relevance,16,13,14,0.8125,0.875,6.25,2,1,"[-12.5, 25.0]"

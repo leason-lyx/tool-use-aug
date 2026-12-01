@@ -1,0 +1,240 @@
+Loading model to GPU
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 61.33it/s]
+Model ready
+Generating batch 0, input shape (8, 186)
+8/816 elapsed=3.5s batch=3.5s
+Generating batch 8, input shape (8, 199)
+16/816 elapsed=4.4s batch=0.9s
+Generating batch 16, input shape (8, 205)
+24/816 elapsed=6.3s batch=1.9s
+Generating batch 24, input shape (8, 209)
+32/816 elapsed=8.0s batch=1.7s
+Generating batch 32, input shape (8, 214)
+40/816 elapsed=11.2s batch=3.2s
+Generating batch 40, input shape (8, 217)
+48/816 elapsed=12.5s batch=1.3s
+Generating batch 48, input shape (8, 220)
+56/816 elapsed=14.1s batch=1.6s
+Generating batch 56, input shape (8, 223)
+64/816 elapsed=17.3s batch=3.3s
+Generating batch 64, input shape (8, 225)
+72/816 elapsed=19.3s batch=1.9s
+Generating batch 72, input shape (8, 227)
+80/816 elapsed=20.8s batch=1.5s
+Generating batch 80, input shape (8, 229)
+88/816 elapsed=23.0s batch=2.2s
+Generating batch 88, input shape (8, 230)
+96/816 elapsed=26.3s batch=3.2s
+Generating batch 96, input shape (8, 234)
+104/816 elapsed=28.4s batch=2.1s
+Generating batch 104, input shape (8, 235)
+112/816 elapsed=30.7s batch=2.3s
+Generating batch 112, input shape (8, 237)
+120/816 elapsed=35.5s batch=4.8s
+Generating batch 120, input shape (8, 238)
+128/816 elapsed=39.4s batch=3.9s
+Generating batch 128, input shape (8, 239)
+136/816 elapsed=41.3s batch=1.9s
+Generating batch 136, input shape (8, 241)
+144/816 elapsed=44.1s batch=2.8s
+Generating batch 144, input shape (8, 243)
+152/816 elapsed=46.9s batch=2.7s
+Generating batch 152, input shape (8, 244)
+160/816 elapsed=49.5s batch=2.6s
+Generating batch 160, input shape (8, 245)
+168/816 elapsed=51.4s batch=1.9s
+Generating batch 168, input shape (8, 246)
+176/816 elapsed=57.2s batch=5.8s
+Generating batch 176, input shape (8, 249)
+184/816 elapsed=62.3s batch=5.1s
+Generating batch 184, input shape (8, 251)
+192/816 elapsed=64.8s batch=2.5s
+Generating batch 192, input shape (8, 252)
+200/816 elapsed=68.1s batch=3.3s
+Generating batch 200, input shape (8, 254)
+208/816 elapsed=71.1s batch=2.9s
+Generating batch 208, input shape (8, 255)
+216/816 elapsed=74.7s batch=3.6s
+Generating batch 216, input shape (8, 257)
+224/816 elapsed=76.6s batch=1.9s
+Generating batch 224, input shape (8, 259)
+232/816 elapsed=79.7s batch=3.1s
+Generating batch 232, input shape (8, 260)
+240/816 elapsed=82.9s batch=3.2s
+Generating batch 240, input shape (8, 263)
+248/816 elapsed=85.9s batch=3.0s
+Generating batch 248, input shape (8, 266)
+256/816 elapsed=89.3s batch=3.3s
+Generating batch 256, input shape (8, 269)
+264/816 elapsed=90.7s batch=1.4s
+Generating batch 264, input shape (8, 271)
+272/816 elapsed=92.1s batch=1.4s
+Generating batch 272, input shape (8, 274)
+280/816 elapsed=95.1s batch=3.0s
+Generating batch 280, input shape (8, 276)
+288/816 elapsed=98.4s batch=3.3s
+Generating batch 288, input shape (8, 279)
+296/816 elapsed=102.2s batch=3.8s
+Generating batch 296, input shape (8, 282)
+304/816 elapsed=105.8s batch=3.6s
+Generating batch 304, input shape (8, 286)
+312/816 elapsed=109.4s batch=3.6s
+Generating batch 312, input shape (8, 289)
+320/816 elapsed=115.1s batch=5.7s
+Generating batch 320, input shape (8, 295)
+328/816 elapsed=117.6s batch=2.5s
+Generating batch 328, input shape (8, 298)
+336/816 elapsed=122.7s batch=5.1s
+Generating batch 336, input shape (8, 301)
+344/816 elapsed=126.4s batch=3.8s
+Generating batch 344, input shape (8, 305)
+352/816 elapsed=131.5s batch=5.0s
+Generating batch 352, input shape (8, 310)
+360/816 elapsed=136.3s batch=4.8s
+Generating batch 360, input shape (8, 317)
+368/816 elapsed=142.9s batch=6.6s
+Generating batch 368, input shape (8, 322)
+376/816 elapsed=147.7s batch=4.8s
+Generating batch 376, input shape (8, 328)
+384/816 elapsed=151.2s batch=3.5s
+Generating batch 384, input shape (8, 338)
+392/816 elapsed=154.5s batch=3.2s
+Generating batch 392, input shape (8, 347)
+400/816 elapsed=157.2s batch=2.8s
+Generating batch 400, input shape (8, 353)
+408/816 elapsed=160.7s batch=3.5s
+Generating batch 408, input shape (8, 357)
+416/816 elapsed=164.5s batch=3.8s
+Generating batch 416, input shape (8, 361)
+424/816 elapsed=169.0s batch=4.5s
+Generating batch 424, input shape (8, 367)
+432/816 elapsed=171.9s batch=2.9s
+Generating batch 432, input shape (8, 372)
+440/816 elapsed=175.8s batch=3.9s
+Generating batch 440, input shape (8, 380)
+448/816 elapsed=179.7s batch=3.9s
+Generating batch 448, input shape (8, 384)
+456/816 elapsed=187.1s batch=7.3s
+Generating batch 456, input shape (8, 387)
+464/816 elapsed=193.3s batch=6.3s
+Generating batch 464, input shape (8, 396)
+472/816 elapsed=202.4s batch=9.0s
+Generating batch 472, input shape (8, 404)
+480/816 elapsed=208.5s batch=6.2s
+Generating batch 480, input shape (8, 414)
+488/816 elapsed=212.7s batch=4.1s
+Generating batch 488, input shape (8, 424)
+496/816 elapsed=217.3s batch=4.6s
+Generating batch 496, input shape (8, 431)
+504/816 elapsed=223.1s batch=5.8s
+Generating batch 504, input shape (8, 440)
+512/816 elapsed=226.7s batch=3.7s
+Generating batch 512, input shape (8, 450)
+520/816 elapsed=230.2s batch=3.4s
+Generating batch 520, input shape (8, 463)
+528/816 elapsed=234.4s batch=4.2s
+Generating batch 528, input shape (8, 470)
+536/816 elapsed=238.1s batch=3.7s
+Generating batch 536, input shape (8, 476)
+544/816 elapsed=241.8s batch=3.7s
+Generating batch 544, input shape (8, 480)
+552/816 elapsed=246.1s batch=4.2s
+Generating batch 552, input shape (8, 486)
+560/816 elapsed=249.9s batch=3.9s
+Generating batch 560, input shape (8, 497)
+568/816 elapsed=257.1s batch=7.1s
+Generating batch 568, input shape (8, 510)
+576/816 elapsed=263.5s batch=6.4s
+Generating batch 576, input shape (8, 525)
+584/816 elapsed=272.1s batch=8.6s
+Generating batch 584, input shape (8, 546)
+592/816 elapsed=280.1s batch=7.9s
+Generating batch 592, input shape (8, 556)
+600/816 elapsed=288.2s batch=8.1s
+Generating batch 600, input shape (8, 568)
+608/816 elapsed=296.2s batch=8.0s
+Generating batch 608, input shape (8, 583)
+616/816 elapsed=301.7s batch=5.5s
+Generating batch 616, input shape (8, 595)
+624/816 elapsed=305.6s batch=3.9s
+Generating batch 624, input shape (8, 611)
+632/816 elapsed=310.9s batch=5.3s
+Generating batch 632, input shape (8, 619)
+640/816 elapsed=314.6s batch=3.6s
+Generating batch 640, input shape (8, 648)
+648/816 elapsed=318.3s batch=3.7s
+Generating batch 648, input shape (8, 672)
+656/816 elapsed=322.1s batch=3.8s
+Generating batch 656, input shape (8, 697)
+664/816 elapsed=327.8s batch=5.6s
+Generating batch 664, input shape (8, 740)
+672/816 elapsed=337.0s batch=9.2s
+Generating batch 672, input shape (8, 763)
+680/816 elapsed=345.4s batch=8.4s
+Generating batch 680, input shape (8, 778)
+688/816 elapsed=353.0s batch=7.5s
+Generating batch 688, input shape (8, 795)
+696/816 elapsed=369.0s batch=16.0s
+Generating batch 696, input shape (8, 823)
+704/816 elapsed=386.6s batch=17.6s
+Generating batch 704, input shape (8, 848)
+712/816 elapsed=389.0s batch=2.4s
+Generating batch 712, input shape (8, 895)
+720/816 elapsed=390.7s batch=1.7s
+Generating batch 720, input shape (8, 929)
+728/816 elapsed=395.7s batch=5.0s
+Generating batch 728, input shape (8, 950)
+736/816 elapsed=397.8s batch=2.0s
+Generating batch 736, input shape (8, 1062)
+744/816 elapsed=399.9s batch=2.1s
+Generating batch 744, input shape (8, 1132)
+752/816 elapsed=402.1s batch=2.1s
+Generating batch 752, input shape (8, 1174)
+760/816 elapsed=403.9s batch=1.8s
+Generating batch 760, input shape (8, 1255)
+768/816 elapsed=409.2s batch=5.2s
+Generating batch 768, input shape (8, 1401)
+776/816 elapsed=415.3s batch=6.1s
+Generating batch 776, input shape (8, 1507)
+784/816 elapsed=421.3s batch=6.0s
+Generating batch 784, input shape (8, 1596)
+792/816 elapsed=426.5s batch=5.2s
+Generating batch 792, input shape (8, 1665)
+800/816 elapsed=433.4s batch=6.9s
+Generating batch 800, input shape (8, 1748)
+808/816 elapsed=440.6s batch=7.1s
+Generating batch 808, input shape (8, 2333)
+816/816 elapsed=448.4s batch=7.7s
+simple_python: 100 responses
+multiple: 100 responses
+parallel: 100 responses
+parallel_multiple: 100 responses
+irrelevance: 100 responses
+live_simple: 100 responses
+live_multiple: 100 responses
+live_irrelevance: 100 responses
+live_relevance: 16 responses
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  3.81it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  3.81it/s]
+🦍 Model: Qwen_Qwen3-1.7B-FC
+🔍 Running test: parallel
+✅ Test completed: parallel. 🎯 Accuracy: 83.00%
+🔍 Running test: parallel_multiple
+✅ Test completed: parallel_multiple. 🎯 Accuracy: 83.00%
+🔍 Running test: simple_python
+✅ Test completed: simple_python. 🎯 Accuracy: 93.00%
+🔍 Running test: multiple
+✅ Test completed: multiple. 🎯 Accuracy: 96.00%
+🔍 Running test: irrelevance
+✅ Test completed: irrelevance. 🎯 Accuracy: 70.00%
+🔍 Running test: live_multiple
+✅ Test completed: live_multiple. 🎯 Accuracy: 63.00%
+🔍 Running test: live_irrelevance
+✅ Test completed: live_irrelevance. 🎯 Accuracy: 70.00%
+🔍 Running test: live_relevance
+✅ Test completed: live_relevance. 🎯 Accuracy: 87.50%
+🔍 Running test: live_simple
+✅ Test completed: live_simple. 🎯 Accuracy: 75.00%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_overall.csv for overall evaluation results on BFCL V4.
+⚠️  Partial evaluation for a single category is enabled (--partial-run flag is set). Accuracy scores are computed only on the subset of entries present in the model result files, which may differ from a full evaluation and from the official leaderboard score.
+See /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_live.csv, /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_non_live.csv, /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_multi_turn.csv, /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_agentic.csv and /home/lijishuo/tool-use-aug/runs/sft_v2/score/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.

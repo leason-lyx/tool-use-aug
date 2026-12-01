@@ -1,0 +1,45 @@
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+🦍 Model: Qwen_Qwen3-1.7B-FC
+🔍 Running test: parallel
+✅ Test completed: parallel. 🎯 Accuracy: 82.00%
+🔍 Running test: simple_java
+✅ Test completed: simple_java. 🎯 Accuracy: 63.00%
+🔍 Running test: simple_javascript
+✅ Test completed: simple_javascript. 🎯 Accuracy: 66.00%
+🔍 Running test: parallel_multiple
+✅ Test completed: parallel_multiple. 🎯 Accuracy: 78.00%
+🔍 Running test: simple_python
+✅ Test completed: simple_python. 🎯 Accuracy: 92.25%
+🔍 Running test: multiple
+✅ Test completed: multiple. 🎯 Accuracy: 93.00%
+🔍 Running test: irrelevance
+✅ Test completed: irrelevance. 🎯 Accuracy: 85.00%
+🔍 Running test: live_multiple
+✅ Test completed: live_multiple. 🎯 Accuracy: 65.62%
+🔍 Running test: live_irrelevance
+✅ Test completed: live_irrelevance. 🎯 Accuracy: 79.41%
+🔍 Running test: live_relevance
+✅ Test completed: live_relevance. 🎯 Accuracy: 81.25%
+🔍 Running test: live_parallel_multiple
+✅ Test completed: live_parallel_multiple. 🎯 Accuracy: 62.50%
+🔍 Running test: live_parallel
+✅ Test completed: live_parallel. 🎯 Accuracy: 62.50%
+🔍 Running test: live_simple
+✅ Test completed: live_simple. 🎯 Accuracy: 68.99%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_overall.csv for overall evaluation results on BFCL V4.
+See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_non_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_multi_turn.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_agentic.csv and /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:01<00:00,  1.08s/it]Number of models evaluated: 100%|██████████| 1/1 [00:01<00:00,  1.08s/it]
+🦍 Model: Qwen_Qwen3-1.7B-FC
+🔍 Running test: multi_turn_base
+✅ Test completed: multi_turn_base. 🎯 Accuracy: 7.00%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_overall.csv for overall evaluation results on BFCL V4.
+See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_non_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_multi_turn.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_agentic.csv and /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:01<00:00,  1.67s/it]Number of models evaluated: 100%|██████████| 1/1 [00:01<00:00,  1.67s/it]
+🦍 Model: Qwen_Qwen3-1.7B-FC
+🔍 Running test: multi_turn_long_context
+✅ Test completed: multi_turn_long_context. 🎯 Accuracy: 4.50%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_overall.csv for overall evaluation results on BFCL V4.
+See /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_non_live.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_multi_turn.csv, /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_agentic.csv and /home/lijishuo/tool-use-aug/artifacts/extended_single_scores_base/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.

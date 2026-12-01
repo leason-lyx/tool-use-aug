@@ -1,0 +1,4 @@
+# Generated experiment records keep their original bytes, including progress logs.
+artifacts/** -text -whitespace
+# Matplotlib's SVG path writer emits harmless trailing spaces.
+reports/*.svg -whitespace

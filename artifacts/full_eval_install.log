@@ -1,0 +1,616 @@
+Collecting vllm==0.8.5 (from -r configs/full_eval_requirements.txt (line 1))
+  Downloading vllm-0.8.5-cp38-abi3-manylinux1_x86_64.whl.metadata (14 kB)
+Collecting transformers==4.51.3 (from -r configs/full_eval_requirements.txt (line 2))
+  Downloading transformers-4.51.3-py3-none-any.whl.metadata (38 kB)
+Collecting numpy==1.26.4 (from -r configs/full_eval_requirements.txt (line 3))
+  Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting cachetools (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading cachetools-8.0.4-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: psutil in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (7.0.0)
+Collecting sentencepiece (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Requirement already satisfied: requests>=2.26.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.28.2)
+Requirement already satisfied: tqdm in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (4.67.3)
+Collecting blake3 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading blake3-1.0.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: py-cpuinfo in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (9.0.0)
+Requirement already satisfied: huggingface-hub>=0.30.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from huggingface-hub[hf_xet]>=0.30.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: tokenizers>=0.21.1 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.23.3)
+Requirement already satisfied: protobuf in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (5.29.4)
+Requirement already satisfied: fastapi>=0.115.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.146.0)
+Collecting aiohttp (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: openai>=1.52.0 in /home/lijishuo/.local/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.6.0)
+Requirement already satisfied: pydantic>=2.9 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.11.0)
+Collecting prometheus_client>=0.18.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+Requirement already satisfied: pillow in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (13.0.0)
+Collecting prometheus-fastapi-instrumentator>=7.0.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
+Collecting tiktoken>=0.6.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Collecting lm-format-enforcer<0.11,>=0.10.11 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading lm_format_enforcer-0.10.12-py3-none-any.whl.metadata (17 kB)
+Collecting llguidance<0.8.0,>=0.7.9 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading llguidance-0.7.30-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (10 kB)
+Collecting outlines==0.1.11 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading outlines-0.1.11-py3-none-any.whl.metadata (17 kB)
+Collecting lark==1.2.2 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading lark-1.2.2-py3-none-any.whl.metadata (1.8 kB)
+Collecting xgrammar==0.1.18 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading xgrammar-0.1.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.6 kB)
+Requirement already satisfied: typing_extensions>=4.10 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: filelock>=3.16.1 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.25.0)
+Collecting partial-json-parser (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
+Collecting pyzmq>=25.0.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting msgspec (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting gguf>=0.13.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading gguf-0.19.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting importlib_metadata (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting mistral_common>=1.5.4 (from mistral_common[opencv]>=1.5.4->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: opencv-python-headless>=4.11.0 in /home/lijishuo/.local/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (5.0.0.93)
+Requirement already satisfied: pyyaml in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (6.0.3)
+Requirement already satisfied: einops in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.8.1)
+Collecting compressed-tensors==0.9.3 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading compressed_tensors-0.9.3-py3-none-any.whl.metadata (7.0 kB)
+Collecting depyf==0.18.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading depyf-0.18.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting cloudpickle (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting watchfiles (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting python-json-logger (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading python_json_logger-4.2.0-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: scipy in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.15.2)
+Requirement already satisfied: ninja in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.11.1.4)
+Collecting opentelemetry-sdk<1.27.0,>=1.26.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_sdk-1.26.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-api<1.27.0,>=1.26.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_api-1.26.0-py3-none-any.whl.metadata (1.4 kB)
+Collecting opentelemetry-exporter-otlp<1.27.0,>=1.26.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_exporter_otlp-1.26.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting opentelemetry-semantic-conventions-ai<0.5.0,>=0.4.1 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_semantic_conventions_ai-0.4.16-py3-none-any.whl.metadata (998 bytes)
+Collecting numba==0.61.2 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading numba-0.61.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.8 kB)
+Collecting ray!=2.44.*,>=2.43.0 (from ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading ray-2.60.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (23 kB)
+Requirement already satisfied: torch==2.6.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.6.0+cu124)
+Requirement already satisfied: torchaudio==2.6.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.6.0+cu124)
+Requirement already satisfied: torchvision==0.21.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.21.0+cu124)
+Collecting xformers==0.0.29.post2 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading xformers-0.0.29.post2-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (1.0 kB)
+Collecting huggingface-hub>=0.30.0 (from huggingface-hub[hf_xet]>=0.30.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: packaging>=20.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from transformers==4.51.3->-r configs/full_eval_requirements.txt (line 2)) (26.0)
+Requirement already satisfied: regex!=2019.12.17 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from transformers==4.51.3->-r configs/full_eval_requirements.txt (line 2)) (2026.9.29)
+Collecting tokenizers>=0.21.1 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Using cached tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Requirement already satisfied: safetensors>=0.4.3 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from transformers==4.51.3->-r configs/full_eval_requirements.txt (line 2)) (0.8.0)
+Collecting astor (from depyf==0.18.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
+Collecting dill (from depyf==0.18.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting llvmlite<0.45,>=0.44.0dev0 (from numba==0.61.2->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading llvmlite-0.44.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.8 kB)
+Collecting interegular (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
+Requirement already satisfied: jinja2 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.1.6)
+Collecting nest_asyncio (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting diskcache (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading diskcache-5.6.3-py3-none-any.whl.metadata (20 kB)
+Collecting referencing (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting jsonschema (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting pycountry (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+Collecting airportsdata (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading airportsdata-20260905-py3-none-any.whl.metadata (8.2 kB)
+Collecting outlines_core==0.1.26 (from outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading outlines_core-0.1.26-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+Requirement already satisfied: networkx in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.4.2)
+Requirement already satisfied: fsspec in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2026.2.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.3.1.170)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.6.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: triton==3.2.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.2.0)
+Requirement already satisfied: sympy==1.13.1 in /home/lijishuo/.local/lib/python3.11/site-packages (from torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from sympy==1.13.1->torch==2.6.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: starlette>=0.46.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi>=0.115.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi>=0.115.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.4.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi>=0.115.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.0.4)
+INFO: pip is looking at multiple versions of fastapi to determine which version is compatible with other requirements. This could take a while.
+Collecting fastapi>=0.115.0 (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+Requirement already satisfied: anyio>=4.1.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi>=0.115.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (4.12.1)
+  Downloading fastapi-0.164.0-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.163.2-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.163.1-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.163.0-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.7-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.6-py3-none-any.whl.metadata (27 kB)
+INFO: pip is still looking at multiple versions of fastapi to determine which version is compatible with other requirements. This could take a while.
+  Downloading fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.4-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.3-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.2-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.162.1-py3-none-any.whl.metadata (27 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.161.1-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.161.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.160.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.159.1-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.159.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.158.2-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.158.1-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.158.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.157.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.8-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.7-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.6-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.5-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.4-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.3-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.2-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.1-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.156.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.155.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.154.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.153.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.152.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.151.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.150.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.149.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.148.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.147.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.145.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.144.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.4-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.3-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.2-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.1-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.143.0-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.142.4-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.142.3-py3-none-any.whl.metadata (26 kB)
+  Downloading fastapi-0.142.2-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.142.1-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.142.0-py3-none-any.whl.metadata (27 kB)
+  Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+INFO: pip is looking at multiple versions of fastapi[standard] to determine which version is compatible with other requirements. This could take a while.
+INFO: pip is still looking at multiple versions of fastapi[standard] to determine which version is compatible with other requirements. This could take a while.
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+Collecting fastapi-cli>=0.0.32 (from fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading fastapi_cli-0.0.34-py3-none-any.whl.metadata (6.6 kB)
+Collecting fastar>=0.9.0 (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading fastar-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Requirement already satisfied: httpx<1.0.0,>=0.23.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.28.1)
+Requirement already satisfied: python-multipart>=0.0.18 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.0.32)
+Collecting email-validator>=2.0.0 (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
+Requirement already satisfied: uvicorn>=0.12.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.54.0)
+Collecting pydantic-settings>=2.0.0 (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+Collecting pydantic-extra-types>=2.0.0 (from fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from huggingface-hub>=0.30.0->huggingface-hub[hf_xet]>=0.30.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.7.0)
+INFO: pip is looking at multiple versions of huggingface-hub[hf-xet] to determine which version is compatible with other requirements. This could take a while.
+Collecting huggingface-hub[hf_xet]>=0.30.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-2.4.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-2.3.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-2.1.1-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-2.0.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.33.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.32.0-py3-none-any.whl.metadata (16 kB)
+INFO: pip is still looking at multiple versions of huggingface-hub[hf-xet] to determine which version is compatible with other requirements. This could take a while.
+  Downloading huggingface_hub-1.31.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.30.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.29.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.28.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.27.0-py3-none-any.whl.metadata (16 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading huggingface_hub-1.26.1-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.26.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.25.1-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.25.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.24.0-py3-none-any.whl.metadata (16 kB)
+  Downloading huggingface_hub-1.23.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.22.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.21.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.20.1-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.20.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.19.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.18.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.17.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.16.4-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.16.1-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.16.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.15.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.14.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.13.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.12.2-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.12.1-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.12.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.11.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.10.2-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.10.1-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.10.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.9.2-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.9.1-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.9.0-py3-none-any.whl.metadata (14 kB)
+  Downloading huggingface_hub-1.8.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.7.2-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.7.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.7.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.6.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.5.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.4.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.4.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.7-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.5-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.4-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.3-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.2-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.3.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.2.4-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.2.3-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.2.2-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.2.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.2.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.7-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.6-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.5-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.4-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.3-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.2-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.1.0-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.0.1-py3-none-any.whl.metadata (13 kB)
+  Downloading huggingface_hub-1.0.0-py3-none-any.whl.metadata (13 kB)
+Collecting pydantic>=2.9 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 363.4 kB/s eta 0:00:00
+Requirement already satisfied: httpx2<3,>=2.7.0 in /home/lijishuo/.local/lib/python3.11/site-packages (from openai>=1.52.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.12.0)
+Requirement already satisfied: jiter<1,>=0.16.0 in /home/lijishuo/.local/lib/python3.11/site-packages (from openai>=1.52.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: sniffio in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from openai>=1.52.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.3.1)
+INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python-headless>=4.11.0 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+  Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting deprecated>=1.2.6 (from opentelemetry-api<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+Collecting importlib_metadata (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading importlib_metadata-8.0.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting zipp>=0.5 (from importlib_metadata->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting opentelemetry-exporter-otlp-proto-grpc==1.26.0 (from opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_exporter_otlp_proto_grpc-1.26.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting opentelemetry-exporter-otlp-proto-http==1.26.0 (from opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_exporter_otlp_proto_http-1.26.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-grpc==1.26.0->opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting grpcio<2.0.0,>=1.0.0 (from opentelemetry-exporter-otlp-proto-grpc==1.26.0->opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting opentelemetry-exporter-otlp-proto-common==1.26.0 (from opentelemetry-exporter-otlp-proto-grpc==1.26.0->opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_exporter_otlp_proto_common-1.26.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting opentelemetry-proto==1.26.0 (from opentelemetry-exporter-otlp-proto-grpc==1.26.0->opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_proto-1.26.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting protobuf (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Collecting opentelemetry-semantic-conventions==0.47b0 (from opentelemetry-sdk<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_semantic_conventions-0.47b0-py3-none-any.whl.metadata (2.4 kB)
+INFO: pip is looking at multiple versions of opentelemetry-semantic-conventions-ai to determine which version is compatible with other requirements. This could take a while.
+Collecting opentelemetry-semantic-conventions-ai<0.5.0,>=0.4.1 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading opentelemetry_semantic_conventions_ai-0.4.15-py3-none-any.whl.metadata (998 bytes)
+  Downloading opentelemetry_semantic_conventions_ai-0.4.13-py3-none-any.whl.metadata (1.1 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from pydantic>=2.9->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.7.0)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing_extensions>=4.10 (from vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: click>=7.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from ray!=2.44.*,>=2.43.0->ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (8.5.0)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from ray!=2.44.*,>=2.43.0->ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.1.0)
+Collecting cupy-cuda12x (from ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading cupy_cuda12x-14.2.0-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.8 kB)
+Requirement already satisfied: charset-normalizer<4,>=2 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from requests>=2.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.3.2)
+Requirement already satisfied: idna<4,>=2.5 in /home/lijishuo/.local/lib/python3.11/site-packages (from requests>=2.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.19)
+Requirement already satisfied: urllib3<1.27,>=1.21.1 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from requests>=2.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.26.20)
+Requirement already satisfied: certifi>=2017.4.17 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from requests>=2.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2026.2.25)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: attrs>=17.3.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (25.3.0)
+Collecting frozenlist>=1.1.1 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.6/111.6 kB 665.5 kB/s eta 0:00:00
+Collecting wrapt<3,>=1.10 (from deprecated>=1.2.6->opentelemetry-api<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting dnspython>=2.0.0 (from email-validator>=2.0.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting typer>=0.26.1 (from fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+Collecting rich-toolkit>=0.14.8 (from fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading rich_toolkit-0.20.6-py3-none-any.whl.metadata (3.0 kB)
+Collecting fastapi-cloud-cli>=0.1.1 (from fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading fastapi_cloud_cli-0.28.1-py3-none-any.whl.metadata (3.2 kB)
+Requirement already satisfied: httpcore==1.* in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from httpcore==1.*->httpx<1.0.0,>=0.23.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: httpcore2==2.12.0 in /home/lijishuo/.local/lib/python3.11/site-packages (from httpx2<3,>=2.7.0->openai>=1.52.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.12.0)
+Requirement already satisfied: truststore>=0.10 in /home/lijishuo/.local/lib/python3.11/site-packages (from httpx2<3,>=2.7.0->openai>=1.52.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.10.4)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from jinja2->outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (3.0.2)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema->outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema->outlines==0.1.11->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.0.0->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting websockets>=13.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+INFO: pip is looking at multiple versions of cupy-cuda12x to determine which version is compatible with other requirements. This could take a while.
+Collecting cupy-cuda12x (from ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading cupy_cuda12x-14.1.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.8 kB)
+  Downloading cupy_cuda12x-14.1.0-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.8 kB)
+  Downloading cupy_cuda12x-14.0.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.8 kB)
+  Downloading cupy_cuda12x-14.0.0-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.8 kB)
+  Downloading cupy_cuda12x-13.6.0-cp311-cp311-manylinux2014_x86_64.whl.metadata (2.4 kB)
+Collecting fastrlock>=0.5 (from cupy-cuda12x->ray[cgraph]!=2.44.*,>=2.43.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading fastrlock-0.8.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (9.8 kB)
+Collecting rignore>=0.5.1 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading rignore-0.8.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: sentry-sdk>=2.20.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.24.1)
+Collecting detect-installer>=0.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading detect_installer-0.2.1-py3-none-any.whl.metadata (1.2 kB)
+Collecting agent-detector>=1.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading agent_detector-2.0.0-py3-none-any.whl.metadata (6.6 kB)
+INFO: pip is looking at multiple versions of googleapis-common-protos to determine which version is compatible with other requirements. This could take a while.
+Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-grpc==1.26.0->opentelemetry-exporter-otlp<1.27.0,>=1.26.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1))
+  Downloading googleapis_common_protos-1.75.5-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.4-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.3-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.2-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.1-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.0-py3-none-any.whl.metadata (8.6 kB)
+Requirement already satisfied: rich>=13.7.1 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from rich-toolkit>=0.14.8->fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (14.3.3)
+Requirement already satisfied: shellingham>=1.3.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from typer>=0.26.1->fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (1.5.4)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (2.19.2)
+Requirement already satisfied: mdurl~=0.1 in /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages (from markdown-it-py>=2.2.0->rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.32->fastapi-cli[standard]>=0.0.32; extra == "standard"->fastapi[standard]>=0.115.0->vllm==0.8.5->-r configs/full_eval_requirements.txt (line 1)) (0.1.2)
+Downloading vllm-0.8.5-cp38-abi3-manylinux1_x86_64.whl (326.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 326.4/326.4 MB 3.6 MB/s eta 0:00:00
+Downloading transformers-4.51.3-py3-none-any.whl (10.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 3.7 MB/s eta 0:00:00
+Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+Downloading compressed_tensors-0.9.3-py3-none-any.whl (98 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.4/98.4 kB 5.7 MB/s eta 0:00:00
+Downloading depyf-0.18.0-py3-none-any.whl (38 kB)
+Downloading lark-1.2.2-py3-none-any.whl (111 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.0/111.0 kB 3.9 MB/s eta 0:00:00
+Downloading numba-0.61.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 4.6 MB/s eta 0:00:00
+Downloading outlines-0.1.11-py3-none-any.whl (87 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.6/87.6 kB 959.7 kB/s eta 0:00:00
+Downloading xformers-0.0.29.post2-cp311-cp311-manylinux_2_28_x86_64.whl (44.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.3/44.3 MB 6.2 MB/s eta 0:00:00
+Downloading xgrammar-0.1.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 2.9 MB/s eta 0:00:00
+Downloading outlines_core-0.1.26-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.3/343.3 kB 3.7 MB/s eta 0:00:00
+Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.0/132.0 kB 3.8 MB/s eta 0:00:00
+Downloading gguf-0.19.0-py3-none-any.whl (118 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.5/118.5 kB 1.6 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 2.1 MB/s eta 0:00:00
+Downloading llguidance-0.7.30-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.0/15.0 MB 4.7 MB/s eta 0:00:00
+Downloading lm_format_enforcer-0.10.12-py3-none-any.whl (44 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.3/44.3 kB 2.7 MB/s eta 0:00:00
+Downloading mistral_common-1.13.1-py3-none-any.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 4.9 MB/s eta 0:00:00
+Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.0/50.0 MB 6.3 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.26.0-py3-none-any.whl (61 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.5/61.5 kB 8.9 MB/s eta 0:00:00
+Downloading importlib_metadata-8.0.0-py3-none-any.whl (24 kB)
+Downloading opentelemetry_exporter_otlp-1.26.0-py3-none-any.whl (7.0 kB)
+Downloading opentelemetry_exporter_otlp_proto_grpc-1.26.0-py3-none-any.whl (18 kB)
+Downloading opentelemetry_exporter_otlp_proto_http-1.26.0-py3-none-any.whl (16 kB)
+Downloading opentelemetry_exporter_otlp_proto_common-1.26.0-py3-none-any.whl (17 kB)
+Downloading opentelemetry_proto-1.26.0-py3-none-any.whl (52 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.5/52.5 kB 9.5 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.26.0-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.5/109.5 kB 12.7 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.47b0-py3-none-any.whl (138 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 138.0/138.0 kB 378.8 kB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions_ai-0.4.13-py3-none-any.whl (6.1 kB)
+Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.5/64.5 kB 630.2 kB/s eta 0:00:00
+Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl (19 kB)
+Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 295.2/295.2 kB 698.9 kB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 984.8 kB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 2.1 MB/s eta 0:00:00
+Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (875 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.0/875.0 kB 3.3 MB/s eta 0:00:00
+Downloading ray-2.60.1-cp311-cp311-manylinux2014_x86_64.whl (79.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.3/79.3 MB 6.0 MB/s eta 0:00:00
+Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 5.1 MB/s eta 0:00:00
+Using cached tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 7.3 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 4.6 MB/s eta 0:00:00
+Downloading blake3-1.0.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (385 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 386.0/386.0 kB 3.6 MB/s eta 0:00:00
+Downloading cachetools-8.0.4-py3-none-any.whl (19 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 232.3/232.3 kB 4.6 MB/s eta 0:00:00
+Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)
+Downloading python_json_logger-4.2.0-py3-none-any.whl (14 kB)
+Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 3.9 MB/s eta 0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 2.8 MB/s eta 0:00:00
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
+Downloading fastapi_cli-0.0.34-py3-none-any.whl (14 kB)
+Downloading fastar-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (812 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 812.8/812.8 kB 6.0 MB/s eta 0:00:00
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.1/231.1 kB 187.0 kB/s eta 0:00:00
+Downloading interegular-0.3.3-py37-none-any.whl (23 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 553.7 kB/s eta 0:00:00
+Downloading llvmlite-0.44.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (42.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.4/42.4 MB 4.9 MB/s eta 0:00:00
+Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.1/510.1 kB 5.1 MB/s eta 0:00:00
+Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.4/235.4 kB 4.7 MB/s eta 0:00:00
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 4.1 MB/s eta 0:00:00
+Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 5.0 MB/s eta 0:00:00
+Downloading pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.7/82.7 kB 5.8 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.7/117.7 kB 2.4 MB/s eta 0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading airportsdata-20260905-py3-none-any.whl (931 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 931.2/931.2 kB 5.2 MB/s eta 0:00:00
+Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+Downloading cupy_cuda12x-13.6.0-cp311-cp311-manylinux2014_x86_64.whl (113.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.0/113.0 MB 5.4 MB/s eta 0:00:00
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 120.0/120.0 kB 4.1 MB/s eta 0:00:00
+Downloading diskcache-5.6.3-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.5/45.5 kB 5.8 MB/s eta 0:00:00
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.5/360.5 kB 3.7 MB/s eta 0:00:00
+Downloading fastapi_cloud_cli-0.28.1-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 373.9 kB/s eta 0:00:00
+Downloading fastrlock-0.8.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (64 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.4/64.4 kB 4.3 MB/s eta 0:00:00
+Downloading googleapis_common_protos-1.75.0-py3-none-any.whl (300 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 300.6/300.6 kB 4.0 MB/s eta 0:00:00
+Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 3.3 MB/s eta 0:00:00
+Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 2.2 MB/s eta 0:00:00
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.4/375.4 kB 4.6 MB/s eta 0:00:00
+Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 4.1 MB/s eta 0:00:00
+Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 2.7 MB/s eta 0:00:00
+Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 2.1 MB/s eta 0:00:00
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 860.5 kB/s eta 0:00:00
+Downloading agent_detector-2.0.0-py3-none-any.whl (9.4 kB)
+Downloading detect_installer-0.2.1-py3-none-any.whl (5.4 kB)
+Downloading rignore-0.8.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (932 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 932.6/932.6 kB 2.7 MB/s eta 0:00:00
+Installing collected packages: fastrlock, zipp, wrapt, websockets, uvloop, typing_extensions, sentencepiece, rpds-py, rignore, pyzmq, python-json-logger, python-dotenv, pycountry, protobuf, propcache, prometheus_client, partial-json-parser, opentelemetry-semantic-conventions-ai, numpy, nest_asyncio, multidict, msgspec, llvmlite, llguidance, lark, interegular, httptools, frozenlist, fastar, dnspython, diskcache, dill, detect-installer, cloudpickle, cachetools, astor, airportsdata, aiohappyeyeballs, agent-detector, yarl, tiktoken, referencing, pydantic-core, opentelemetry-proto, opencv-python-headless, numba, importlib_metadata, huggingface-hub, grpcio, googleapis-common-protos, gguf, email-validator, depyf, deprecated, cupy-cuda12x, blake3, aiosignal, watchfiles, tokenizers, rich-toolkit, pydantic, opentelemetry-exporter-otlp-proto-common, opentelemetry-api, jsonschema-specifications, aiohttp, xformers, typer, transformers, pydantic-settings, pydantic-extra-types, prometheus-fastapi-instrumentator, opentelemetry-semantic-conventions, lm-format-enforcer, jsonschema, fastapi, xgrammar, ray, outlines_core, opentelemetry-sdk, fastapi-cloud-cli, fastapi-cli, compressed-tensors, outlines, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc, mistral_common, opentelemetry-exporter-otlp, vllm
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.15.0
+    Not uninstalling typing-extensions at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'typing_extensions'. No files were found to uninstall.
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 5.29.4
+    Not uninstalling protobuf at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'protobuf'. No files were found to uninstall.
+  Attempting uninstall: numpy
+    Found existing installation: numpy 1.23.5
+    Not uninstalling numpy at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'numpy'. No files were found to uninstall.
+  Attempting uninstall: pydantic-core
+    Found existing installation: pydantic_core 2.33.0
+    Not uninstalling pydantic-core at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'pydantic_core'. No files were found to uninstall.
+  Attempting uninstall: opencv-python-headless
+    Found existing installation: opencv-python-headless 5.0.0.93
+    Not uninstalling opencv-python-headless at /home/lijishuo/.local/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'opencv-python-headless'. No files were found to uninstall.
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface_hub 2.2.0
+    Not uninstalling huggingface-hub at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'huggingface_hub'. No files were found to uninstall.
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.3
+    Not uninstalling tokenizers at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: pydantic
+    Found existing installation: pydantic 2.11.0
+    Not uninstalling pydantic at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'pydantic'. No files were found to uninstall.
+  Attempting uninstall: opentelemetry-api
+    Found existing installation: opentelemetry-api 1.44.0
+    Not uninstalling opentelemetry-api at /home/lijishuo/.local/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'opentelemetry-api'. No files were found to uninstall.
+  Attempting uninstall: typer
+    Found existing installation: typer 0.24.1
+    Not uninstalling typer at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'typer'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.20.1
+    Not uninstalling transformers at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: fastapi
+    Found existing installation: fastapi 0.146.0
+    Not uninstalling fastapi at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'fastapi'. No files were found to uninstall.
+  Attempting uninstall: xgrammar
+    Found existing installation: xgrammar 0.2.8
+    Not uninstalling xgrammar at /home/lijishuo/miniconda3/envs/llmdet/lib/python3.11/site-packages, outside environment /home/lijishuo/tool-use-aug/.venv-infer
+    Can't uninstall 'xgrammar'. No files were found to uninstall.
+Successfully installed agent-detector-2.0.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 airportsdata-20260905 astor-0.8.1 blake3-1.0.11 cachetools-8.0.4 cloudpickle-3.1.3 compressed-tensors-0.9.3 cupy-cuda12x-13.6.0 deprecated-1.3.1 depyf-0.18.0 detect-installer-0.2.1 dill-0.4.1 diskcache-5.6.3 dnspython-2.9.2 email-validator-2.4.0 fastapi-0.141.1 fastapi-cli-0.0.34 fastapi-cloud-cli-0.28.1 fastar-0.12.0 fastrlock-0.8.4 frozenlist-1.8.0 gguf-0.19.0 googleapis-common-protos-1.75.0 grpcio-1.86.0 httptools-0.9.0 huggingface-hub-0.36.2 importlib_metadata-8.0.0 interegular-0.3.3 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lark-1.2.2 llguidance-0.7.30 llvmlite-0.44.0 lm-format-enforcer-0.10.12 mistral_common-1.13.1 msgspec-0.23.0 multidict-7.2.1 nest_asyncio-1.6.0 numba-0.61.2 numpy-1.26.4 opencv-python-headless-4.11.0.86 opentelemetry-api-1.26.0 opentelemetry-exporter-otlp-1.26.0 opentelemetry-exporter-otlp-proto-common-1.26.0 opentelemetry-exporter-otlp-proto-grpc-1.26.0 opentelemetry-exporter-otlp-proto-http-1.26.0 opentelemetry-proto-1.26.0 opentelemetry-sdk-1.26.0 opentelemetry-semantic-conventions-0.47b0 opentelemetry-semantic-conventions-ai-0.4.13 outlines-0.1.11 outlines_core-0.1.26 partial-json-parser-0.2.1.1.post7 prometheus-fastapi-instrumentator-8.1.0 prometheus_client-0.26.0 propcache-0.5.4 protobuf-4.25.9 pycountry-26.2.16 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-extra-types-2.11.1 pydantic-settings-2.16.3 python-dotenv-1.2.4 python-json-logger-4.2.0 pyzmq-27.3.0 ray-2.60.1 referencing-0.37.0 rich-toolkit-0.20.6 rignore-0.8.1 rpds-py-2026.9.1 sentencepiece-0.2.3 tiktoken-0.14.0 tokenizers-0.21.4 transformers-4.51.3 typer-0.29.3 typing_extensions-4.16.0 uvloop-0.23.0 vllm-0.8.5 watchfiles-1.3.0 websockets-17.4 wrapt-2.5.2 xformers-0.0.29.post2 xgrammar-0.1.18 yarl-1.25.1 zipp-4.1.2
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /home/lijishuo/tool-use-aug/.venv-infer/bin/python -m pip install --upgrade pip

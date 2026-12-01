@@ -2,6 +2,16 @@
 
 基于 **BFCL v4** (`bfcl-eval==2026.3.23`) 的本地开源模型工具调用（Function Calling）评测与轨迹分析工作台。
 
+## 实验报告与提交材料
+
+- [中文 PDF 初稿（15 页）](reports/preliminary_report_zh.pdf) 与 [可编辑 HTML](reports/preliminary_report_zh.html)：训练数据与清洗、LoRA 设置、SFT 前后分类结果及过度调用初步分析。
+- [完整复现说明](docs/reproduce_sft.html)：环境、资源版本、处理 / 训练 / 评测命令、日志恢复与 adapter 获取方式。
+- [压缩运行档案](artifacts/run_archives/) 与 [文件校验清单](artifacts/run_archives/manifest.json)：保留训练和评测原始记录；大型逐题 JSONL 以 `.jsonl.gz` 保存。
+
+当前报告的第 5 节只保留“调用决策与过度调用”的拟研究问题，专门实验设计、结果和案例待开展；成员分工与个人总结待填写。历史候选工具逆序检查仍保留在仓库，但不替代这一待开展的探索。
+
+**本次不上传权重**：基础模型、LoRA adapter、合并模型和优化器状态均排除。适配器可联系维护者获取，或按固定配置重训；原文件 SHA-256 在 `artifacts/lora_adapter_manifest.json`。从 Git 克隆后，先按复现说明解压运行档案，再读取 `runs/` 下的记录。
+
 ---
 
 ## 目录
@@ -164,6 +174,24 @@ model_checkpoints/
 ```
 
 注意：配置文件中的 `model.bfcl_name` 必须是 BFCL 已注册的本地开源模型名称（例如 `Qwen/Qwen3-1.7B-FC`），而 `model.path` 指向本地权重目录。
+
+### 已下载的作业资源（当前服务器）
+
+- 模型：`/data/public_models/Qwen3-1.7B`，仓库内 `model_checkpoints/Qwen3-1.7B` 已软链接到该目录。
+- BFCL v4：`/data/public_data/BFCL/bfcl-eval-2026.3.23/source/bfcl_eval/data`。从固定版本官方 wheel 提取，包含题目、参考答案、工具定义和记忆前置数据；可直接作为 `dataset.directory`。
+- SFT 原始数据：`/data/public_data/glaive-function-calling-v2/glaive-function-calling-v2.json`，来源为 `glaiveai/glaive-function-calling-v2`。尚未清洗、划分训练/验证集或执行与 BFCL 的重复检查，不能直接视为已准备好的训练集。
+- 版本与 SHA-256 清单：`artifacts/resources.json`；结构检查与样本统计：`artifacts/resource_validation.json`。
+
+下载脚本固定模型和训练数据的 Hugging Face commit，以及 BFCL 包版本；已有文件会复用，大文件会对照官方 SHA-256 校验。脚本使用上述公共目录，写入时需要相应权限。
+
+```bash
+# 原站 + 本地代理
+python scripts/download_resources.py --proxy http://127.0.0.1:17890 --parallel-training
+# 或镜像直连
+python scripts/download_resources.py --hf-endpoint https://hf-mirror.com --direct --parallel-training
+# 检查权重结构、BFCL 数据和训练数据是否可读取
+python scripts/verify_resources.py
+```
 
 ### 5. 构建看板前端（首次使用看板前）
 
@@ -393,6 +421,175 @@ bash scripts/serve_backend.sh sglang model_checkpoints/Qwen3-1.7B
 - 如果传入第三个及以后的参数，会完全替换默认参数列表（`run_eval.py` 就是这样把 JSON 里的 `dtype`、TP、`memory_fraction`、`extra_args` 完整传给后端的）。
 
 ---
+
+## 作业 LoRA SFT 实验
+
+本轮使用独立 `.venv-sft` 环境，核心版本为 PyTorch 2.5.0+cu124、Transformers 4.51.3、PEFT 0.15.2、Accelerate 1.6.0、BFCL 2026.3.23。环境复用本机 `movies` 环境的 PyTorch，在仓库内安装覆盖依赖；实际依赖快照随训练产物保存。`configs/sft_requirements.txt` 列出新增环境的主要依赖。
+
+- 实验配置：`configs/lora_sft.json`。BF16 LoRA，rank 16、alpha 32、dropout 0.05，覆盖 attention 与 MLP 的七类线性层；学习率 1e-4、cosine 调度、3% warmup、1 epoch，micro batch 4 × 梯度累积 8。仅 assistant 目标 token 参与 loss，开启梯度检查点。
+- 数据：Glaive 原始数据的第一个用户轮次，合并同轮连续 assistant 消息中的过渡语和调用；不跨用户轮次取标签。检查函数、必需参数及 JSON Schema，统一为 Qwen 的 `<tool_call>` 格式；过滤含糊的“不调用”过渡语。按规范化用户请求去重，排除与 BFCL 用户请求完全相同或共享连续 13 个词的记录。此规则不保证消除语义层面的重复。
+- 划分：5,120 条训练、400 条验证，均为 80% 调用、20% 不调用；不调用包含询问缺失信息及拒绝，不能全部视为无适用工具。原始行号、过滤统计与数据 SHA-256 见 `artifacts/sft_data_manifest.json`。数据预处理文件位于 `data/glaive_sft_v2/`。
+- 推理：采用固定版本 BFCL Qwen formatter，统一追加空 `<think>` 前缀，明确使用非思考模式。训练前后均用 Transformers + BF16 + SDPA，禁用 cuDNN SDPA，greedy decoding，最多 512 个新 token，不截断测试输入。此生成实现与官方服务端默认设置不完全相同，评分仍调用固定版本官方 BFCL CLI。
+- 测试：随机种子 42，各选定类别最多抽 100 条，`live_relevance` 全部 16 条，共 816 条。公开 ID 见 `configs/sft_eval_ids.json`。仅报告分类成绩及该子集的样本平均通过率，**不是 BFCL v4 官方总分**。
+- 深入探索：在 `multiple`、`live_multiple` 共 200 条上，只反转候选工具列表顺序。每个模型分别运行原顺序控制组与逆序组，并检查输入长度及批次分组一致。格式敏感性官方类别、多轮、Web Search 和 Memory 不在本轮实验范围内。
+- 模型选择：在第 80、160 步用独立验证集计算 loss，选择验证 loss 较低的 checkpoint；不根据 BFCL 测试分数选模型。早期数据审查发现标签问题的 `lora_sft_v1` 已中断并标记，最终实验使用从原模型重新训练的 `lora_sft_v2`。
+- 恢复记录：v2 首次运行在第 160 步后的验证过程中收到 SIGTERM，从第 80 步完整 checkpoint 恢复后完成。`training_summary.json` 的运行时间只覆盖最后一次恢复运行，不包含中断运行和重复计算；不将它作为完整训练成本。
+
+复现命令（GPU 编号需按机器空闲情况调整）：
+
+```bash
+USE_TF=0 .venv-sft/bin/python scripts/prepare_sft.py
+.venv-sft/bin/python scripts/test_sft_data.py
+CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python scripts/eval_sft.py --run-dir runs/baseline_v1
+CUDA_VISIBLE_DEVICES=5 USE_TF=0 .venv-sft/bin/python scripts/train_lora.py
+CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python scripts/eval_sft.py --run-dir runs/sft_v2 --adapter runs/lora_sft_v2/adapter
+USE_TF=0 .venv-sft/bin/python scripts/compare_sft.py --baseline runs/baseline_v1 --finetuned runs/sft_v2
+```
+
+推理拒绝覆盖已有结果，复现时请改用新目录。工具顺序控制组在评测命令中加 `--order-study`，逆序组加 `--reverse-tools`；SFT 组保留 `--adapter`。使用 `scripts/analyze_tool_order.py` 汇总这四组结果。批量推理记录的逐题 latency 是共享批次耗时，不能当作单请求延迟比较。
+
+### 实测结果：调用更积极，总体通过率未提高
+
+在固定的 **816 条 BFCL v4 子集**上，原模型与 SFT 模型均通过 **647 条（79.29%）**。共有 47 条从错误变正确，也有 47 条从正确变错误。以下是各类别官方评分；不是 BFCL v4 官方总分。
+
+| 类别 | 样本数 | 原模型 | LoRA SFT | 变化（百分点） |
+| --- | ---: | ---: | ---: | ---: |
+| simple_python | 100 | 93% | 93% | 0 |
+| multiple | 100 | 92% | 96% | +4 |
+| parallel | 100 | 84% | 83% | -1 |
+| parallel_multiple | 100 | 74% | 83% | +9 |
+| irrelevance | 100 | 87% | 70% | -17 |
+| live_simple | 100 | 66% | 75% | +9 |
+| live_multiple | 100 | 57% | 63% | +6 |
+| live_irrelevance | 100 | 81% | 70% | -11 |
+| live_relevance | 16 | 81.25% | 87.50% | +6.25 |
+
+将需调用的类别合并（含 `live_relevance`），通过数从 **479/616 增至 507/616**；两类 irrelevance 则从 **168/200 降至 140/200**，新增的 28 条正确调用恰好被 28 条拒绝判断退步抵消。按官方解析器统计，需调用样本未解析出调用的比例从 **24/616（3.90%）降至 5/616（0.81%）**，无适用工具样本的可解析调用比例却从 **32/200（16%）升至 60/200（30%）**。这支持“本轮 SFT 使模型更倾向调用，但没有同步增强适用性判断”的观察，不支持全面增强的结论。
+
+错误类型也符合这个现象：`multiple` 的调用数量错误从 8 减至 1，`parallel` 系列的调用数量错误从 23 减至 12；字符串取值错误仍为 41→43，不能声称参数语义理解普遍改善。验证 loss 从 **0.4729** 降至最终复核的 **0.0605**，也没有转化为子集总体通过率提升。最终保存的是验证集选择的 **checkpoint-160**，adapter 路径为 `runs/lora_sft_v2/adapter`。
+
+训练数据中的“不调用”不能简单等同于无适用工具负例：1,024 条 no_call 中，920 条含问号，130 条含拒绝措辞，两者存在重叠。这只是文本特征统计，不是人工语义标签；它提示后续应区分澄清、无需工具、无适用工具，并增加相似但不适用工具的难负例。当前没有负例比例消融，不能把退步的原因完全归结于这一点。
+
+代表性案例（完整问题、工具与前后输出见 `artifacts/lora_comparison/representative_cases.json`）：
+
+- `multiple_124`：原模型直接给出了正确的抽牌概率，但没有调用工具，BFCL 判错；SFT 后正确调用 `probabilities.calculate_single`。这是调用协议改善，不代表数学能力本身提高。
+- `parallel_multiple_103`：原输出最后一个调用缺少闭合标签，SFT 后四个调用完整，官方判分由错变对。
+- `irrelevance_10`：题目要求求导，候选工具只有定积分。原模型未调用；SFT 后编造了并不存在的 `calculus.compute_derivative`，由对变错。
+
+### 深入探索：候选工具顺序
+
+仅在同样 200 条多候选工具题上反转工具列表，分别运行原顺序控制组和逆序组。四组的题目 ID、输入长度、批次分组、解码设置均已校验；不同于主实验的 816 条批次，避免批次形状差异混入顺序效应。
+
+| 模型 | 类别（各 100 条） | 原顺序 | 逆序 | 对错状态翻转数 |
+| --- | --- | ---: | ---: | ---: |
+| 原模型 | multiple | 92% | 93% | 1 |
+| 原模型 | live_multiple | 56% | 57% | 19 |
+| LoRA SFT | multiple | 96% | 93% | 3 |
+| LoRA SFT | live_multiple | 62% | 64% | 16 |
+
+总分变化较小仍可能掩盖逐题不稳定：例如原模型 `live_multiple` 只增加 1 个百分点，却有 19 条对错翻转。SFT 后该类翻转数降低至 16，但 `multiple` 从 1 增至 3；本轮不足以证明普遍的顺序鲁棒性提升。这里只研究一次逆序和一个训练种子，不能外推到任意排列或未见工具。完整配对 bootstrap 区间见 `artifacts/lora_comparison/tool_order.json`。
+
+### 评测复核与产物
+
+两组均无记录到的推理异常、缺失或重复样本，各有 1 条生成达到 512-token 上限。另有两例格式问题需要区分：原模型 `live_irrelevance_501-146-1` 输出非法 JSON，SFT 模型 `live_irrelevance_430-105-0` 多出一个右花括号；官方解析器均未得到调用，因而各被 irrelevance 评分计为正确。保留官方分数，同时单独列出这些案例，不将其当作可靠拒绝。若在诊断中额外扣除这类得分，两组均少 1 条正确，总体持平结论不变。
+
+- 主结果、分类配对 95% bootstrap 区间与错误分布：`artifacts/lora_comparison/comparison.json`、`comparison.csv`。
+- 全部逐题前后结果：`artifacts/lora_comparison/paired_cases.jsonl`。
+- 官方原始轨迹与评分：`runs/baseline_v1/`、`runs/sft_v2/`。
+- 顺序实验：`runs/baseline_order_control_v1/`、`runs/baseline_reversed_v1/`、`runs/sft_order_control_v2/`、`runs/sft_reversed_v2/`。
+- 训练统计与真实依赖快照：`runs/lora_sft_v2/training_summary.json`、`environment.txt`；adapter 文件校验值：`artifacts/lora_adapter_manifest.json`。
+
+这里评估的是单轮调用匹配和适用性判断，不等于真实工具执行或最终任务完成率。bootstrap 区间只反映当前样本的抽样不确定性，不覆盖训练种子差异，也未作多重比较校正。训练样本较短、数据为合成数据、只有一轮训练和一个种子；未覆盖多轮错误恢复、Web Search、Memory，也未证明对未见工具的泛化。
+
+## 扩展评测：除 Web Search 外的完整类别
+
+在上述 816 条子集实验之后，增加一组独立的完整类别对照。沿用相同的原始模型与 `runs/lora_sft_v2/adapter`，不重新训练或根据测试结果选择 checkpoint。主评测覆盖所有单轮、相关性判断、四类多轮和三类记忆任务：每个模型 4,906 条计分样本，另执行 111 条记忆初始化样本。格式敏感性单独运行官方 200 题 × 26 种格式，共 5,200 条。Web Search 不运行，因此不报告 BFCL v4 官方总分。
+
+本组使用 BFCL 2026.3.23 的完整输入预处理、交互循环、工具执行和评分。主评测采用官方 Qwen FC handler；格式敏感性按官方限制采用 Qwen Prompt handler。两种 handler 都追加空 `<think>` 前缀关闭思考。基线与 SFT 的模式、题目、解码和预算一致：vLLM 0.8.5、PyTorch 2.6.0+cu124、BF16、temperature 0、seed 42、每步最多 4,096 个新 token、上下文 40,960；多轮按官方最多 20 步限制。此协议与前面的 Transformers 512-token 子集实验不同，结果分别保存，不混算。
+
+LoRA 权重在 CPU 上合并并保存为 `model_checkpoints/Qwen3-1.7B-LoRA-SFT`，来源见其中的 `merge_provenance.json`。向量记忆的 `sentence-transformers/all-MiniLM-L6-v2` 固定 revision 为 `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`，缓存位于 `model_checkpoints/hf-cache`。每个模型使用独立的 BFCL 工作目录，避免记忆状态交叉污染。
+
+```bash
+# 选用有足够显存的 GPU 和空闲端口。运行目录已有结果时需显式 --resume。
+USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+  --model base --gpu 4 --port 8124 --run-dir runs/extended_base_v1
+USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+  --model sft --gpu 0 --port 18210 --run-dir runs/extended_sft_v1
+
+# 格式敏感性使用独立目录和 Prompt 模式。
+USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+  --model base --gpu 5 --port 57451 --run-dir runs/format_base_v1 --format-only
+USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+  --model sft --gpu 6 --port 39595 --run-dir runs/format_sft_v1 --format-only
+```
+
+各运行目录保存 `status.json`、完整样本 ID、配置、输入与执行轨迹、官方评分和推理异常报告。依赖版本及数据文件校验值见 `artifacts/extended_*environment.txt`、`artifacts/extended_provenance.json`。
+
+### 完整非 Web 类别结果
+
+两组主评测均已完成：4,906 条计分样本、111 条记忆初始化，样本 ID 无缺失或重复。以下是按官方定义计算的分项成绩，各分项不重新加权合成总分。原生 CSV 会将缺失的 Web Search 按零参与部分汇总，因此其中的 Overall / Agentic Overall 数值不作为本实验成绩；保留原始文件供审计，报告采用下列完整分项：
+
+| 分项 | 原模型 | LoRA SFT |
+| --- | ---: | ---: |
+| Non-Live 单轮调用 | 81.69% | 82.96% |
+| Live 单轮调用 | 66.17% | 69.06% |
+| Irrelevance | 82.21% | 67.45% |
+| Multi-Turn | 5.00% | 8.00% |
+| Memory | 11.83% | 11.61% |
+
+Non-Live 的 simple 子项先对 Python、Java、JavaScript 等权平均，再与 multiple、parallel、parallel_multiple 等权平均；Live 对四类调用按样本数加权；Irrelevance 对两类等权平均；Multi-Turn 与 Memory 分别对四类和三类等权平均。`live_relevance` 另列，格式敏感性也另列。
+
+| 类别 | 样本数 | 原模型 | LoRA SFT |
+| --- | ---: | ---: | ---: |
+| simple_python | 400 | 92.25% | 93.00% |
+| simple_java | 100 | 63.00% | 64.00% |
+| simple_javascript | 50 | 66.00% | 60.00% |
+| multiple | 200 | 93.00% | 94.00% |
+| parallel | 200 | 82.00% | 85.00% |
+| parallel_multiple | 200 | 78.00% | 80.50% |
+| irrelevance | 240 | 85.00% | 69.17% |
+| live_simple | 258 | 68.99% | 72.87% |
+| live_multiple | 1053 | 65.62% | 68.47% |
+| live_parallel | 16 | 62.50% | 62.50% |
+| live_parallel_multiple | 24 | 62.50% | 58.33% |
+| live_irrelevance | 884 | 79.41% | 65.72% |
+| live_relevance | 16 | 81.25% | 93.75% |
+| multi_turn_base | 200 | 7.00% | 8.50% |
+| multi_turn_long_context | 200 | 4.50% | 4.00% |
+| multi_turn_miss_func | 200 | 2.50% | 12.50% |
+| multi_turn_miss_param | 200 | 6.00% | 7.00% |
+| memory_kv | 155 | 3.87% | 2.58% |
+| memory_vector | 155 | 9.68% | 12.90% |
+| memory_rec_sum | 155 | 21.94% | 19.35% |
+
+这轮 SFT 改善了部分调用匹配和多轮任务，但没有带来全面增强。完整单轮中，有适用工具时没有可解析调用的比例从 3.26% 降至 0.83%；无适用工具时的可解析调用率则从 19.40% 增至 33.54%。因此，调用意愿增强同时伴随明显的过度调用。此现象与训练数据侧重正例、负例多为澄清问题的特点一致，但未进行负例配比消融，不能据此确定因果。
+
+多轮中，官方 `empty_turn_model_response` 错误从 134 条降至 27 条，但 `force_terminated` 从 2 条增至 45 条；更多调用并不总能完成任务。记忆平均表现基本持平，三种后端的变化方向不一致。尤其是 SFT 的部分递归摘要初始化会连续生成至 token 上限，明显增加推理成本。保留了这些原始轨迹，没有通过缩短对话、跳过依赖或重试挑选结果来替换失败。
+
+推理异常：基线 18 条（12 条上下文超限、6 条调用缺少字段），SFT 35 条（31 条上下文超限、4 条调用缺少字段）；其中分别有 1、2 条发生在不计分的记忆初始化中。其余异常均被官方评分判为失败，没有异常被误计为正确。另有基线 6 条、SFT 3 条格式错误的单轮输出被 irrelevance 解析器视为未调用并计为正确，作为评分局限单独记录。所有样本均保留在原定分母中。这些成绩反映固定 40,960 上下文、每步最多 4,096 新 token 的设置，不能外推到更大推理预算。
+
+产物：`artifacts/extended_comparison/comparison.json` 保存分项与逐类别结果、配对区间及异常报告，`comparison.csv` 为分类表，`paired_cases.jsonl` 为逐题判定与错误详情；单轮调用诊断见 `artifacts/extended_single_decisions.json`。Memory 的题目共享场景记忆，未把它们当作独立样本计算普通 bootstrap 区间。原始输入、工具执行轨迹、记忆快照及评分在 `runs/extended_base_v1/`、`runs/extended_sft_v1/`。
+
+```bash
+USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
+  --baseline runs/extended_base_v1 --finetuned runs/extended_sft_v1 \
+  --output artifacts/extended_comparison
+USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
+  --baseline runs/format_base_v1 --finetuned runs/format_sft_v1 \
+  --output artifacts/format_comparison
+```
+
+### 完整格式敏感性结果
+
+| 指标 | 原模型 | LoRA SFT |
+| --- | ---: | ---: |
+| 26 种格式平均通过率 | 47.19%（2454/5200） | 47.60%（2475/5200） |
+| 不同格式最高与最低分差 | 71.0 个百分点 | 72.5 个百分点 |
+| 格式间标准差（官方样本标准差） | 25.93 个百分点 | 27.54 个百分点 |
+
+按原始题目聚类的配对 bootstrap 95% 区间为差值 **[-1.58, +2.37] 个百分点**，不支持稳定提升的结论。411 条由错变对、390 条由对变错，且某些格式明显退步：例如 verbose XML 输出、XML 工具说明、不带 TOOLCALL 标签的组合从 36.5% 降到 7.0%。这些结果不能解释为普遍的格式鲁棒性增强。完整 26 格式结果与逐题判定见 `artifacts/format_comparison/`；该指标不计入官方总分。
+
+评分兼容修复：BFCL 2026.3.23 的 JSON 提取正则在截断数组上出现指数回溯，导致 SFT 格式评分卡住。`scripts/bfcl_cli.py` 在本地适配层删除被懒惰通配符涵盖的重复对象组，保持匹配语言与最左匹配区间；不修改生成文本、JSON 解码或正确性规则。约 211 万次短串穷举/随机匹配对照通过，基线 5,200 条使用原解析器与修复后的对错判定、完整分数表一致。实际 JSON 格式输出另有 2,398 条解码结果一致，2 条在原解析器中超时、修复后正常返回解码失败。验证见 `artifacts/json_regex_validation.json`、`artifacts/format_parser_score_validation.json`、`artifacts/json_parser_actual_outputs_validation.json`，回归检查为 `scripts/test_bfcl_compat.py`。同时保留 `statistics` 的完整接口，修复早期小样本汇总兼容层缺失 `variance` 的问题。
 
 ## 常见问题与排查
 

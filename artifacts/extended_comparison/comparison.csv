@@ -1,0 +1,21 @@
+category,n,baseline_correct,sft_correct,baseline_accuracy,sft_accuracy,delta_pp,wrong_to_right,right_to_wrong,bootstrap_unit,paired_bootstrap_95ci_pp,bootstrap_note
+irrelevance,240,204,166,0.85,0.6916666666666667,-15.833333333333332,1,39,test_case,"[-20.833333333333336, -11.25]",
+live_irrelevance,884,702,581,0.7941176470588235,0.6572398190045249,-13.687782805429865,9,130,test_case,"[-16.176470588235293, -11.312217194570136]",
+live_multiple,1053,691,721,0.6562203228869895,0.6847103513770181,2.849002849002849,94,64,test_case,"[0.4748338081671415, 5.128205128205128]",
+live_parallel,16,10,10,0.625,0.625,0.0,2,2,test_case,"[-25.0, 25.0]",
+live_parallel_multiple,24,15,14,0.625,0.5833333333333334,-4.166666666666666,0,1,test_case,"[-12.5, 0.0]",
+live_relevance,16,13,15,0.8125,0.9375,12.5,2,0,test_case,"[0.0, 31.25]",
+live_simple,258,178,188,0.689922480620155,0.7286821705426356,3.875968992248062,20,10,test_case,"[0.0, 8.13953488372093]",
+memory_kv,155,6,4,0.03870967741935484,0.025806451612903226,-1.2903225806451613,3,5,,,Not computed: questions share a small set of scenario memory states.
+memory_rec_sum,155,34,30,0.21935483870967742,0.1935483870967742,-2.5806451612903225,12,16,,,Not computed: questions share a small set of scenario memory states.
+memory_vector,155,15,20,0.0967741935483871,0.12903225806451613,3.225806451612903,9,4,,,Not computed: questions share a small set of scenario memory states.
+multi_turn_base,200,14,17,0.07,0.085,1.5,6,3,test_case,"[-1.5, 4.5]",
+multi_turn_long_context,200,9,8,0.045,0.04,-0.5,3,4,test_case,"[-3.0, 2.0]",
+multi_turn_miss_func,200,5,25,0.025,0.125,10.0,22,2,test_case,"[5.5, 14.499999999999998]",
+multi_turn_miss_param,200,12,14,0.06,0.07,1.0,6,4,test_case,"[-2.0, 4.0]",
+multiple,200,186,188,0.93,0.94,1.0,7,5,test_case,"[-2.5, 4.5]",
+parallel,200,164,170,0.82,0.85,3.0,9,3,test_case,"[-0.5, 6.5]",
+parallel_multiple,200,156,161,0.78,0.805,2.5,15,10,test_case,"[-2.5, 7.5]",
+simple_java,100,63,64,0.63,0.64,1.0,1,0,test_case,"[0.0, 3.0]",
+simple_javascript,50,33,30,0.66,0.6,-6.0,1,4,test_case,"[-14.000000000000002, 2.0]",
+simple_python,400,369,372,0.9225,0.93,0.75,9,6,test_case,"[-1.0, 2.75]",

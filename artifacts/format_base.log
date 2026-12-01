@@ -1,0 +1,10 @@
+Scored cases: 5200 including prerequisites: 5200
+format_sensitivity: 5200 responses
+Traceback (most recent call last):
+  File "/home/lijishuo/tool-use-aug/scripts/run_extended_eval.py", line 153, in <module>
+    main()
+  File "/home/lijishuo/tool-use-aug/scripts/run_extended_eval.py", line 141, in main
+    subprocess.run(evaluate,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+  File "/home/lijishuo/miniconda3/envs/movies/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/lijishuo/tool-use-aug/.venv-sft/bin/python', 'scripts/bfcl_cli.py', 'evaluate', '--model', 'Qwen/Qwen3-1.7B', '--test-category', 'format_sensitivity', '--result-dir', '/home/lijishuo/tool-use-aug/runs/format_base_v1/result']' returned non-zero exit status 1.

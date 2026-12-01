@@ -1,10 +1,30 @@
 """Run the pinned BFCL CLI with an optional external BFCL v4 data directory."""
 
 import os
+import re
 import statistics
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+
+
+BFCL_JSON_PATTERN = r"\[\s*{.*?}\s*(?:,\s*{.*?}\s*)*\]"
+BOUNDED_JSON_PATTERN = r"\[\s*{.*?}\s*\]"
+
+
+def configure_json_parser():
+    from bfcl_eval.model_handler.parser import json_parser
+
+    def search(pattern, string, flags=0):
+        # The lazy wildcard already spans comma-separated objects. The repeated
+        # group is redundant, but introduces exponential backtracking when the
+        # array is truncated. Removing it preserves the leftmost match/span.
+        if pattern == BFCL_JSON_PATTERN:
+            pattern = BOUNDED_JSON_PATTERN
+        return re.search(pattern, string, flags)
+
+    # Local proxy: do not mutate Python's shared re module or other BFCL parsers.
+    json_parser.re = SimpleNamespace(**{**vars(re), 'search': search})
 
 
 def configure_data(directory: Path | None) -> Path:
@@ -29,7 +49,7 @@ def configure_score_summary() -> None:
         # standard deviation undefined and let its official CSV writer finish.
         return float("nan") if len(values) == 1 else statistics.stdev(values)
 
-    eval_runner_helper.statistics = SimpleNamespace(mean=statistics.mean, stdev=sample_stdev)
+    eval_runner_helper.statistics = SimpleNamespace(**{**vars(statistics), 'stdev': sample_stdev})
 
     category_score = eval_runner_helper.get_category_score
     weighted_accuracy = eval_runner_helper.calculate_weighted_accuracy
@@ -53,10 +73,14 @@ def configure_score_summary() -> None:
 
 
 if __name__ == "__main__":
+    if debug_seconds := os.environ.get('BFCL_DEBUG_STACK_SECONDS'):
+        import faulthandler
+        faulthandler.dump_traceback_later(int(debug_seconds), repeat=True)
     directory = os.environ.get("LOCAL_BFCL_DATA_DIR")
     configure_data(Path(directory) if directory else None)
     if sys.argv[1:2] == ["evaluate"]:
         configure_score_summary()
+        configure_json_parser()
 
     from bfcl_eval.__main__ import cli
 

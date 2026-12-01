@@ -1,0 +1,371 @@
+{
+  "scope": "Separate official Format Sensitivity study in Prompt mode; not part of the BFCL overall score.",
+  "baseline_run": "runs/format_base_v1",
+  "sft_run": "runs/format_sft_v1",
+  "generation": {
+    "temperature": 0.0,
+    "thinking": false,
+    "max_new_tokens_per_step": 4096,
+    "context_length": 40960,
+    "seed": 42,
+    "threads": 32,
+    "include_input_log": true
+  },
+  "categories": [
+    {
+      "category": "format_sensitivity",
+      "n": 5200,
+      "baseline_correct": 2454,
+      "sft_correct": 2475,
+      "baseline_accuracy": 0.47192307692307695,
+      "sft_accuracy": 0.47596153846153844,
+      "delta_pp": 0.40384615384615385,
+      "wrong_to_right": 411,
+      "right_to_wrong": 390,
+      "bootstrap_unit": "underlying_question",
+      "paired_bootstrap_95ci_pp": [
+        -1.576923076923077,
+        2.3653846153846154
+      ]
+    }
+  ],
+  "official_overall_score": null,
+  "note": "Web Search was excluded; no BFCL overall score is reported.",
+  "baseline_inference_errors": {
+    "model": "Qwen/Qwen3-1.7B",
+    "expected_scoreable_cases": 5200,
+    "bfcl_scored_cases": 5200,
+    "inference_error_count": 0,
+    "scoreable_inference_error_count": 0,
+    "memory_prerequisite_error_count": 0,
+    "inference_errors_credited_by_bfcl": 0,
+    "inference_errors_by_kind": {},
+    "inference_errors_by_category": {},
+    "bfcl_failures_by_type": {
+      "ast_decoder:decoder_failed": 1494,
+      "multiple_function_checker:wrong_count": 104,
+      "parallel_function_checker_no_order:cannot_find_match": 191,
+      "parallel_function_checker_no_order:wrong_count": 142,
+      "simple_function_checker:missing_optional": 58,
+      "simple_function_checker:missing_required": 12,
+      "simple_function_checker:unexpected_param": 6,
+      "simple_function_checker:wrong_count": 12,
+      "simple_function_checker:wrong_func_name": 91,
+      "type_error:nested": 7,
+      "type_error:simple": 64,
+      "value_error:dict_key": 2,
+      "value_error:list/tuple": 10,
+      "value_error:others": 108,
+      "value_error:string": 445
+    },
+    "cases": []
+  },
+  "sft_inference_errors": {
+    "model": "Qwen/Qwen3-1.7B",
+    "expected_scoreable_cases": 5200,
+    "bfcl_scored_cases": 5200,
+    "inference_error_count": 0,
+    "scoreable_inference_error_count": 0,
+    "memory_prerequisite_error_count": 0,
+    "inference_errors_credited_by_bfcl": 0,
+    "inference_errors_by_kind": {},
+    "inference_errors_by_category": {},
+    "bfcl_failures_by_type": {
+      "ast_decoder:decoder_failed": 1609,
+      "multiple_function_checker:wrong_count": 82,
+      "parallel_function_checker_no_order:cannot_find_match": 128,
+      "parallel_function_checker_no_order:wrong_count": 150,
+      "simple_function_checker:missing_optional": 21,
+      "simple_function_checker:missing_required": 7,
+      "simple_function_checker:unexpected_param": 7,
+      "simple_function_checker:wrong_count": 12,
+      "simple_function_checker:wrong_func_name": 106,
+      "type_error:nested": 9,
+      "type_error:simple": 57,
+      "value_error:dict_key": 1,
+      "value_error:list/tuple": 9,
+      "value_error:list_dict_count": 2,
+      "value_error:others": 128,
+      "value_error:string": 397
+    },
+    "cases": []
+  },
+  "format_headers": {
+    "baseline": {
+      "accuracy": 0.47192307692307695,
+      "correct_count": 2454,
+      "total_count": 5200,
+      "accuracy_max_delta": 71.0,
+      "accuracy_variance": 672.42,
+      "accuracy_std": 25.93,
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.405,
+        "correct_count": 81,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.645,
+        "correct_count": 129,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.455,
+        "correct_count": 91,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.685,
+        "correct_count": 137,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.645,
+        "correct_count": 129,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.645,
+        "correct_count": 129,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.71,
+        "correct_count": 142,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.675,
+        "correct_count": 135,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.69,
+        "correct_count": 138,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.695,
+        "correct_count": 139,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.655,
+        "correct_count": 131,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.66,
+        "correct_count": 132,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.065,
+        "correct_count": 13,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.01,
+        "correct_count": 2,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.05,
+        "correct_count": 10,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.595,
+        "correct_count": 119,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.365,
+        "correct_count": 73,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.59,
+        "correct_count": 118,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.045,
+        "correct_count": 9,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.0,
+        "correct_count": 0,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.035,
+        "correct_count": 7,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.535,
+        "correct_count": 107,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.58,
+        "correct_count": 116,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.535,
+        "correct_count": 107,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic": {
+        "accuracy": 0.665,
+        "correct_count": 133,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental": {
+        "accuracy": 0.635,
+        "correct_count": 127,
+        "total_count": 200
+      }
+    },
+    "sft": {
+      "accuracy": 0.47596153846153844,
+      "correct_count": 2475,
+      "total_count": 5200,
+      "accuracy_max_delta": 72.5,
+      "accuracy_variance": 758.54,
+      "accuracy_std": 27.54,
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.585,
+        "correct_count": 117,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.69,
+        "correct_count": 138,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.66,
+        "correct_count": 132,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.64,
+        "correct_count": 128,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.575,
+        "correct_count": 115,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.625,
+        "correct_count": 125,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.675,
+        "correct_count": 135,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.63,
+        "correct_count": 126,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.725,
+        "correct_count": 145,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.715,
+        "correct_count": 143,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.67,
+        "correct_count": 134,
+        "total_count": 200
+      },
+      "ret_fmt=json&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.705,
+        "correct_count": 141,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.04,
+        "correct_count": 8,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.02,
+        "correct_count": 4,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.075,
+        "correct_count": 15,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.55,
+        "correct_count": 110,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.07,
+        "correct_count": 14,
+        "total_count": 200
+      },
+      "ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.525,
+        "correct_count": 105,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.02,
+        "correct_count": 4,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.0,
+        "correct_count": 0,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.04,
+        "correct_count": 8,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.62,
+        "correct_count": 124,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.595,
+        "correct_count": 119,
+        "total_count": 200
+      },
+      "ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": {
+        "accuracy": 0.645,
+        "correct_count": 129,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic": {
+        "accuracy": 0.64,
+        "correct_count": 128,
+        "total_count": 200
+      },
+      "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental": {
+        "accuracy": 0.64,
+        "correct_count": 128,
+        "total_count": 200
+      }
+    }
+  }
+}

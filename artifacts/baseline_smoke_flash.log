@@ -1,0 +1,42 @@
+Loading model to GPU
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 62.51it/s]
+Model ready
+Generating batch 0, input shape (8, 289)
+8/18 elapsed=3.1s batch=3.1s
+Generating batch 8, input shape (8, 848)
+16/18 elapsed=5.6s batch=2.5s
+Generating batch 16, input shape (2, 1677)
+18/18 elapsed=7.8s batch=2.2s
+simple_python: 2 responses
+multiple: 2 responses
+parallel: 2 responses
+parallel_multiple: 2 responses
+irrelevance: 2 responses
+live_simple: 2 responses
+live_multiple: 2 responses
+live_irrelevance: 2 responses
+live_relevance: 2 responses
+Number of models evaluated:   0%|          | 0/1 [00:00<?, ?it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  4.46it/s]Number of models evaluated: 100%|██████████| 1/1 [00:00<00:00,  4.45it/s]
+🦍 Model: Qwen_Qwen3-1.7B-FC
+🔍 Running test: parallel
+✅ Test completed: parallel. 🎯 Accuracy: 100.00%
+🔍 Running test: parallel_multiple
+✅ Test completed: parallel_multiple. 🎯 Accuracy: 100.00%
+🔍 Running test: simple_python
+✅ Test completed: simple_python. 🎯 Accuracy: 100.00%
+🔍 Running test: multiple
+✅ Test completed: multiple. 🎯 Accuracy: 50.00%
+🔍 Running test: irrelevance
+✅ Test completed: irrelevance. 🎯 Accuracy: 100.00%
+🔍 Running test: live_multiple
+✅ Test completed: live_multiple. 🎯 Accuracy: 50.00%
+🔍 Running test: live_irrelevance
+✅ Test completed: live_irrelevance. 🎯 Accuracy: 50.00%
+🔍 Running test: live_relevance
+✅ Test completed: live_relevance. 🎯 Accuracy: 100.00%
+🔍 Running test: live_simple
+✅ Test completed: live_simple. 🎯 Accuracy: 100.00%
+📈 Aggregating data to generate leaderboard score table...
+🏁 Evaluation completed. See /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_overall.csv for overall evaluation results on BFCL V4.
+⚠️  Partial evaluation for a single category is enabled (--partial-run flag is set). Accuracy scores are computed only on the subset of entries present in the model result files, which may differ from a full evaluation and from the official leaderboard score.
+See /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_live.csv, /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_non_live.csv, /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_multi_turn.csv, /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_agentic.csv and /home/lijishuo/tool-use-aug/runs/baseline_smoke_flash/score/data_format_sensitivity.csv for detailed evaluation results on each sub-section categories respectively.

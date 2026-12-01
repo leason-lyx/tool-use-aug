@@ -1,0 +1,21 @@
+Scored cases: 37 including prerequisites: 52
+irrelevance: 2 responses
+live_irrelevance: 2 responses
+live_multiple: 2 responses
+live_parallel: 2 responses
+live_parallel_multiple: 2 responses
+live_relevance: 2 responses
+live_simple: 2 responses
+memory_kv: 1 responses
+memory_rec_sum: 1 responses
+memory_vector: 1 responses
+multi_turn_base: 2 responses
+multi_turn_long_context: 2 responses
+multi_turn_miss_func: 2 responses
+multi_turn_miss_param: 2 responses
+multiple: 2 responses
+parallel: 2 responses
+parallel_multiple: 2 responses
+simple_java: 2 responses
+simple_javascript: 2 responses
+simple_python: 2 responses

@@ -1,0 +1,55 @@
+{
+  "report_version": "2026-12-01-draft",
+  "data_manifest": "artifacts/sft_data_manifest.json",
+  "main_results": "artifacts/extended_comparison/comparison.json",
+  "format_results": "artifacts/format_comparison/comparison.json",
+  "decision_diagnostics": "artifacts/extended_single_decisions.json",
+  "exploration_status": "Question only; design, results and cases intentionally unfilled.",
+  "members_status": "Pending user-provided names, division of work and personal reflections.",
+  "references": [
+    {
+      "title": "Timo Schick 等. Toolformer: Language Models Can Teach Themselves to Use Tools. 2023.",
+      "url": "https://arxiv.org/abs/2302.04761"
+    },
+    {
+      "title": "Shunyu Yao 等. ReAct: Synergizing Reasoning and Acting in Language Models. 2023.",
+      "url": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "title": "Minghao Li 等. API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs. EMNLP, 2023.",
+      "url": "https://arxiv.org/abs/2304.08244"
+    },
+    {
+      "title": "Edward J. Hu 等. LoRA: Low-Rank Adaptation of Large Language Models. 2021.",
+      "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "title": "Qwen Team. Qwen3-1.7B 官方模型说明与权重.",
+      "url": "https://huggingface.co/Qwen/Qwen3-1.7B"
+    },
+    {
+      "title": "Berkeley Function Calling Leaderboard. 官方评测代码；本实验固定 bfcl-eval 2026.3.23.",
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
+    },
+    {
+      "title": "Huanzhi Mao 等. BFCL V4: Memory. 2025.",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/16_bfcl_v4_memory.html"
+    },
+    {
+      "title": "Huanzhi Mao 等. BFCL V4: Format Sensitivity. 2025.",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/17_bfcl_v4_prompt_variation.html"
+    },
+    {
+      "title": "Glaive AI. glaive-function-calling-v2 数据集与数据卡.",
+      "url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2"
+    }
+  ],
+  "input_sha256": {
+    "artifacts/sft_data_manifest.json": "c2382b01f87d007aa730d0071e2e7436877f6ef292f2dac1d7fbf19b15f1d216",
+    "artifacts/extended_comparison/comparison.json": "74e111a532730d0efc33ac569217059baa888969b399340a8dc706ccd7749eed",
+    "artifacts/format_comparison/comparison.json": "03c234979fa79d1e5232a802d9a190e6ecc5033a501f619d3d068eb9777b0e42",
+    "artifacts/extended_single_decisions.json": "2969b891004d61a1db901b81875edee51fe6c0efa777b011f8e7edbd21e4e939",
+    "artifacts/call_decision_audit.json": "c5816986e1ba11a50b44276fbc0f5cd97b1365a6f890b3e1faaceb2a56905a89",
+    "runs/lora_sft_v2/training_summary.json": "be479192a864db8ce3dcf05e9c8a9d9119f57473b5b31775885a14361fa7bb51"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "question": "Does LoRA SFT change sensitivity to candidate-tool order?",
+  "intervention": "Reverse only function-list order on the same 100 multiple and 100 live_multiple cases; keep queries, tool schemas, decoding and scoring fixed.",
+  "results": {
+    "baseline": [
+      {
+        "category": "multiple",
+        "n": 100,
+        "changed_prompt_count": 100,
+        "original_accuracy": 0.92,
+        "reversed_accuracy": 0.93,
+        "delta_pp": 1.0,
+        "paired_95ci_pp": [
+          0.0,
+          3.0
+        ],
+        "correctness_flips": 1,
+        "wrong_to_right": 1,
+        "right_to_wrong": 0
+      },
+      {
+        "category": "live_multiple",
+        "n": 100,
+        "changed_prompt_count": 100,
+        "original_accuracy": 0.56,
+        "reversed_accuracy": 0.57,
+        "delta_pp": 1.0,
+        "paired_95ci_pp": [
+          -7.000000000000001,
+          10.0
+        ],
+        "correctness_flips": 19,
+        "wrong_to_right": 10,
+        "right_to_wrong": 9
+      }
+    ],
+    "sft": [
+      {
+        "category": "multiple",
+        "n": 100,
+        "changed_prompt_count": 100,
+        "original_accuracy": 0.96,
+        "reversed_accuracy": 0.93,
+        "delta_pp": -3.0,
+        "paired_95ci_pp": [
+          -7.000000000000001,
+          0.0
+        ],
+        "correctness_flips": 3,
+        "wrong_to_right": 0,
+        "right_to_wrong": 3
+      },
+      {
+        "category": "live_multiple",
+        "n": 100,
+        "changed_prompt_count": 100,
+        "original_accuracy": 0.62,
+        "reversed_accuracy": 0.64,
+        "delta_pp": 2.0,
+        "paired_95ci_pp": [
+          -6.0,
+          10.0
+        ],
+        "correctness_flips": 16,
+        "wrong_to_right": 9,
+        "right_to_wrong": 7
+      }
+    ]
+  },
+  "limits": "One deterministic reversal and one training seed; cannot establish robustness to arbitrary permutations or unseen tools."
+}

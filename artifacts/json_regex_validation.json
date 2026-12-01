@@ -1,0 +1,8 @@
+{
+  "checks": 2115539,
+  "exhaustive_alphabet": "[]{}, ",
+  "exhaustive_max_length": 8,
+  "random_cases": 100000,
+  "seed": 42,
+  "result": "identical match spans"
+}
