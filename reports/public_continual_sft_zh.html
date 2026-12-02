@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>公开数据增训实验</title><style>
+@page { size: A4; margin: 17mm 18mm 18mm;
+  @top-right { content: "小语言模型 Tool Use · 实验报告初稿"; font: 8pt "Noto Sans CJK SC"; color:#64748b; }
+  @bottom-left { content: "2026-12-02  |  公开数据增训 · 同题对照"; font: 8pt "Noto Sans CJK SC"; color:#64748b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Noto Sans CJK SC"; color:#64748b; }
+}
+* { box-sizing:border-box; }
+body { font-family:"Noto Sans CJK SC",sans-serif; font-size:10pt; line-height:1.65; color:#213047; }
+.page { break-after:page; }
+.page:last-child { break-after:auto; }
+h1 { font-size:20pt; line-height:1.35; color:#133b52; margin:5mm 0 5mm; border-bottom:1.5pt solid #087f8c; padding-bottom:3mm; }
+h2 { font-size:12.5pt; line-height:1.4; margin:5mm 0 2mm; color:#13566b; break-after:avoid; }
+h3 { font-size:10.5pt; margin:3mm 0 1mm; break-after:avoid; }
+p { margin:2.5mm 0; orphans:3; widows:3; }
+ul,ol { padding-left:6mm; margin:2mm 0; }
+li { margin-bottom:1.5mm; }
+table { border-collapse:collapse; width:100%; margin:3mm 0; font-size:9pt; line-height:1.5; }
+thead { display:table-header-group; }
+tr { break-inside:avoid; }
+th { background:#e8f2f4; color:#133b52; text-align:left; border-bottom:1pt solid #9bbbc4; padding:2mm; }
+td { border-bottom:.5pt solid #dae3e9; padding:1.8mm 2mm; vertical-align:top; overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#f7fafb; }
+.dense { font-size:8.5pt; } .dense td { padding:1.1mm 1.8mm; }
+.note { background:#eff6f8; border-left:3pt solid #087f8c; padding:3mm 4mm; margin:4mm 0; }
+.warning { background:#fff6e8; border-left-color:#bc7a21; }
+.small { font-size:8.5pt; color:#58677c; }
+.tag { font-size:10pt; letter-spacing:1pt; color:#087f8c; margin-top:12mm; }
+.cover-title { font-size:29pt; border:0; line-height:1.45; margin:8mm 0; }
+.subtitle { font-size:14pt; color:#526780; margin-bottom:7mm; }
+.blank { border:1pt dashed #b4c3cd; padding:4mm; min-height:26mm; margin:4mm 0; color:#6a7b8b; }
+a { color:#126881; text-decoration:none; overflow-wrap:anywhere; }
+code,pre { font-family:"DejaVu Sans Mono","Noto Sans CJK SC",monospace; }
+code { font-size:8.5pt; overflow-wrap:anywhere; }
+pre { font-size:7.8pt; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; background:#f0f4f7; padding:3mm; border: .5pt solid #dbe4ec; }
+figure { margin:3mm 0; break-inside:avoid; }
+figure img { width:100%; }
+figcaption { font-size:8.5pt; color:#58677c; }
+.refs { font-size:8.8pt; line-height:1.6; } .refs li { margin:3mm 0; }
+</style><body><section class="page"><h1>公开多轮与调用决策数据增训</h1>
+<h2>1 问题与实验设计</h2>
+<p>前期 Glaive SFT 只监督首轮调用决策，多轮工具结果解释和停止行为缺少直接训练。此前 harness 能修复个别首轮路径错误，但没有稳定提高整段成功率。本实验检验：补充公开多轮与无调用数据，能否在不增加 harness 的情况下改善现有模型？</p>
+<p>从原 LoRA SFT 适配器继续训练，基础权重保持 Qwen3-1.7B，旧权重不覆盖。只做一个混合数据方案，无来源消融。保留原 SFT 为对照，推理维持 BF16、非思考、temperature=0、seed=42、每步 4096 新 token、40960 上下文，使用同一官方 FC handler。</p>
+<h2>2 数据与处理</h2>
+<table class="dense"><thead><tr><th>来源</th><th>训练样本</th><th>验证样本</th><th>监督内容</th></tr></thead><tbody><tr><td>APIGen-MT-5k</td><td>1024</td><td>64</td><td>完整历史后的调用与工具返回后的回答</td></tr><tr><td>When2Call train_sft</td><td>512</td><td>32</td><td>追问 / 无法调用等决策</td></tr><tr><td>Hammer irrelevance</td><td>512</td><td>32</td><td>无适用工具时不调用</td></tr><tr><td>Glaive 原划分回放</td><td>1024</td><td>64</td><td>保留原有调用与不调用能力</td></tr></tbody></table>
+<p>APIGen 每个源对话取两个位置；训练来自 512 个对话，验证来自另 32 个。每条保留完整历史，工具返回和历史回复仅作上下文，只监督下一条 assistant 输出；超过 8192 token 的位置过滤，不截断。移除 think 工具及配对返回以保持非思考设置。APIGen 工具调用经 schema 检查；没有重新执行公开商业领域环境。</p>
+<p>按用户序列去重，与 BFCL 做至少 8 词精确重合或连续 13 词过滤，排除 When2Call 3 条、Hammer 24 条候选；按原始对话隔离验证集。仅文本过滤，不能保证无语义污染。Hammer 的空调用标签转换为固定无适用工具说明，自动负例标签未逐条人工复核。</p>
+<h2>3 训练设置</h2>
+<table class="dense"><thead><tr><th>项目</th><th>设置</th></tr></thead><tbody><tr><td>LoRA</td><td>继续原 r=16 / alpha=32 / dropout=0.05，七类线性层</td></tr><tr><td>训练</td><td>3072 样本，1 epoch，192 steps；LR=3e-5，micro=1，累积=16</td></tr><tr><td>长度 / 标签</td><td>上限 8192；训练输入 6,004,503 token；监督 149,581 token</td></tr><tr><td>模型选择</td><td>每 48 步验证；选择 checkpoint-192，仅依据验证 loss</td></tr><tr><td>验证 loss</td><td>0.9139 → 0.2982</td></tr><tr><td>训练资源</td><td>A100 80GB；实测峰值分配 18.27 GiB；恢复后计时 27.9 分钟（不含迁移前）</td></tr></tbody></table></section><section class="page"><h1>公开数据增训：同题完整分类评测</h1>
+<h2>4 分类结果</h2>
+<p>完整单轮 3641 条与四类多轮 800 条，共 4441 条。测试样本与原 SFT 相同；不含本轮未评测的 Memory、Web 和格式敏感性，不报告官方总分。</p>
+<table class="dense"><thead><tr><th>类别</th><th>N</th><th>原 SFT</th><th>增训后</th><th>变化 pp</th></tr></thead><tbody><tr><td>irrelevance</td><td>240</td><td>166/240 (69.17%)</td><td>226/240 (94.17%)</td><td>+25.00</td></tr><tr><td>live_irrelevance</td><td>884</td><td>581/884 (65.72%)</td><td>837/884 (94.68%)</td><td>+28.96</td></tr><tr><td>live_multiple</td><td>1053</td><td>721/1053 (68.47%)</td><td>391/1053 (37.13%)</td><td>-31.34</td></tr><tr><td>live_parallel</td><td>16</td><td>10/16 (62.50%)</td><td>5/16 (31.25%)</td><td>-31.25</td></tr><tr><td>live_parallel_multiple</td><td>24</td><td>14/24 (58.33%)</td><td>9/24 (37.50%)</td><td>-20.83</td></tr><tr><td>live_relevance</td><td>16</td><td>15/16 (93.75%)</td><td>7/16 (43.75%)</td><td>-50.00</td></tr><tr><td>live_simple</td><td>258</td><td>188/258 (72.87%)</td><td>145/258 (56.20%)</td><td>-16.67</td></tr><tr><td>multi_turn_base</td><td>200</td><td>17/200 (8.50%)</td><td>6/200 (3.00%)</td><td>-5.50</td></tr><tr><td>multi_turn_long_context</td><td>200</td><td>8/200 (4.00%)</td><td>4/200 (2.00%)</td><td>-2.00</td></tr><tr><td>multi_turn_miss_func</td><td>200</td><td>25/200 (12.50%)</td><td>5/200 (2.50%)</td><td>-10.00</td></tr><tr><td>multi_turn_miss_param</td><td>200</td><td>14/200 (7.00%)</td><td>13/200 (6.50%)</td><td>-0.50</td></tr><tr><td>multiple</td><td>200</td><td>188/200 (94.00%)</td><td>108/200 (54.00%)</td><td>-40.00</td></tr><tr><td>parallel</td><td>200</td><td>170/200 (85.00%)</td><td>105/200 (52.50%)</td><td>-32.50</td></tr><tr><td>parallel_multiple</td><td>200</td><td>161/200 (80.50%)</td><td>139/200 (69.50%)</td><td>-11.00</td></tr><tr><td>simple_java</td><td>100</td><td>64/100 (64.00%)</td><td>40/100 (40.00%)</td><td>-24.00</td></tr><tr><td>simple_javascript</td><td>50</td><td>30/50 (60.00%)</td><td>12/50 (24.00%)</td><td>-36.00</td></tr><tr><td>simple_python</td><td>400</td><td>372/400 (93.00%)</td><td>323/400 (80.75%)</td><td>-12.25</td></tr></tbody></table>
+<p>成绩遵循官方类别评分；调用匹配与多轮状态/执行检查是不同指标。对照复用原完整评测输出，解码配置保持一致，但 vLLM 批处理数值差异仍可能影响贪心输出。</p>
+<p>在相同 4441 条范围内，推理异常：原 SFT 31 条，增训后 8 条；均保留并计入分母。</p></section><section class="page"><h1>公开数据增训：能力收益与过度调用</h1>
+<h2>5 汇总与副作用</h2>
+<table class="dense"><thead><tr><th>指标</th><th>原 SFT</th><th>增训后</th><th>变化 pp</th></tr></thead><tbody><tr><td>四类多轮</td><td>64/800 (8.00%)</td><td>28/800 (3.50%)</td><td>-4.50</td></tr><tr><td>适用工具单轮</td><td>1933/2517 (76.80%)</td><td>1284/2517 (51.01%)</td><td>-25.78</td></tr><tr><td>无适用工具逐题通过率</td><td>747/1124 (66.46%)</td><td>1063/1124 (94.57%)</td><td>+28.11</td></tr><tr><td>无适用工具调用率（低为好）</td><td>33.54%</td><td>5.43%</td><td>解析指标</td></tr></tbody></table><p>多轮差值的配对 bootstrap 95% 区间 [-6.50, -2.62] pp；适用工具单轮差值的配对 bootstrap 95% 区间 [-27.61, -23.96] pp。seed=42，20,000 次按题重采样；不反映训练种子不确定性。</p>
+<p>可解析调用率不是执行成功率，也不等同于官方 irrelevance 得分。非法调用被官方计对的样本数：3 → 0。必须同时检查正常调用成功率，避免把一律拒绝当作改善。</p>
+<h2>6 文件系统诊断</h2>
+<table class="dense"><thead><tr><th>50 条文件系统任务</th><th>原 SFT</th><th>增训后</th></tr></thead><tbody><tr><td>整段通过</td><td>2</td><td>1</td></tr><tr><td>首轮通过（附加诊断）</td><td>23</td><td>3</td></tr><tr><td>模型调用（共同 49 条轨迹）</td><td>397</td><td>111</td></tr><tr><td>执行错误</td><td>129</td><td>37</td></tr><tr><td>连续相同调用</td><td>37</td><td>0</td></tr></tbody></table>
+<p>首轮通过不代表整段完成。连续重复按同一用户轮内相邻调用 AST 相同计数，不意味着每次重复都不合理。相同轨迹子集用于成本比较，推理异常仍纳入 50 条主指标。</p>
+<h2>7 适用边界与可复现材料</h2>
+<p>本轮是跨航空/零售与其他工具数据的混合迁移实验，没有训练专门文件系统轨迹。一个种子、一个配比、一次增训不能说明哪个来源有效，也不能声称任意多轮环境都已解决。BFCL 已用于前期诊断，仍需要独立留出任务确认泛化。</p>
+<p class="small">配置：configs/public_continual_sft.json、public_continual_protocol.json；数据清单：artifacts/public_continual_data_manifest.json；结果：artifacts/public_continual_comparison/；复现：docs/public_continual_sft.html；适配器：runs/public_continual_sft_v1/adapter。来源：huggingface.co/datasets/Salesforce/APIGen-MT-5k、nvidia/When2Call、MadeAgents/xlam-irrelevance-7.5k，固定 revision 与 SHA 见数据清单。仅本地保存，无权重上传或 Git 推送。</p>
+</section><section class="page"><h1>公开数据增训：失败机制与补充对照</h1>
+<h2>8 本轮结论</h2>
+<p>这套混合增训配方未达到增强目标。无适用工具时的调用明显减少，但正常工具任务和多轮任务显著退步。适用工具任务中没有可解析调用的比例从 0.83% 升至 37.58%（21 → 946 条），表现为过度追问或拒绝，不能将少调用直接解释为效率提升。</p>
+<p>1733/3072（56.4%）训练目标为无工具调用的自然语言回答，其中包含正常执行后的汇报，并非全部负例；原首轮训练的无调用目标占 20%。两者对应不同交互阶段，不能直接作因果解释。拒绝/追问占比、领域迁移差异、调用能力遗忘均是待消融验证的解释。</p>
+<table class="dense"><thead><tr><th>案例</th><th>请求</th><th>增训后回答</th></tr></thead><tbody><tr><td>simple_python_32</td><td>Calculate the final speed of an object dropped from 100 m without air resistance.</td><td>To calculate the final speed of the object, I&#x27;ll need the initial velocity. Could you please provide that?</td></tr><tr><td>multiple_5</td><td>What is the wind speed and temperature in location given by coordinates 46.603354,1.8883340 on December 13, 2019?</td><td>The available tools do not support this request.</td></tr><tr><td>live_multiple_6-3-1</td><td>我可以创建一个名为&#x27;DevelopmentEnv&#x27;的workspace，基于&#x27;feature-branch&#x27;吗？</td><td>To create a new workspace, I need to know the name of the base branch in the aweme git repository. Could you please provide that?</td></tr></tbody></table>
+<p>目录案例 _0 中，有 pwd/ls 可用却直接向用户索要当前目录和文件名；案例 _10 仍在错误父目录 mkdir，虽然不再重复创建。“停止”行为有所变化，但查询信息和跟踪状态的能力没有同步改善。</p>
+<h2>9 相同反馈 harness 的补充对照</h2>
+<p>主实验发现退化后，对增训模型使用之前固定的 feedback harness。比较相同 50 条文件系统任务；这是后续探索，不替换主实验结果，也未用于选择检查点。</p>
+<table class="dense"><thead><tr><th>相同 feedback harness</th><th>原 SFT</th><th>增训后</th></tr></thead><tbody><tr><td>完整对话通过</td><td>2/50</td><td>1/50</td></tr><tr><td>模型调用</td><td>482</td><td>194</td></tr><tr><td>额外观察调用</td><td>1044</td><td>476</td></tr><tr><td>连续重复模型调用</td><td>53</td><td>3</td></tr></tbody></table>
+<p>完整对话成功率变化 -2.0 pp；配对 bootstrap 95% 区间 [-6.0, +0.0]。本轮没有观察到增训与状态反馈的互补收益。</p>
+<p>旧模型保留，不用本次检查点替换。下一步可在独立开发集上对照更低的无调用数据占比、更多正向调用回放，以及“需工具查询 / 需用户补充”的成对数据；不能只靠增加拒绝样本优化 irrelevance 分数。</p></section></body></html>

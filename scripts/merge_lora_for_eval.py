@@ -1,4 +1,5 @@
 """Export the selected adapter as a standalone BF16 checkpoint for vLLM."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,15 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 def main():
-    base = '/data/public_models/Qwen3-1.7B'
-    adapter = 'runs/lora_sft_v2/adapter'
-    output = Path('model_checkpoints/Qwen3-1.7B-LoRA-SFT')
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--base',default='/data/public_models/Qwen3-1.7B')
+    parser.add_argument('--adapter',default='runs/lora_sft_v2/adapter')
+    parser.add_argument('--output',type=Path,default=Path('model_checkpoints/Qwen3-1.7B-LoRA-SFT'))
+    args=parser.parse_args()
+    base,adapter,output=args.base,args.adapter,args.output
     if (output / 'merge_provenance.json').exists():
+        old=json.loads((output/'merge_provenance.json').read_text())
+        assert old['base']==base and old['adapter']==adapter, 'Export provenance mismatch'
         print('Already exported:', output)
         return
     assert not output.exists(), 'Refusing to overwrite an incomplete/existing export.'

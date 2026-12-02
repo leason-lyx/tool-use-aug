@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>文件系统 harness 实验复现</title>
+<h1>文件系统多轮任务：观察状态与停止提示</h1>
+<p>固定已有 LoRA SFT 权重，不重新训练。全选 BFCL v4 固定版本 multi_turn_base 中 involved_classes 包含 GorillaFileSystem 的 50 条任务，保留所有轮次。首轮三组为 baseline、state、guard。检查后另加 feedback 组：将状态观察置于最近的工具反馈位置，明确比较请求父目录与 pwd，对返回 None 的 mkdir/touch/echo 添加完成提示，并保留原始返回值。feedback 属后续探索，不是独立验证集。协议见 configs/filesystem_harness_protocol.json；各组样本清单保存在对应 runs 目录。</p>
+<p>state 在首次模型查询前、每批模型工具执行后的下一次查询前，通过实际可用的 pwd/ls 获取状态；把观察结果更新到 system 提示。guard 额外提示成功写入可返回 None，不要重复成功写入或在条件不变时重试失败调用，任务完成后停止，信息不足时询问。guard 是软提示，没有硬拦截调用。不得把 initial_config、标准答案或调试 state_info 作为提示内容。</p>
+<p>保持 BF16、非思考、temperature=0、seed=42、4096 输出 token/步、40960 上下文及官方模型步数限制。额外观察调用计入总成本，因此并非相同总工具预算。完整模型输出在 result/，观察记录在 harness_observations/，用于系统评分的实际合并轨迹在 result_with_observers/；后者将实际执行的观察调用插入对应模型步之前，不将其伪称为模型生成。评分使用官方 partial-eval，同一原始模型输出的观察插入不影响可变环境状态。只有整个对话通过才计主指标成功。</p>
+<pre>
+# 先选择空闲 GPU 和未占用端口；以下三条顺序运行
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_baseline_v1 --filesystem-harness baseline
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_state_v1 --filesystem-harness state
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_guard_v1 --filesystem-harness guard
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_feedback_v1 --filesystem-harness feedback
+USE_TF=0 .venv-sft/bin/python scripts/test_filesystem_harness.py
+USE_TF=0 .venv-sft/bin/python scripts/analyze_filesystem_harness.py --include-feedback
+.venv-sft/bin/python scripts/package_filesystem_harness.py
+</pre>
+<p>路径、版本和底层依赖与 docs/reproduce_sft.html 一致。主要结果写入 artifacts/filesystem_harness/comparison.json。连续重复调用定义为同一用户轮内相邻的模型执行调用 AST 一致；忽略 harness 观察调用，但不忽略模型自己调用的 pwd/ls。此代理指标不意味着每一次重复均不合理。执行错误统计工具返回 error 字段或执行异常字符串；与单轮 irrelevance 中无适用工具仍调用的指标不同。</p>
+<p>附加首轮诊断：在已完成的轨迹上，仅用官方 checker 检查第一轮，研究收益是否在后续轮次丢失。此为探索性指标，不能替代整段对话主指标。对最初观察到的 mkdir 案例重放验证实际路径；标准答案只用于离线检查。50 条样本及提示设计均属探索阶段，没有独立留出验证集，也没有证明能改善所有多轮类别或单轮不相关工具判断。</p>
+<p>新增实验的压缩原始记录在 artifacts/filesystem_harness/run_records.tar.gz，校验和及代码指纹见同目录 repro_manifest.json。可从项目根目录 tar -xzf 该文件恢复 runs 目录。未包含任何权重，也未提交或推送 GitHub。</p>
+<h2>本轮结论</h2><p>原始 / 状态前缀 / 状态加停止提示 / 最近工具反馈：完整对话通过数依次为 2、3、4、2（各 50 条）；最近反馈首轮通过从 23 提升至 29，但未提升整段通过数，且在共同拥有完整轨迹的 49 条任务上，总调用从 404 增至 1497（基线另 1 条发生推理异常，仍按失败计入 50 条主指标）。前三种提示的整体收益区间亦包含零。故主报告深入探索部分暂不替换为有效方法；完整独立实验报告见 reports/filesystem_harness_experiment_zh.pdf。</p>

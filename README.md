@@ -628,3 +628,26 @@ BFCL 的 `format_sensitivity` 题型只支持 prompting 模式模型，不能用
    - `out_of_memory` / `connection_error` / `timeout`：调低 `generation.threads`、调整 `server.memory_fraction` 或增大 `tensor_parallel_size`。
 2. 再看 `runs/<run_name>/server.log` 查看推理引擎侧的详细报错。
 3. 在看板的「Bad case 分布」中直接点击对应推理异常类型，逐题点开右侧「展开推理异常堆栈」与左侧对话轨迹定位具体轮次。
+
+### 文件系统 harness 探索实验（2026-12-01）
+
+固定 SFT 权重，对 `multi_turn_base` 全部 50 条文件系统任务比较原始流程、状态前缀、停止提示及最近工具反馈。整段通过数分别为 2、3、4、2；最近反馈修正了两个目录案例，首轮通过由 23 增至 29，但尚未证明端到端收益或减少无效调用。因此主报告预留的深入探索部分暂未替换。
+
+- [独立实验报告（中文 PDF）](reports/filesystem_harness_experiment_zh.pdf)
+- [协议、运行与指标说明](docs/filesystem_harness_experiment.html)
+- [全部对照、配对分析及案例](artifacts/filesystem_harness/comparison.json)
+- [原始记录压缩包及校验和](artifacts/filesystem_harness/repro_manifest.json)
+
+主指标保留全部 50 条；基线 1 条推理异常按失败计入，成本统一比较共同有完整轨迹的 49 条任务。所有新材料仅本地保存，未提交或推送 GitHub。
+
+### 公开数据继续 SFT（2026-12-01—02）
+
+在原 LoRA 适配器上，以 APIGen-MT、When2Call、Hammer 无适用工具负例和 Glaive 回放组成的 3,072 个样本继续训练一轮，并完成相同 4,441 条单轮/多轮测试。本次配方没有整体收益：多轮成功率 8.0% → 3.5%，适用工具单轮成功率 76.80% → 51.01%；无适用工具时调用率虽由 33.54% 降至 5.43%，却伴随大量过度追问/拒绝。追加相同反馈 harness 的 50 条对照也没有收益。旧模型保留，不以这版替换。
+
+- [公开数据增训报告（中文 PDF）](reports/public_continual_sft_zh.pdf)
+- [数据来源、清洗、训练和复现说明](docs/public_continual_sft.html)
+- [完整分类与逐题对照](artifacts/public_continual_comparison/comparison.json)
+- [训练配置](configs/public_continual_sft.json)、[来源及样本清单](artifacts/public_continual_data_manifest.json)
+- [原始运行记录与代码快照校验](artifacts/public_continual_comparison/repro_manifest.json)
+
+所有改动仅本地保存，权重未上传，也未提交或推送 GitHub。

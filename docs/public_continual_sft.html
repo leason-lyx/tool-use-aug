@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>公开数据 LoRA 增训复现说明</title>
+<h1>公开多轮与调用决策数据增训</h1>
+<p>目标：固定 Qwen3-1.7B，在既有 Glaive LoRA SFT 适配器上继续训练，检验多轮交互和无适用工具时的判断是否改善。本轮不加入额外 harness，不改变官方工具定义或评分程序，不上传权重或提交 GitHub。</p>
+<h2>来源与清洗</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/Salesforce/APIGen-MT-5k">Salesforce/APIGen-MT-5k</a>，revision abc4a517d67c541f85f6470cbd8fd3186b36830e，CC-BY-NC-4.0。公开 5000 对话主要为航空/零售。为保持非思考模式，移除 think 工具、对应调用及返回；其余用户、系统政策和工具返回保留。</li>
+<li><a href="https://huggingface.co/datasets/nvidia/When2Call">nvidia/When2Call</a>，revision 0582f7749df63a96fdc3070932e83e72396ace53，CC-BY-4.0。只下载 train_sft，未下载该资源的 BFCL 派生测试集。</li>
+<li><a href="https://huggingface.co/datasets/MadeAgents/xlam-irrelevance-7.5k">MadeAgents/xlam-irrelevance-7.5k</a>，revision 34323bf09efc7e4a394998a0fa91ff997617c369。保持原工具候选和查询，将空调用标签转换为固定的自然语言无适用工具说明。数据源的自动负例标签未逐条进行人工复核。</li>
+<li>从原 Glaive 训练/验证划分各抽取回放样本，保留原监督目标；原验证样本不用于训练。</li>
+</ul>
+<p>所有公开候选都与 BFCL 顶层用户请求做规范化文本检查：至少 8 词的精确重合或连续 13 词重合即排除，避免把简短寒暄误判为污染。剔除 3 条 When2Call、24 条 Hammer 候选。还做跨来源用户序列去重、源对话分组、APIGen 调用 schema 检查和长度过滤。详细过滤数见 artifacts/public_continual_data_manifest.json；schema/长度检查仅对按固定随机顺序遍历至配额满足的候选执行，不应把计数当成全部原始数据的错误率。</p>
+<p>训练 3072 样本：APIGen 1024、When2Call 512、Hammer 512、Glaive 回放 1024。验证 192：对应 64、32、32、64。APIGen 每个源对话取两个决策位置：已有工具返回后的调用、紧随工具返回的自然语言回答。每个样本保留决策前全部历史，仅监督接下来的 assistant 输出；不是只保留首轮，也不是对整个对话每个 token 都计算 loss。训练的 APIGen 部分来自 512 个源对话，验证来自另 32 个对话。超过 8192 token 的窗口丢弃，尝试同源其他位置，不截断上下文。</p>
+<h2>训练与评测</h2>
+<p>继续训练 runs/lora_sft_v2/adapter 中原有 LoRA 参数；基础权重仍为 /data/public_models/Qwen3-1.7B。r=16、alpha=32、dropout=0.05，原七类线性层，BF16/SDPA，micro-batch=1、梯度累积=16、学习率=3e-5、1 epoch、192 steps，每 48 步验证/保存，按验证 loss 选择检查点。原始适配器与已合并模型不覆盖。各次训练的完整配置、环境、日志和适配器在 runs/public_continual_sft_v1。</p>
+<p>评测完整 single_turn 与 multi_turn，共 3641+800=4441 条。与 runs/extended_sft_v1 使用相同测试 ID、非思考 FC 格式、temperature=0、seed=42、4096 输出 token/步及 40960 上下文。Memory、Web 和格式敏感性不在本轮范围，不报告 BFCL 官方总分。原始模型输出、逐题官方评分与异常记录保留在 runs/public_continual_eval_v1。</p>
+<p>负例增加可能同时减少必要调用，因此同时报告 2517 条适用工具任务的成功率，以及 1124 条无适用工具任务的可解析调用率；后者不等同于官方 irrelevance 得分。文件系统子集全选 50 条，以整段通过为主；成本只在两模型共同拥有轨迹的样本上配对比较，推理异常仍纳入主指标分母。</p>
+<h2>复现命令</h2>
+<pre>
+# 环境沿用 docs/reproduce_sft.html；下载需要原站代理 127.0.0.1:17890
+.venv-sft/bin/python scripts/download_public_continual_data.py
+USE_TF=0 .venv-sft/bin/python scripts/prepare_public_continual.py
+USE_TF=0 .venv-sft/bin/python scripts/test_public_continual_data.py
+CUDA_VISIBLE_DEVICES=4 USE_TF=0 .venv-sft/bin/python scripts/train_lora.py --config configs/public_continual_sft.json
+.venv-sft/bin/python scripts/merge_lora_for_eval.py --adapter runs/public_continual_sft_v1/adapter --output model_checkpoints/Qwen3-1.7B-Public-Continual-v1
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --categories single_turn,multi_turn --gpu 4 --port 8014 --run-dir runs/public_continual_eval_v1
+USE_TF=0 .venv-sft/bin/python scripts/compare_public_continual.py
+USE_TF=0 .venv-sft/bin/python scripts/diagnose_call_decisions.py --baseline runs/extended_sft_v1 --finetuned runs/public_continual_eval_v1 --output artifacts/public_continual_comparison/call_decisions.json
+</pre>
+<p>恢复训练可用 train_lora.py --config ... --resume runs/public_continual_sft_v1/checkpoint-N；重跑评测只评分可用原运行命令加 --evaluate-only。已完成训练目录不会被静默覆盖。精确下载文件 SHA、源样本索引及每个决策位置都已记录。新 GPU/端口应先检查是否可用。</p>
+<h2>实际运行记录</h2><p>训练起初使用共享 GPU 4；GPU 5 空闲后，从 checkpoint-48 恢复到 GPU 5，优化器和 RNG 状态按 Trainer 检查点恢复。第一段日志保存在 artifacts/public_continual_training_attempt1.log，迁移记录在 public_continual_training_attempts.json。training_summary.json 的 wall_seconds 只计恢复后的调用，不代表整个实验总耗时。</p>
+<h2>结论适用范围</h2>
+<p>这是一次混合数据增训，不是来源消融；不能将收益归因于某一个数据集。APIGen 的商业领域轨迹也不能保证解决文件系统路径问题。单一随机种子、文本级去污染和已经反复使用的 BFCL 任务都限制结论，须依据实际评分判断，不能仅凭验证 loss 降低宣称增强成功。</p>
+<h2>实际结果与补充对照</h2>
+<p>增训后：多轮 64/800 → 28/800；适用工具单轮 1933/2517 → 1284/2517；无适用工具时可解析调用从 377/1124 → 61/1124。适用工具却不调用从 21/2517 升至 946/2517。训练验证 loss 从 0.914 降至 0.298，但未转化为任务收益，不采用该模型替代原 SFT。</p>
+<p>文件系统 50 条整段通过从 2 降到 1，首轮通过从 23 降到 3。查看轨迹发现过度追问：例如有 pwd/ls 时仍向用户索要当前目录，或在请求已给出分支名时重复追问。完整案例见 artifacts/public_continual_comparison/overclarification_examples.json。</p>
+<p>主实验后又做固定 feedback harness 补充对照：同一 50 条上，原 SFT + feedback 通过 2 条，增训 + feedback 通过 1 条，没有互补收益。这是后续探索，未用于模型选择。</p>
+<pre>
+.venv-sft/bin/python scripts/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --gpu 4 --port 8014 --run-dir runs/public_continual_feedback_eval_v1 --filesystem-harness feedback
+USE_TF=0 .venv-sft/bin/python scripts/analyze_public_continual_feedback.py
+.venv-report/bin/python scripts/build_public_continual_report.py
+.venv-sft/bin/python scripts/package_public_continual.py
+</pre>
+<p>独立报告：reports/public_continual_sft_zh.pdf；新增原始记录和代码快照：artifacts/public_continual_comparison/run_records.tar.gz，校验和及本地适配器 SHA 见同目录 repro_manifest.json。需配合既有基线运行记录复现前后比较；压缩包不含模型权重。主报告及旧适配器保持不变，没有 Git 提交或远程推送。</p>
+</html>

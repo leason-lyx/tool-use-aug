@@ -1,0 +1,49 @@
+{
+  "objective": "Test whether public full-history multi-turn and no-call supervision improves the existing Qwen3-1.7B LoRA model without adding a harness",
+  "initial_adapter": "runs/lora_sft_v2/adapter",
+  "train_configuration": "configs/public_continual_sft.json",
+  "data_manifest": "artifacts/public_continual_data_manifest.json",
+  "training_design": "One mixed-data continuation, not a source ablation. Full context is retained; only the selected next assistant action/reply is supervised. Whole source conversations are disjoint across new training and validation.",
+  "primary_outcomes": [
+    "Official four-category multi-turn macro accuracy",
+    "Irrelevance parseable-call rate on 1124 cases",
+    "Applicable single-turn accuracy on 2517 cases"
+  ],
+  "secondary_outcomes": [
+    "Each of the 17 category scores",
+    "Entire-conversation and first-turn pass on the 50 filesystem cases",
+    "Same-case tool calls, execution errors and adjacent repeated calls",
+    "Inference exceptions"
+  ],
+  "evaluation": {
+    "reference_run": "runs/extended_sft_v1",
+    "new_run": "runs/public_continual_eval_v1",
+    "categories": [
+      "single_turn",
+      "multi_turn"
+    ],
+    "scored_cases": 4441,
+    "harness": "none",
+    "thinking": false,
+    "temperature": 0,
+    "seed": 42,
+    "max_output_tokens_per_step": 4096,
+    "context_length": 40960
+  },
+  "selection": "Best held-out mixed validation loss among saved checkpoints; no benchmark-based checkpoint selection",
+  "limits": [
+    "Single seed and one mixed-data recipe; no causal source attribution",
+    "New training is primarily retail/airline multi-turn, not filesystem-specific",
+    "Text-overlap checks cannot guarantee no semantic contamination",
+    "Existing BFCL cases have already informed the research direction; they are not a fresh held-out confirmation set",
+    "Existing reference run reused with identical decoding settings; vLLM batching can still affect greedy outputs",
+    "No official BFCL overall score because Memory and Web are not both evaluated"
+  ],
+  "post_hoc_followup": {
+    "scope": "After the primary run showed regression, apply the unchanged feedback harness to the same 50 filesystem cases",
+    "new_run": "runs/public_continual_feedback_eval_v1",
+    "reference_run": "runs/harness_sft_feedback_v1",
+    "purpose": "Check whether observed-state feedback complements the more cautious continued model",
+    "not_independent_confirmation": true
+  }
+}

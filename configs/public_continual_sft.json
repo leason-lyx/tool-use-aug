@@ -1,0 +1,48 @@
+{
+  "model_path": "/data/public_models/Qwen3-1.7B",
+  "bfcl_data": "/data/public_data/BFCL/bfcl-eval-2026.3.23/source/bfcl_eval/data",
+  "prepared_dir": "data/public_continual_v1",
+  "output_dir": "runs/public_continual_sft_v1",
+  "seed": 42,
+  "thinking": false,
+  "max_length": 8192,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "learning_rate": 3e-05,
+  "epochs": 1,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "eval_batch_size": 8,
+  "initial_adapter": "runs/lora_sft_v2/adapter",
+  "trainer_eval_batch_size": 1,
+  "eval_steps": 48,
+  "source_sizes": {
+    "apigen_mt": {
+      "train": 1024,
+      "validation": 64
+    },
+    "when2call": {
+      "train": 512,
+      "validation": 32
+    },
+    "hammer_irrelevance": {
+      "train": 512,
+      "validation": 32
+    },
+    "glaive_replay": {
+      "train": 1024,
+      "validation": 64
+    }
+  },
+  "gpu_memory_fraction": 0.5
+}

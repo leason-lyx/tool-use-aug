@@ -32,6 +32,10 @@ def nonthinking_prompt_format(self, messages, function):
 
 QwenHandler._format_prompt = nonthinking_prompt_format
 
+if os.environ.get('FILESYSTEM_HARNESS') in ('state', 'guard', 'feedback'):
+    from filesystem_harness import install
+    install(QwenFCHandler, os.environ['FILESYSTEM_HARNESS'])
+
 if __name__ == '__main__':
     from bfcl_eval.__main__ import cli
     cli()

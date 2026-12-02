@@ -1,0 +1,11 @@
+{
+  "pdf_pages": 4,
+  "pdf_sha256": "cd58739dcb3e3677942f2a1df8489adf951c358882c843295d05fd8bf7013e95",
+  "text_extractable": true,
+  "page_bounds_checked": true,
+  "archive_members_verified": 290,
+  "prepared_data_hashes_match": true,
+  "original_adapter_hash_unchanged": true,
+  "main_cases": 4441,
+  "supplemental_feedback_cases": 50
+}

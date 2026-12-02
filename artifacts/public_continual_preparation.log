@@ -1,0 +1,43 @@
+apigen_mt prepared
+when2call prepared
+hammer_irrelevance prepared
+{
+  "train": {
+    "examples": 3072,
+    "sources": {
+      "apigen_mt": 1024,
+      "glaive_replay": 1024,
+      "hammer_irrelevance": 512,
+      "when2call": 512
+    },
+    "kinds": {
+      "no_call": 1733,
+      "call": 1339
+    },
+    "unique_source_dialogues": 2560,
+    "tokens": 6004503,
+    "supervised_tokens": 149581,
+    "max_length": 8190,
+    "after_tool": 1024,
+    "sha256": "35a92cbb1b4cb1e05bd51162cbcf8eea78e4664be47bdd84490ee2b806819b26"
+  },
+  "validation": {
+    "examples": 192,
+    "sources": {
+      "apigen_mt": 64,
+      "hammer_irrelevance": 32,
+      "when2call": 32,
+      "glaive_replay": 64
+    },
+    "kinds": {
+      "no_call": 114,
+      "call": 78
+    },
+    "unique_source_dialogues": 160,
+    "tokens": 383884,
+    "supervised_tokens": 9555,
+    "max_length": 7601,
+    "after_tool": 64,
+    "sha256": "5b6ca707658e0252a447b190219e073442594e44736313171b4aacda7d53d08c"
+  }
+}

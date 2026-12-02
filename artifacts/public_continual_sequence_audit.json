@@ -1,0 +1,10 @@
+{
+  "train": {
+    "post_tool_no_call_targets_checked": 512,
+    "targets_followed_by_real_call_before_next_user": []
+  },
+  "validation": {
+    "post_tool_no_call_targets_checked": 32,
+    "targets_followed_by_real_call_before_next_user": []
+  }
+}

@@ -12,7 +12,7 @@ os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
 
 import torch
 import numpy as np
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, get_peft_model, PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, set_seed
 from sft_common import load_config, read_jsonl
 
@@ -47,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--resume')
+    parser.add_argument('--config', default='configs/lora_sft.json')
     args = parser.parse_args()
     if args.resume:
         # Transformers 4.51 loads RNG state with weights_only=True. Allow only
@@ -54,33 +55,40 @@ def main():
         torch.serialization.add_safe_globals([
             np.core.multiarray._reconstruct, np.ndarray, np.dtype, type(np.dtype(np.uint32)),
         ])
-    cfg = load_config()
+    cfg = load_config(args.config)
     set_seed(cfg['seed'])
     torch.set_num_threads(8)
+    if cfg.get('gpu_memory_fraction'):
+        torch.cuda.set_per_process_memory_fraction(cfg['gpu_memory_fraction'])
     torch.backends.cuda.enable_cudnn_sdp(False)
     output = Path(cfg['output_dir'] + ('_smoke' if args.smoke else ''))
+    if (output/'training_summary.json').exists() and not args.resume:
+        raise ValueError('Completed run exists; choose a new output directory.')
     output.mkdir(parents=True, exist_ok=True)
     tokenizer = AutoTokenizer.from_pretrained(cfg['model_path'], local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(cfg['model_path'], torch_dtype=torch.bfloat16,
                                                attn_implementation='sdpa', local_files_only=True)
     model.config.use_cache = False
-    model = get_peft_model(model, LoraConfig(r=cfg['lora_rank'], lora_alpha=cfg['lora_alpha'],
-        lora_dropout=cfg['lora_dropout'], target_modules=cfg['target_modules'], bias='none', task_type='CAUSAL_LM'))
+    if cfg.get('initial_adapter'):
+        model = PeftModel.from_pretrained(model, cfg['initial_adapter'], is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(r=cfg['lora_rank'], lora_alpha=cfg['lora_alpha'],
+            lora_dropout=cfg['lora_dropout'], target_modules=cfg['target_modules'], bias='none', task_type='CAUSAL_LM'))
     model.print_trainable_parameters()
     data = Path(cfg['prepared_dir'])
     train, validation = Examples(data / 'train.jsonl'), Examples(data / 'validation.jsonl')
     if args.smoke:
-        train.rows = train.rows[:32]
+        train.rows = sorted(train.rows,key=lambda r:len(r['input_ids']),reverse=True)[:2]+train.rows[:30]
         validation.rows = validation.rows[:8]
     training_args = TrainingArguments(
         output_dir=str(output), num_train_epochs=cfg['epochs'], max_steps=2 if args.smoke else -1,
-        per_device_train_batch_size=cfg['micro_batch_size'], per_device_eval_batch_size=2,
+        per_device_train_batch_size=cfg['micro_batch_size'], per_device_eval_batch_size=cfg.get('trainer_eval_batch_size',2),
         gradient_accumulation_steps=cfg['gradient_accumulation_steps'], gradient_checkpointing=True,
         gradient_checkpointing_kwargs={'use_reentrant': False}, bf16=True, bf16_full_eval=True,
         learning_rate=cfg['learning_rate'], warmup_ratio=0.03, lr_scheduler_type='cosine',
         weight_decay=0.01, max_grad_norm=1.0, optim='adamw_torch',
-        eval_strategy='steps', eval_steps=1 if args.smoke else 80,
-        save_strategy='steps', save_steps=1 if args.smoke else 80, save_total_limit=2,
+        eval_strategy='steps', eval_steps=1 if args.smoke else cfg.get('eval_steps',80),
+        save_strategy='steps', save_steps=1 if args.smoke else cfg.get('eval_steps',80), save_total_limit=2,
         load_best_model_at_end=True, metric_for_best_model='eval_loss', greater_is_better=False,
         logging_steps=1 if args.smoke else 10, report_to='none', seed=cfg['seed'], data_seed=cfg['seed'],
         dataloader_num_workers=0, group_by_length=True, label_names=['labels'],

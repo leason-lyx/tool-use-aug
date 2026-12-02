@@ -1,0 +1,12 @@
+{
+  "first_attempt": {
+    "pid": 2939789,
+    "gpu": 4,
+    "started_unix": 1796125719.72,
+    "stopped_unix": 1796126613.3465629,
+    "wall_seconds": 893.6265633106232
+  },
+  "resume_checkpoint": "runs/public_continual_sft_v1/checkpoint-48",
+  "resume_gpu": 5,
+  "reason": "GPU 5 became idle; preserve checkpoint and move from shared busy GPU 4"
+}

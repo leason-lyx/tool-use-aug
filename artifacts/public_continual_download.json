@@ -1,0 +1,62 @@
+[
+  {
+    "source": "apigen_mt",
+    "repo": "Salesforce/APIGen-MT-5k",
+    "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+    "file": "README.md",
+    "path": "/nvme5/public_data/tool-use-continual/apigen_mt/README.md",
+    "bytes": 6509,
+    "sha256": "fcda213ea7911ad16baff240cd352fbd639acf5b6313211277ed600023756c77",
+    "url": "https://huggingface.co/datasets/Salesforce/APIGen-MT-5k/resolve/abc4a517d67c541f85f6470cbd8fd3186b36830e/README.md"
+  },
+  {
+    "source": "apigen_mt",
+    "repo": "Salesforce/APIGen-MT-5k",
+    "revision": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+    "file": "apigen-mt_5k.json",
+    "path": "/nvme5/public_data/tool-use-continual/apigen_mt/apigen-mt_5k.json",
+    "bytes": 127761256,
+    "sha256": "5225b54198c1d4d2ae9ff14ddd98341751677138efe64ded10dcb770276b5841",
+    "url": "https://huggingface.co/datasets/Salesforce/APIGen-MT-5k/resolve/abc4a517d67c541f85f6470cbd8fd3186b36830e/apigen-mt_5k.json"
+  },
+  {
+    "source": "when2call",
+    "repo": "nvidia/When2Call",
+    "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+    "file": "README.md",
+    "path": "/nvme5/public_data/tool-use-continual/when2call/README.md",
+    "bytes": 5038,
+    "sha256": "14217217ba73b9421b5c8ac9b35b0c210836212ea007b65ec866513fdb67aa75",
+    "url": "https://huggingface.co/datasets/nvidia/When2Call/resolve/0582f7749df63a96fdc3070932e83e72396ace53/README.md"
+  },
+  {
+    "source": "when2call",
+    "repo": "nvidia/When2Call",
+    "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+    "file": "train/when2call_train_sft.jsonl",
+    "path": "/nvme5/public_data/tool-use-continual/when2call/train/when2call_train_sft.jsonl",
+    "bytes": 23867125,
+    "sha256": "3eb20258557513579995ff55c09fcc33fabf2cd2004dea49dc3a0ba9880e631c",
+    "url": "https://huggingface.co/datasets/nvidia/When2Call/resolve/0582f7749df63a96fdc3070932e83e72396ace53/train/when2call_train_sft.jsonl"
+  },
+  {
+    "source": "hammer_irrelevance",
+    "repo": "MadeAgents/xlam-irrelevance-7.5k",
+    "revision": "34323bf09efc7e4a394998a0fa91ff997617c369",
+    "file": "README.md",
+    "path": "/nvme5/public_data/tool-use-continual/hammer_irrelevance/README.md",
+    "bytes": 937,
+    "sha256": "5ac5b26d3f8e7563691f87c3a4d8f1c97bdda899ecd4095ac9075bce9f59db10",
+    "url": "https://huggingface.co/datasets/MadeAgents/xlam-irrelevance-7.5k/resolve/34323bf09efc7e4a394998a0fa91ff997617c369/README.md"
+  },
+  {
+    "source": "hammer_irrelevance",
+    "repo": "MadeAgents/xlam-irrelevance-7.5k",
+    "revision": "34323bf09efc7e4a394998a0fa91ff997617c369",
+    "file": "xlam-7.5k-irrelevancek.json",
+    "path": "/nvme5/public_data/tool-use-continual/hammer_irrelevance/xlam-7.5k-irrelevancek.json",
+    "bytes": 7785630,
+    "sha256": "2e6f3d0adbd40248a592ea001e3f3a4f1624a5d50f434fa1e7d019e93e922327",
+    "url": "https://huggingface.co/datasets/MadeAgents/xlam-irrelevance-7.5k/resolve/34323bf09efc7e4a394998a0fa91ff997617c369/xlam-7.5k-irrelevancek.json"
+  }
+]
