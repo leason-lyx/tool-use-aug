@@ -2,8 +2,11 @@
 import itertools
 import random
 import re
+import sys
 import unittest
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'eval'))
 from bfcl_cli import BFCL_JSON_PATTERN, BOUNDED_JSON_PATTERN, configure_json_parser
 
 

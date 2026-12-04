@@ -9,9 +9,9 @@ __pycache__/
 model_checkpoints/
 runs/
 backends/.cuda-compat/
-traceboard/.cache/
-traceboard/web/node_modules/
-traceboard/web/dist/
+analyze/traceboard/.cache/
+analyze/traceboard/web/node_modules/
+analyze/traceboard/web/dist/
 artifacts/**/*.pid
 artifacts/*.pid
 artifacts/**/paired_cases.jsonl

@@ -142,7 +142,7 @@ def main():
                 if time.time()>deadline:raise TimeoutError('Model server startup timed out')
                 time.sleep(1)
             status('generating',server_pid=server.pid)
-            generate=[str(ROOT/'.venv-sft/bin/python'),'scripts/bfcl_extended_cli.py','generate',
+            generate=[str(ROOT/'.venv-sft/bin/python'),'eval/bfcl_extended_cli.py','generate',
                 '--model',model_name,'--local-model-path',str(model_path),'--skip-server-setup','--backend','vllm',
                 '--temperature','0','--num-threads',str(cfg['threads']),'--include-input-log']
             generate+=['--run-ids'] if (args.smoke or args.filesystem_harness) else ['--test-category',','.join(categories)]
@@ -155,7 +155,7 @@ def main():
         if args.filesystem_harness in ('state', 'guard', 'feedback'):
             from harness_scoring_view import build
             scoring_results = build(run)
-        evaluate=[str(ROOT/'.venv-sft/bin/python'),'scripts/bfcl_cli.py','evaluate','--model',model_name,
+        evaluate=[str(ROOT/'.venv-sft/bin/python'),'eval/bfcl_cli.py','evaluate','--model',model_name,
             '--test-category',','.join(categories),'--result-dir',str(scoring_results)]
         if args.smoke or args.filesystem_harness:evaluate.append('--partial-eval')
         with (run/'evaluation.log').open('a') as log:

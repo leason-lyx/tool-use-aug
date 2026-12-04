@@ -221,7 +221,7 @@ def create_app(runs: Path, cache: Path):
     @app.get("/", include_in_schema=False)
     def index():
         if not (WEB / "index.html").is_file():
-            raise HTTPException(503, "请先在 traceboard/web 执行 npm ci && npm run build")
+            raise HTTPException(503, "请先在 analyze/traceboard/web 执行 npm ci && npm run build")
         return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
     return app

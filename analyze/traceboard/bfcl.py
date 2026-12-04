@@ -16,8 +16,8 @@ from unittest.mock import patch
 from .index import connect, read_span, rebuild
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / "traceboard/.cache"
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = ROOT / "analyze/traceboard/.cache"
 DATA_LOCK = Lock()
 RULES = {
     "ast": "BFCL 解析函数调用，并按工具、参数及允许值校验。",

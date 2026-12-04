@@ -5,13 +5,13 @@
 <p>保持 BF16、非思考、temperature=0、seed=42、4096 输出 token/步、40960 上下文及官方模型步数限制。额外观察调用计入总成本，因此并非相同总工具预算。完整模型输出在 result/，观察记录在 harness_observations/，用于系统评分的实际合并轨迹在 result_with_observers/；后者将实际执行的观察调用插入对应模型步之前，不将其伪称为模型生成。评分使用官方 partial-eval，同一原始模型输出的观察插入不影响可变环境状态。只有整个对话通过才计主指标成功。</p>
 <pre>
 # 先选择空闲 GPU 和未占用端口；以下三条顺序运行
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_baseline_v1 --filesystem-harness baseline
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_state_v1 --filesystem-harness state
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_guard_v1 --filesystem-harness guard
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_feedback_v1 --filesystem-harness feedback
-USE_TF=0 .venv-sft/bin/python scripts/test_filesystem_harness.py
-USE_TF=0 .venv-sft/bin/python scripts/analyze_filesystem_harness.py --include-feedback
-.venv-sft/bin/python scripts/package_filesystem_harness.py
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_baseline_v1 --filesystem-harness baseline
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_state_v1 --filesystem-harness state
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_guard_v1 --filesystem-harness guard
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --gpu 4 --port 8014 --run-dir runs/harness_sft_feedback_v1 --filesystem-harness feedback
+USE_TF=0 .venv-sft/bin/python test/test_filesystem_harness.py
+USE_TF=0 .venv-sft/bin/python analyze/analyze_filesystem_harness.py --include-feedback
+.venv-sft/bin/python analyze/package_filesystem_harness.py
 </pre>
 <p>路径、版本和底层依赖与 docs/reproduce_sft.html 一致。主要结果写入 artifacts/filesystem_harness/comparison.json。连续重复调用定义为同一用户轮内相邻的模型执行调用 AST 一致；忽略 harness 观察调用，但不忽略模型自己调用的 pwd/ls。此代理指标不意味着每一次重复均不合理。执行错误统计工具返回 error 字段或执行异常字符串；与单轮 irrelevance 中无适用工具仍调用的指标不同。</p>
 <p>附加首轮诊断：在已完成的轨迹上，仅用官方 checker 检查第一轮，研究收益是否在后续轮次丢失。此为探索性指标，不能替代整段对话主指标。对最初观察到的 mkdir 案例重放验证实际路径；标准答案只用于离线检查。50 条样本及提示设计均属探索阶段，没有独立留出验证集，也没有证明能改善所有多轮类别或单轮不相关工具判断。</p>

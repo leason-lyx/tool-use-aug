@@ -35,7 +35,7 @@
                                 │
                                 ▼
              ┌──────────────────────────────────────┐
-             │  scripts/run_eval.py（评测编排入口）    │
+             │  eval/run_eval.py（评测编排入口）       │
              │  - 校验配置 / 持文件锁 / 原子发布产物    │
              └───────────┬──────────────┬───────────┘
                          │              │
@@ -43,10 +43,10 @@
                          ▼              ▼
   ┌────────────────────────────┐  ┌─────────────────────────────┐
   │ 推理后端（独立 uv 环境）      │  │ BFCL 客户端（根项目 Py3.10）  │
-  │ scripts/serve_backend.sh   │◄─┤ scripts/bfcl_cli.py         │
+  │ scripts/serve_backend.sh   │◄─┤ eval/bfcl_cli.py            │
   │ - sglang (0.5.23, Py3.12)  │  │   └─ OpenAI HTTP 接口        │
   │ - vllm (0.34.0, Py3.12)    │  │      (127.0.0.1:8107)       │
-  │ - bfcl-sglang (0.4.9, 3.10)│  │ scripts/check_results.py    │
+  │ - bfcl-sglang (0.4.9, 3.10)│  │ eval/check_results.py       │
   │ - vllm-original (0.8.5)    │  │   └─ ID 校验 & 推理异常归因    │
   └────────────────────────────┘  └──────────────┬──────────────┘
                                                  │ 3. 原子写入
@@ -72,9 +72,9 @@
 
 ### 几个关键设计
 
-- **双环境隔离**：根项目固定 `bfcl-eval==2026.3.23` + `transformers==4.51.3`（Python 3.10），只负责出题、发请求和打分；推理后端在 `backends/` 下各自维护 `pyproject.toml` 和 `uv.lock`，按需切换，互不影响。
+- **双环境隔离**：根项目固定 `bfcl-eval==2026.3.23` + `transformers==4.51.3`（Python 3.10），只负责出题、发请求和打分；推理后端在 `configs/backends/` 下各自维护 `pyproject.toml` 和 `uv.lock`，按需切换，互不影响。
 - **原子发布与独占锁**：`run_eval.py` 运行时会在目标 `run_dir` 下加 `.pipeline.lock` 锁，并把所有输出先写到临时目录 `.attempt-xxxx/`；只有“生成 → 校验 → 评分”全部成功才会原子替换发布，中途出错不会破坏已有结果（失败时的 `.attempt-*` 会保留，方便排障）。
-- **只读索引 + 按需读取**：`traceboard` 不会把大体积 JSONL 全塞进内存，而是把每道题的统计字段和文件字节偏移写入 `traceboard/.cache/index.sqlite3`，点开单题时再按偏移精准读取对应行。如果底层产物发生变化，会通过文件签名检测并提示刷新。
+- **只读索引 + 按需读取**：`traceboard` 不会把大体积 JSONL 全塞进内存，而是把每道题的统计字段和文件字节偏移写入 `analyze/traceboard/.cache/index.sqlite3`，点开单题时再按偏移精准读取对应行。如果底层产物发生变化，会通过文件签名检测并提示刷新。
 
 ---
 
@@ -82,30 +82,36 @@
 
 ```text
 tool-use-aug/
-├── pyproject.toml                # 根评测环境依赖（Python 3.10 + BFCL v4 + FastAPI/Uvicorn）
-├── uv.lock                       # 根环境锁文件
-├── backends/                     # 独立推理后端环境与测速说明
-│   ├── sglang/                   # SGLang 0.5.23（Python 3.12，推荐）
-│   ├── vllm/                     # vLLM 0.34.0（Python 3.12）
-│   ├── bfcl-sglang/              # 按 BFCL 官方依赖解析的 SGLang 0.4.9.post3（Python 3.10）
-│   └── .cuda-compat/             # （可选，不入库）旧显卡驱动使用的 CUDA 13.2 前向兼容库
-├── configs/
-│   └── qwen3-1.7b_full_eval.json # Qwen3-1.7B 全量评测配置示例
-├── model_checkpoints/            # 本地模型权重目录（不入库）
-├── runs/                         # 评测运行产物目录（不入库）
-├── scripts/
-│   ├── run_eval.py               # JSON 驱动的端到端评测入口
-│   ├── serve_backend.sh          # 推理服务统一启动脚本
-│   ├── bfcl_cli.py               # BFCL CLI 包装器（支持自定义数据集目录与边界汇总修复）
-│   └── check_results.py          # 结果 ID 完整性校验与推理异常分类报告
-└── traceboard/                   # 本地只读轨迹看板
-    ├── server.py                 # FastAPI 后端服务入口
-    ├── index.py                  # 产物发现、SQLite 索引构建与字节偏移读取
-    ├── trajectory.py             # 单轮/多轮轨迹转时间线事件
-    ├── bfcl.py                   # 离线复核通过题目并生成证据库
-    ├── .cache/                   # SQLite 索引与离线复核缓存（自动生成，不入库）
-    └── web/                      # React + Vite 前端源码与编译产物（web/dist）
+├── train/                        # 数据下载、样本准备、LoRA 训练与续训
+│   ├── prepare_sft.py
+│   ├── prepare_public_continual.py
+│   └── train_lora.py
+├── eval/                         # 推理、工具执行与 BFCL 评分
+│   ├── run_eval.py               # JSON 驱动的端到端评测
+│   ├── eval_sft.py               # 基础模型或 LoRA 的单轮评测
+│   └── run_extended_eval.py      # 扩展评测与文件系统实验
+├── analyze/                      # 逐题对比、诊断、报告生成与归档
+│   ├── compare_sft.py
+│   ├── build_preliminary_report.py
+│   └── traceboard/               # FastAPI 轨迹看板与 web/ 下的 React 前端
+├── scripts/                      # Shell 启动脚本
+│   └── serve_backend.sh
+├── test/                         # 训练数据、BFCL 兼容性与文件系统回归测试
+├── configs/                      # 训练、评测、实验协议与依赖配置
+│   ├── qwen3-1.7b_full_eval.json
+│   ├── python/                   # 根评测环境的 Python 版本、依赖与 uv 锁文件
+│   ├── backends/                 # 三个独立推理后端的 uv 项目
+│   └── traceboard/               # 看板前端的 npm 清单与锁文件
+├── artifacts/                    # 实验记录、校验清单和压缩档案
+├── reports/                      # 实验报告
+├── docs/                         # 复现说明
+├── model_checkpoints/            # 本地模型权重（不入库）
+└── runs/                         # 本地评测产物（不入库）
 ```
+
+以下命令从仓库根目录运行。根目录的 uv 文件和前端目录的 npm 清单通过相对符号链接读取 `configs/` 下的配置。历史日志、代码快照和 PDF 中的 `scripts/` 路径对应实验当时的版本，当前复现命令见本文和 `docs/`。
+
+准备好 Qwen3-1.7B 分词器和 `data/public_continual_v1/` 续训数据后，可用 `.venv-sft/bin/python -m unittest discover -s test` 运行全部测试。
 
 ---
 
@@ -115,7 +121,7 @@ tool-use-aug/
 
 - **操作系统与硬件**：Linux `x86_64` + NVIDIA GPU
 - **Python 包管理**：[`uv`](https://docs.astral.sh/uv/)（项目已默认配置清华 PyPI 镜像源）
-- **Node.js / npm**：构建看板前端（`traceboard/web`）时需要 Node.js 20.19+（20.x）或 22.12+
+- **Node.js / npm**：构建看板前端（`analyze/traceboard/web`）时需要 Node.js 20.19+（20.x）或 22.12+
 
 ### 1. 同步根评测环境（必做）
 
@@ -133,23 +139,23 @@ uv sync --locked
 
 | `server.backend` | 推理引擎与版本 | 环境位置与 Python 版本 | 特点与适用场景 |
 | --- | --- | --- | --- |
-| `sglang`（推荐） | SGLang `0.5.23` | `backends/sglang`（Python 3.12） | 本机实测吞吐最高，默认推荐 |
-| `vllm` | vLLM `0.34.0` | `backends/vllm`（Python 3.12） | 新版 vLLM |
-| `bfcl-sglang` | SGLang `0.4.9.post3` | `backends/bfcl-sglang`（Python 3.10） | 对齐 BFCL 2026.3.23 官方依赖解析结果 |
+| `sglang`（推荐） | SGLang `0.5.23` | `configs/backends/sglang`（Python 3.12） | 本机实测吞吐最高，默认推荐 |
+| `vllm` | vLLM `0.34.0` | `configs/backends/vllm`（Python 3.12） | 新版 vLLM |
+| `bfcl-sglang` | SGLang `0.4.9.post3` | `configs/backends/bfcl-sglang`（Python 3.10） | 对齐 BFCL 2026.3.23 官方依赖解析结果 |
 | `vllm-original` | vLLM `0.8.5` | 根环境（Python 3.10） | BFCL 内置原版（`VLLM_USE_V1=0`），无需额外同步 |
 
 按需同步对应后端：
 
 ```bash
 # 推荐：新版 SGLang（Python 3.12）
-uv sync --project backends/sglang --python 3.12 --locked
+uv sync --project configs/backends/sglang --python 3.12 --locked
 
 # 可选：新版 vLLM（Python 3.12）
-uv sync --project backends/vllm --python 3.12 --locked
+uv sync --project configs/backends/vllm --python 3.12 --locked
 
 # 可选：BFCL 官方依赖版 SGLang（需要带开发头文件的 uv 托管 Python 3.10.20）
 uv python install 3.10.20
-uv sync --directory backends/bfcl-sglang --managed-python --locked
+uv sync --directory configs/backends/bfcl-sglang --managed-python --locked
 ```
 
 > 说明：`scripts/serve_backend.sh` 在首次启动 `sglang` / `vllm` 时若检测到缺少 `nvcc`，也会自动执行一次 `uv sync`，提前手动同步可以避免启动阶段超时。
@@ -186,22 +192,20 @@ model_checkpoints/
 
 ```bash
 # 原站 + 本地代理
-python scripts/download_resources.py --proxy http://127.0.0.1:17890 --parallel-training
+python train/download_resources.py --proxy http://127.0.0.1:17890 --parallel-training
 # 或镜像直连
-python scripts/download_resources.py --hf-endpoint https://hf-mirror.com --direct --parallel-training
+python train/download_resources.py --hf-endpoint https://hf-mirror.com --direct --parallel-training
 # 检查权重结构、BFCL 数据和训练数据是否可读取
-python scripts/verify_resources.py
+python train/verify_resources.py
 ```
 
 ### 5. 构建看板前端（首次使用看板前）
 
-看板后端直接托管 `traceboard/web/dist/` 中的静态文件。如果是刚拉取的干净仓库，先编译前端：
+看板后端直接托管 `analyze/traceboard/web/dist/` 中的静态文件。如果是刚拉取的干净仓库，先编译前端：
 
 ```bash
-cd traceboard/web
-npm ci
-npm run build
-cd ../..
+npm --prefix analyze/traceboard/web ci
+npm --prefix analyze/traceboard/web run build
 ```
 
 ---
@@ -215,7 +219,7 @@ cd ../..
 在仓库根目录执行以下命令，试跑时将参数替换为复制后的配置路径：
 
 ```bash
-uv run --locked python scripts/run_eval.py configs/qwen3-1.7b_full_eval.json
+uv run --locked python eval/run_eval.py configs/qwen3-1.7b_full_eval.json
 ```
 
 脚本会自动完成以下步骤：
@@ -292,7 +296,7 @@ uv run --locked python scripts/run_eval.py configs/qwen3-1.7b_full_eval.json
 
 #### 3. 使用外部 / 自定义 BFCL v4 数据集
 
-将 `dataset.directory` 指向外部数据集目录（需包含对应的题目文件以及 `possible_answer/`、`multi_turn_func_doc/` 等子目录）。`scripts/bfcl_cli.py` 会在 BFCL 加载数据前动态重定向路径，并且兼容“只包含部分题型”或“单题评测时 `stdev` 计算”等边界情况。
+将 `dataset.directory` 指向外部数据集目录（需包含对应的题目文件以及 `possible_answer/`、`multi_turn_func_doc/` 等子目录）。`eval/bfcl_cli.py` 会在 BFCL 加载数据前动态重定向路径，并且兼容“只包含部分题型”或“单题评测时 `stdev` 计算”等边界情况。
 
 ### 评测产物说明
 
@@ -329,7 +333,7 @@ runs/qwen3-1.7b-bfcl-v4/
 在仓库根目录执行：
 
 ```bash
-uv run --locked python -m traceboard.server
+uv run --locked python -m analyze.traceboard.server
 ```
 
 常用参数：
@@ -338,7 +342,7 @@ uv run --locked python -m traceboard.server
 | --- | --- | --- |
 | `--port` | `8765` | 本地监听端口（固定绑定 `127.0.0.1`） |
 | `--runs` | `./runs` | 要扫描的评测产物根目录 |
-| `--cache` | `./traceboard/.cache` | SQLite 索引与离线复核缓存目录 |
+| `--cache` | `./analyze/traceboard/.cache` | SQLite 索引与离线复核缓存目录 |
 
 启动后在浏览器访问：`http://127.0.0.1:8765`。
 
@@ -392,10 +396,10 @@ BFCL 官方 `score/` 文件只记录失败题目的详情，通过的题目不�
 
 ```bash
 # --run 传相对于 runs/ 的批次 ID，例如 qwen3-1.7b-bfcl-v4
-uv run --locked python -m traceboard.bfcl --run qwen3-1.7b-bfcl-v4
+uv run --locked python -m analyze.traceboard.bfcl --run qwen3-1.7b-bfcl-v4
 ```
 
-脚本会用当前固定版本的 BFCL 打分器逐题离线重放所有已通过的样本，并将证据写入 `traceboard/.cache/evidence-<revision>.sqlite3`（与当前批次文件版本绑定）。
+脚本会用当前固定版本的 BFCL 打分器逐题离线重放所有已通过的样本，并将证据写入 `analyze/traceboard/.cache/evidence-<revision>.sqlite3`（与当前批次文件版本绑定）。
 
 运行完成后刷新浏览器页面，点开任意通过题目，右侧「判分依据」会额外显示：
 - **固定版本 BFCL 离线复核通过** 标识；
@@ -438,15 +442,15 @@ bash scripts/serve_backend.sh sglang model_checkpoints/Qwen3-1.7B
 复现命令（GPU 编号需按机器空闲情况调整）：
 
 ```bash
-USE_TF=0 .venv-sft/bin/python scripts/prepare_sft.py
-.venv-sft/bin/python scripts/test_sft_data.py
-CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python scripts/eval_sft.py --run-dir runs/baseline_v1
-CUDA_VISIBLE_DEVICES=5 USE_TF=0 .venv-sft/bin/python scripts/train_lora.py
-CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python scripts/eval_sft.py --run-dir runs/sft_v2 --adapter runs/lora_sft_v2/adapter
-USE_TF=0 .venv-sft/bin/python scripts/compare_sft.py --baseline runs/baseline_v1 --finetuned runs/sft_v2
+USE_TF=0 .venv-sft/bin/python train/prepare_sft.py
+.venv-sft/bin/python test/test_sft_data.py
+CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python eval/eval_sft.py --run-dir runs/baseline_v1
+CUDA_VISIBLE_DEVICES=5 USE_TF=0 .venv-sft/bin/python train/train_lora.py
+CUDA_VISIBLE_DEVICES=1 USE_TF=0 .venv-sft/bin/python eval/eval_sft.py --run-dir runs/sft_v2 --adapter runs/lora_sft_v2/adapter
+USE_TF=0 .venv-sft/bin/python analyze/compare_sft.py --baseline runs/baseline_v1 --finetuned runs/sft_v2
 ```
 
-推理拒绝覆盖已有结果，复现时请改用新目录。工具顺序控制组在评测命令中加 `--order-study`，逆序组加 `--reverse-tools`；SFT 组保留 `--adapter`。使用 `scripts/analyze_tool_order.py` 汇总这四组结果。批量推理记录的逐题 latency 是共享批次耗时，不能当作单请求延迟比较。
+推理拒绝覆盖已有结果，复现时请改用新目录。工具顺序控制组在评测命令中加 `--order-study`，逆序组加 `--reverse-tools`；SFT 组保留 `--adapter`。使用 `analyze/analyze_tool_order.py` 汇总这四组结果。批量推理记录的逐题 latency 是共享批次耗时，不能当作单请求延迟比较。
 
 ### 实测结果：调用更积极，总体通过率未提高
 
@@ -511,15 +515,15 @@ LoRA 权重在 CPU 上合并并保存为 `model_checkpoints/Qwen3-1.7B-LoRA-SFT`
 
 ```bash
 # 选用有足够显存的 GPU 和空闲端口。运行目录已有结果时需显式 --resume。
-USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model base --gpu 4 --port 8124 --run-dir runs/extended_base_v1
-USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model sft --gpu 0 --port 18210 --run-dir runs/extended_sft_v1
 
 # 格式敏感性使用独立目录和 Prompt 模式。
-USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model base --gpu 5 --port 57451 --run-dir runs/format_base_v1 --format-only
-USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model sft --gpu 6 --port 39595 --run-dir runs/format_sft_v1 --format-only
 ```
 
@@ -571,10 +575,10 @@ Non-Live 的 simple 子项先对 Python、Java、JavaScript 等权平均，再�
 产物：`artifacts/extended_comparison/comparison.json` 保存分项与逐类别结果、配对区间及异常报告，`comparison.csv` 为分类表，`paired_cases.jsonl` 为逐题判定与错误详情；单轮调用诊断见 `artifacts/extended_single_decisions.json`。Memory 的题目共享场景记忆，未把它们当作独立样本计算普通 bootstrap 区间。原始输入、工具执行轨迹、记忆快照及评分在 `runs/extended_base_v1/`、`runs/extended_sft_v1/`。
 
 ```bash
-USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
+USE_TF=0 .venv-sft/bin/python analyze/compare_extended.py \
   --baseline runs/extended_base_v1 --finetuned runs/extended_sft_v1 \
   --output artifacts/extended_comparison
-USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
+USE_TF=0 .venv-sft/bin/python analyze/compare_extended.py \
   --baseline runs/format_base_v1 --finetuned runs/format_sft_v1 \
   --output artifacts/format_comparison
 ```
@@ -589,7 +593,7 @@ USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
 
 按原始题目聚类的配对 bootstrap 95% 区间为差值 **[-1.58, +2.37] 个百分点**，不支持稳定提升的结论。411 条由错变对、390 条由对变错，且某些格式明显退步：例如 verbose XML 输出、XML 工具说明、不带 TOOLCALL 标签的组合从 36.5% 降到 7.0%。这些结果不能解释为普遍的格式鲁棒性增强。完整 26 格式结果与逐题判定见 `artifacts/format_comparison/`；该指标不计入官方总分。
 
-评分兼容修复：BFCL 2026.3.23 的 JSON 提取正则在截断数组上出现指数回溯，导致 SFT 格式评分卡住。`scripts/bfcl_cli.py` 在本地适配层删除被懒惰通配符涵盖的重复对象组，保持匹配语言与最左匹配区间；不修改生成文本、JSON 解码或正确性规则。约 211 万次短串穷举/随机匹配对照通过，基线 5,200 条使用原解析器与修复后的对错判定、完整分数表一致。实际 JSON 格式输出另有 2,398 条解码结果一致，2 条在原解析器中超时、修复后正常返回解码失败。验证见 `artifacts/json_regex_validation.json`、`artifacts/format_parser_score_validation.json`、`artifacts/json_parser_actual_outputs_validation.json`，回归检查为 `scripts/test_bfcl_compat.py`。同时保留 `statistics` 的完整接口，修复早期小样本汇总兼容层缺失 `variance` 的问题。
+评分兼容修复：BFCL 2026.3.23 的 JSON 提取正则在截断数组上出现指数回溯，导致 SFT 格式评分卡住。`eval/bfcl_cli.py` 在本地适配层删除被懒惰通配符涵盖的重复对象组，保持匹配语言与最左匹配区间；不修改生成文本、JSON 解码或正确性规则。约 211 万次短串穷举/随机匹配对照通过，基线 5,200 条使用原解析器与修复后的对错判定、完整分数表一致。实际 JSON 格式输出另有 2,398 条解码结果一致，2 条在原解析器中超时、修复后正常返回解码失败。验证见 `artifacts/json_regex_validation.json`、`artifacts/format_parser_score_validation.json`、`artifacts/json_parser_actual_outputs_validation.json`，回归检查为 `test/test_bfcl_compat.py`。同时保留 `statistics` 的完整接口，修复早期小样本汇总兼容层缺失 `variance` 的问题。
 
 ## 常见问题与排查
 
@@ -612,9 +616,9 @@ USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
 
 BFCL 的 `format_sensitivity` 题型只支持 prompting 模式模型，不能用于 `*-FC`（Function Calling）模型。
 
-### 5. 打开看板显示 `请先在 traceboard/web 执行 npm ci && npm run build`
+### 5. 打开看板显示 `请先在 analyze/traceboard/web 执行 npm ci && npm run build`
 
-`traceboard/web/dist/` 尚未构建（它在 `.gitignore` 中，不会随代码仓库分发）。按 [构建看板前端](#5-构建看板前端首次使用看板前) 执行一次编译即可。
+`analyze/traceboard/web/dist/` 尚未构建（它在 `.gitignore` 中，不会随代码仓库分发）。按 [构建看板前端](#5-构建看板前端首次使用看板前) 执行一次编译即可。
 
 ### 6. 看板里提示「已更新，请刷新索引」
 

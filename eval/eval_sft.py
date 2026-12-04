@@ -116,7 +116,7 @@ def main():
     (run / 'generation_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     errors = check_results(run, MODEL_NAME, manifest)
     env = dict(os.environ, LOCAL_BFCL_DATA_DIR=cfg['bfcl_data'])
-    subprocess.run([os.sys.executable, 'scripts/bfcl_cli.py', 'evaluate', '--model', MODEL_NAME,
+    subprocess.run([os.sys.executable, 'eval/bfcl_cli.py', 'evaluate', '--model', MODEL_NAME,
                     '--test-category', ','.join(manifest), '--result-dir', str(run / 'result'), '--partial-eval'],
                    env=env, check=True)
     write_error_report(run / 'score', MODEL_NAME, manifest, errors)

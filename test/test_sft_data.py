@@ -1,6 +1,10 @@
 """Regression checks for Glaive's consecutive-assistant and clarification cases."""
 import json
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'train'))
 from prepare_sft import parse_example
 
 

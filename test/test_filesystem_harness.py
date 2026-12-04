@@ -1,8 +1,12 @@
 """Check observation provenance, tool availability, and unchanged raw results."""
 import os
+import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'eval'))
 from filesystem_harness import install
 
 
@@ -39,7 +43,6 @@ class HarnessTest(unittest.TestCase):
 
     def test_scoring_view_preserves_model_output(self):
         import json
-        from pathlib import Path
         from harness_scoring_view import build
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'result').mkdir();(root/'harness_observations').mkdir()

@@ -17,14 +17,14 @@
 <h2>复现命令</h2>
 <pre>
 # 环境沿用 docs/reproduce_sft.html；下载需要原站代理 127.0.0.1:17890
-.venv-sft/bin/python scripts/download_public_continual_data.py
-USE_TF=0 .venv-sft/bin/python scripts/prepare_public_continual.py
-USE_TF=0 .venv-sft/bin/python scripts/test_public_continual_data.py
-CUDA_VISIBLE_DEVICES=4 USE_TF=0 .venv-sft/bin/python scripts/train_lora.py --config configs/public_continual_sft.json
-.venv-sft/bin/python scripts/merge_lora_for_eval.py --adapter runs/public_continual_sft_v1/adapter --output model_checkpoints/Qwen3-1.7B-Public-Continual-v1
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --categories single_turn,multi_turn --gpu 4 --port 8014 --run-dir runs/public_continual_eval_v1
-USE_TF=0 .venv-sft/bin/python scripts/compare_public_continual.py
-USE_TF=0 .venv-sft/bin/python scripts/diagnose_call_decisions.py --baseline runs/extended_sft_v1 --finetuned runs/public_continual_eval_v1 --output artifacts/public_continual_comparison/call_decisions.json
+.venv-sft/bin/python train/download_public_continual_data.py
+USE_TF=0 .venv-sft/bin/python train/prepare_public_continual.py
+USE_TF=0 .venv-sft/bin/python test/test_public_continual_data.py
+CUDA_VISIBLE_DEVICES=4 USE_TF=0 .venv-sft/bin/python train/train_lora.py --config configs/public_continual_sft.json
+.venv-sft/bin/python eval/merge_lora_for_eval.py --adapter runs/public_continual_sft_v1/adapter --output model_checkpoints/Qwen3-1.7B-Public-Continual-v1
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --categories single_turn,multi_turn --gpu 4 --port 8014 --run-dir runs/public_continual_eval_v1
+USE_TF=0 .venv-sft/bin/python analyze/compare_public_continual.py
+USE_TF=0 .venv-sft/bin/python analyze/diagnose_call_decisions.py --baseline runs/extended_sft_v1 --finetuned runs/public_continual_eval_v1 --output artifacts/public_continual_comparison/call_decisions.json
 </pre>
 <p>恢复训练可用 train_lora.py --config ... --resume runs/public_continual_sft_v1/checkpoint-N；重跑评测只评分可用原运行命令加 --evaluate-only。已完成训练目录不会被静默覆盖。精确下载文件 SHA、源样本索引及每个决策位置都已记录。新 GPU/端口应先检查是否可用。</p>
 <h2>实际运行记录</h2><p>训练起初使用共享 GPU 4；GPU 5 空闲后，从 checkpoint-48 恢复到 GPU 5，优化器和 RNG 状态按 Trainer 检查点恢复。第一段日志保存在 artifacts/public_continual_training_attempt1.log，迁移记录在 public_continual_training_attempts.json。training_summary.json 的 wall_seconds 只计恢复后的调用，不代表整个实验总耗时。</p>
@@ -35,10 +35,10 @@ USE_TF=0 .venv-sft/bin/python scripts/diagnose_call_decisions.py --baseline runs
 <p>文件系统 50 条整段通过从 2 降到 1，首轮通过从 23 降到 3。查看轨迹发现过度追问：例如有 pwd/ls 时仍向用户索要当前目录，或在请求已给出分支名时重复追问。完整案例见 artifacts/public_continual_comparison/overclarification_examples.json。</p>
 <p>主实验后又做固定 feedback harness 补充对照：同一 50 条上，原 SFT + feedback 通过 2 条，增训 + feedback 通过 1 条，没有互补收益。这是后续探索，未用于模型选择。</p>
 <pre>
-.venv-sft/bin/python scripts/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --gpu 4 --port 8014 --run-dir runs/public_continual_feedback_eval_v1 --filesystem-harness feedback
-USE_TF=0 .venv-sft/bin/python scripts/analyze_public_continual_feedback.py
-.venv-report/bin/python scripts/build_public_continual_report.py
-.venv-sft/bin/python scripts/package_public_continual.py
+.venv-sft/bin/python eval/run_extended_eval.py --model sft --checkpoint model_checkpoints/Qwen3-1.7B-Public-Continual-v1 --gpu 4 --port 8014 --run-dir runs/public_continual_feedback_eval_v1 --filesystem-harness feedback
+USE_TF=0 .venv-sft/bin/python analyze/analyze_public_continual_feedback.py
+.venv-report/bin/python analyze/build_public_continual_report.py
+.venv-sft/bin/python analyze/package_public_continual.py
 </pre>
 <p>独立报告：reports/public_continual_sft_zh.pdf；新增原始记录和代码快照：artifacts/public_continual_comparison/run_records.tar.gz，校验和及本地适配器 SHA 见同目录 repro_manifest.json。需配合既有基线运行记录复现前后比较；压缩包不含模型权重。主报告及旧适配器保持不变，没有 Git 提交或远程推送。</p>
 </html>

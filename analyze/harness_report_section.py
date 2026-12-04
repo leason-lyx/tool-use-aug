@@ -60,6 +60,6 @@ def sections(report, page, table):
 <p>只测试 SFT 模型的一个文件系统子集，未验证缺失参数、缺失工具、长上下文、记忆及单轮 irrelevance。没有独立留出集，没有重复推理种子；vLLM 批处理数值差异也可能影响贪心解码。不能据此宣称普遍解决“无须调用 / 无适用工具 / 信息不足”的区分。</p>
 <p>后续可在独立任务上固定提示，分别消融近期观察、成功反馈与停止策略，并比较按状态变化触发观察和固定总调用预算。只有在成功率与无效调用成本两方面均获益，才能称为更高效的 harness。</p>
 <h2>5.7 可复现材料</h2>
-<p class="small">协议：configs/filesystem_harness_protocol.json；实现：scripts/filesystem_harness.py、harness_scoring_view.py；运行入口：run_extended_eval.py --filesystem-harness；分析：analyze_filesystem_harness.py --include-feedback。数据与案例：artifacts/filesystem_harness/comparison.json；运行说明：docs/filesystem_harness_experiment.html；压缩原始记录及校验和位于 artifacts/filesystem_harness/。权重未上传，改动仅保存在本地。</p>
+<p class="small">协议：configs/filesystem_harness_protocol.json；实现：eval/filesystem_harness.py、harness_scoring_view.py；运行入口：run_extended_eval.py --filesystem-harness；分析：analyze_filesystem_harness.py --include-feedback。数据与案例：artifacts/filesystem_harness/comparison.json；运行说明：docs/filesystem_harness_experiment.html；压缩原始记录及校验和位于 artifacts/filesystem_harness/。权重未上传，改动仅保存在本地。</p>
 '''))
     return result

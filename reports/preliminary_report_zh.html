@@ -109,7 +109,7 @@ figcaption { font-size:8.5pt; color:#58677c; }
 <section class="page"><h1>4 完整分类结果（续）</h1><table class="dense"><thead><tr><th>类别</th><th>n</th><th>基线</th><th>SFT</th><th>差值 / pp</th></tr></thead><tbody><tr><td>simple_python</td><td>400</td><td>92.25%</td><td>93.00%</td><td>+0.75</td></tr><tr><td>simple_java</td><td>100</td><td>63.00%</td><td>64.00%</td><td>+1.00</td></tr><tr><td>simple_javascript</td><td>50</td><td>66.00%</td><td>60.00%</td><td>-6.00</td></tr><tr><td>multiple</td><td>200</td><td>93.00%</td><td>94.00%</td><td>+1.00</td></tr><tr><td>parallel</td><td>200</td><td>82.00%</td><td>85.00%</td><td>+3.00</td></tr><tr><td>parallel_multiple</td><td>200</td><td>78.00%</td><td>80.50%</td><td>+2.50</td></tr><tr><td>irrelevance</td><td>240</td><td>85.00%</td><td>69.17%</td><td>-15.83</td></tr><tr><td>live_simple</td><td>258</td><td>68.99%</td><td>72.87%</td><td>+3.88</td></tr><tr><td>live_multiple</td><td>1053</td><td>65.62%</td><td>68.47%</td><td>+2.85</td></tr><tr><td>live_parallel</td><td>16</td><td>62.50%</td><td>62.50%</td><td>+0.00</td></tr><tr><td>live_parallel_multiple</td><td>24</td><td>62.50%</td><td>58.33%</td><td>-4.17</td></tr><tr><td>live_irrelevance</td><td>884</td><td>79.41%</td><td>65.72%</td><td>-13.69</td></tr><tr><td>live_relevance</td><td>16</td><td>81.25%</td><td>93.75%</td><td>+12.50</td></tr><tr><td>multi_turn_base</td><td>200</td><td>7.00%</td><td>8.50%</td><td>+1.50</td></tr><tr><td>multi_turn_long_context</td><td>200</td><td>4.50%</td><td>4.00%</td><td>-0.50</td></tr><tr><td>multi_turn_miss_func</td><td>200</td><td>2.50%</td><td>12.50%</td><td>+10.00</td></tr><tr><td>multi_turn_miss_param</td><td>200</td><td>6.00%</td><td>7.00%</td><td>+1.00</td></tr><tr><td>memory_kv</td><td>155</td><td>3.87%</td><td>2.58%</td><td>-1.29</td></tr><tr><td>memory_vector</td><td>155</td><td>9.68%</td><td>12.90%</td><td>+3.23</td></tr><tr><td>memory_rec_sum</td><td>155</td><td>21.94%</td><td>19.35%</td><td>-2.58</td></tr></tbody></table>
 <p class="small">n 为该类完整样本数。这里的每类正确率遵循官方对应评分器；不能把单轮 AST 匹配、多轮执行结果和最终记忆问答正确性视为同一种任务完成率。</p>
 <div class="note">全部 4,906 条计分样本及 111 条初始化均已运行。没有通过删除错误、缩短对话或仅选取成功请求来提高分数；两模型均无缺失或重复 ID。</div>
-<p>数据来源：<a href="https://github.com/leason-lyx/tool-use-aug/blob/main/artifacts/extended_comparison/comparison.csv">artifacts/extended_comparison/comparison.csv</a>。原始评分、输入与工具轨迹见附录中的运行档案；逐题配对数据以 gzip 压缩保存，解压后仍为原始 JSONL。</p>
+<p>数据来源：<a href="https://github.com/leason-lyx/tool-use-aug/blob/tool-use-sft/artifacts/extended_comparison/comparison.csv">artifacts/extended_comparison/comparison.csv</a>。原始评分、输入与工具轨迹见附录中的运行档案；逐题配对数据以 gzip 压缩保存，解压后仍为原始 JSONL。</p>
 </section>
 <section class="page"><h1>4 过度调用的初步诊断</h1>
 <h2>4.4 观察：不该调用时更容易调用</h2>
@@ -119,7 +119,7 @@ figcaption { font-size:8.5pt; color:#58677c; }
 <figure><img src="call_decision_comparison.svg"><figcaption>图 1　两个诊断指标均以更低为好。SFT 减少了应调用时的漏调用，却增加了无适用工具时的调用。该图是解析器诊断，不等同于执行成功率。</figcaption></figure>
 <table class="dense"><thead><tr><th>基线 → SFT（无适用工具）</th><th>不调用</th><th>调用</th></tr></thead><tbody><tr><td>不调用</td><td>737</td><td>169</td></tr><tr><td>调用</td><td>10</td><td>208</td></tr></tbody></table>
 <p>逐题比较中，169 条从不调用变成调用，10 条反向改善，净增加 159 条，过度调用率增加 14.15 个百分点。该比例按 1,124 条样本合并计算；前文 Irrelevance 分项对两类等权，因此其下降 14.76 个百分点与这里的增幅并不完全相同。</p>
-<p class="small">数据与实现：<a href="https://github.com/leason-lyx/tool-use-aug/blob/main/artifacts/extended_single_decisions.json">artifacts/extended_single_decisions.json</a>；<a href="https://github.com/leason-lyx/tool-use-aug/blob/main/scripts/compare_sft.py">compare_sft.py 中的 decision_rates</a>。本阶段尚未把“不调用”进一步区分为正确拒绝、主动澄清和直接回答。</p>
+<p class="small">数据与实现：<a href="https://github.com/leason-lyx/tool-use-aug/blob/tool-use-sft/artifacts/extended_single_decisions.json">artifacts/extended_single_decisions.json</a>；<a href="https://github.com/leason-lyx/tool-use-aug/blob/tool-use-sft/analyze/compare_sft.py">compare_sft.py 中的 decision_rates</a>。本阶段尚未把“不调用”进一步区分为正确拒绝、主动澄清和直接回答。</p>
 </section>
 <section class="page"><h1>4 典型案例与评价局限</h1>
 <h2>4.5 案例：编造不存在的求导工具</h2>
@@ -173,7 +173,7 @@ SFT：&lt;tool_call&gt;
 <section class="page"><h1>7 参考文献</h1><ol class="refs"><li>Timo Schick 等. Toolformer: Language Models Can Teach Themselves to Use Tools. 2023.<br><a href="https://arxiv.org/abs/2302.04761">https://arxiv.org/abs/2302.04761</a></li><li>Shunyu Yao 等. ReAct: Synergizing Reasoning and Acting in Language Models. 2023.<br><a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a></li><li>Minghao Li 等. API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs. EMNLP, 2023.<br><a href="https://arxiv.org/abs/2304.08244">https://arxiv.org/abs/2304.08244</a></li><li>Edward J. Hu 等. LoRA: Low-Rank Adaptation of Large Language Models. 2021.<br><a href="https://arxiv.org/abs/2106.09685">https://arxiv.org/abs/2106.09685</a></li><li>Qwen Team. Qwen3-1.7B 官方模型说明与权重.<br><a href="https://huggingface.co/Qwen/Qwen3-1.7B">https://huggingface.co/Qwen/Qwen3-1.7B</a></li><li>Berkeley Function Calling Leaderboard. 官方评测代码；本实验固定 bfcl-eval 2026.3.23.<br><a href="https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard">https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard</a></li><li>Huanzhi Mao 等. BFCL V4: Memory. 2025.<br><a href="https://gorilla.cs.berkeley.edu/blogs/16_bfcl_v4_memory.html">https://gorilla.cs.berkeley.edu/blogs/16_bfcl_v4_memory.html</a></li><li>Huanzhi Mao 等. BFCL V4: Format Sensitivity. 2025.<br><a href="https://gorilla.cs.berkeley.edu/blogs/17_bfcl_v4_prompt_variation.html">https://gorilla.cs.berkeley.edu/blogs/17_bfcl_v4_prompt_variation.html</a></li><li>Glaive AI. glaive-function-calling-v2 数据集与数据卡.<br><a href="https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2">https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2</a></li></ol><p class="small">在线资料核对日期：2026-12-01。模型与数据的精确 revision 见附录。文献用于交代方法背景；所有本报告实验数值来自本地固定版本运行记录，而非在线排行榜。</p></section>
 <section class="page"><h1>附录 A　可复现材料（作业 6.2）</h1>
 <p>仓库：<a href="https://github.com/leason-lyx/tool-use-aug">https://github.com/leason-lyx/tool-use-aug</a>。报告、源文件、配置、清单和压缩日志随本次提交提供；不上传模型或适配器权重。原始数据通过来源地址获取，不把大体积原始训练数据再次放入 Git。</p>
-<table class="dense"><thead><tr><th>材料</th><th>仓库路径 / 说明</th></tr></thead><tbody><tr><td>数据获取与清洗</td><td>scripts/download_resources.py；prepare_sft.py；sft_common.py；test_sft_data.py</td></tr><tr><td>训练与权重导出</td><td>scripts/train_lora.py；merge_lora_for_eval.py；configs/lora_sft.json</td></tr><tr><td>推理与评测</td><td>scripts/run_extended_eval.py；bfcl_extended_cli.py；bfcl_cli.py；check_results.py</td></tr><tr><td>比较与兼容验证</td><td>scripts/compare_extended.py；compare_sft.py；test_bfcl_compat.py</td></tr><tr><td>配置与依赖</td><td>configs/extended_eval.json；sft_requirements.txt；full_eval_requirements.txt</td></tr><tr><td>数据来源 / 样本清单</td><td>artifacts/resources.json；data_resources.json；sft_data_manifest.json；configs/sft_eval_ids.json</td></tr><tr><td>完整评测 ID</td><td>各 run 压缩档案中的 test_case_ids_to_generate.json（含初始化；评分排除 prereq）</td></tr><tr><td>主要输出</td><td>artifacts/extended_comparison/；format_comparison/；extended_single_decisions.json</td></tr><tr><td>原始日志与输出</td><td>artifacts/run_archives/*.tar.gz；manifest.json 含成员文件与 SHA-256</td></tr><tr><td>模型获取说明</td><td>adapter 不公开上传；联系仓库维护者获取，或按固定配置重训；校验值见 lora_adapter_manifest.json</td></tr><tr><td>报告与可编辑源</td><td>reports/preliminary_report_zh.pdf / .html；scripts/build_preliminary_report.py</td></tr><tr><td>完整运行说明</td><td>docs/reproduce_sft.html；README.md</td></tr></tbody></table>
+<table class="dense"><thead><tr><th>材料</th><th>仓库路径 / 说明</th></tr></thead><tbody><tr><td>数据获取与清洗</td><td>train/download_resources.py；prepare_sft.py；sft_common.py；test/test_sft_data.py</td></tr><tr><td>训练与权重导出</td><td>train/train_lora.py；eval/merge_lora_for_eval.py；configs/lora_sft.json</td></tr><tr><td>推理与评测</td><td>eval/run_extended_eval.py；bfcl_extended_cli.py；bfcl_cli.py；check_results.py</td></tr><tr><td>比较与兼容验证</td><td>analyze/compare_extended.py；compare_sft.py；test/test_bfcl_compat.py</td></tr><tr><td>配置与依赖</td><td>configs/extended_eval.json；sft_requirements.txt；full_eval_requirements.txt</td></tr><tr><td>数据来源 / 样本清单</td><td>artifacts/resources.json；data_resources.json；sft_data_manifest.json；configs/sft_eval_ids.json</td></tr><tr><td>完整评测 ID</td><td>各 run 压缩档案中的 test_case_ids_to_generate.json（含初始化；评分排除 prereq）</td></tr><tr><td>主要输出</td><td>artifacts/extended_comparison/；format_comparison/；extended_single_decisions.json</td></tr><tr><td>原始日志与输出</td><td>artifacts/run_archives/*.tar.gz；manifest.json 含成员文件与 SHA-256</td></tr><tr><td>模型获取说明</td><td>adapter 不公开上传；联系仓库维护者获取，或按固定配置重训；校验值见 lora_adapter_manifest.json</td></tr><tr><td>报告与可编辑源</td><td>reports/preliminary_report_zh.pdf / .html；analyze/build_preliminary_report.py</td></tr><tr><td>完整运行说明</td><td>docs/reproduce_sft.html；README.md</td></tr></tbody></table>
 <h2>固定资源版本</h2>
 <table class="dense"><thead><tr><th>资源</th><th>版本 / revision</th></tr></thead><tbody><tr><td>Qwen3-1.7B</td><td>70d244cc86ccca08cf5af4e1e306ecf908b1ad5e</td></tr><tr><td>Glaive v2</td><td>e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac</td></tr><tr><td>BFCL</td><td>bfcl-eval==2026.3.23（PyPI wheel 解包数据）</td></tr><tr><td>all-MiniLM-L6-v2</td><td>1110a243fdf4706b3f48f1d95db1a4f5529b4d41</td></tr></tbody></table>
 <p class="small">adapter_model.safetensors 的 SHA-256：<br><code>60225e24190ec91e57e075a3425bb746ad47e940258d4f6ffdfd15b88d1b5b3c</code>。本机位置为 runs/lora_sft_v2/adapter；未提供公开下载链接，不应把此本机路径误认为 GitHub 已包含权重。</p>
@@ -181,19 +181,19 @@ SFT：&lt;tool_call&gt;
 <section class="page"><h1>附录 B　核心复现流程</h1>
 <p>以下命令从仓库根目录执行。详细的环境创建、资源下载、路径修改、日志恢复及注意事项见 <b>docs/reproduce_sft.html</b>。先在 configs 中改成本机路径；merge_lora_for_eval.py 的基础权重路径同样需要对应调整。GPU 编号与端口是运行时选择，须使用可用资源。</p>
 <h2>B.1 数据处理与训练</h2>
-<pre>USE_TF=0 .venv-sft/bin/python scripts/prepare_sft.py
-USE_TF=0 .venv-sft/bin/python scripts/test_sft_data.py
+<pre>USE_TF=0 .venv-sft/bin/python train/prepare_sft.py
+USE_TF=0 .venv-sft/bin/python test/test_sft_data.py
 CUDA_VISIBLE_DEVICES=0 USE_TF=0 \
-  .venv-sft/bin/python scripts/train_lora.py
-USE_TF=0 .venv-sft/bin/python scripts/merge_lora_for_eval.py</pre>
+  .venv-sft/bin/python train/train_lora.py
+USE_TF=0 .venv-sft/bin/python eval/merge_lora_for_eval.py</pre>
 <p>首次重训使用新的 output_dir，避免覆盖已归档实验。模型选择只看独立验证 loss；不根据 BFCL 测试成绩挑选检查点。断点恢复仅针对自己生成且可信的训练检查点。</p>
 <h2>B.2 完整非 Web 评测与比较</h2>
-<pre>USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+<pre>USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model base --gpu 0 --port 18100 --run-dir runs/repro_base
-USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \
+USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \
   --model sft --gpu 0 --port 18101 --run-dir runs/repro_sft
 # 两条命令各加 --format-only，使用新的 run-dir，另跑格式敏感性。
-USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
+USE_TF=0 .venv-sft/bin/python analyze/compare_extended.py \
   --baseline runs/repro_base --finetuned runs/repro_sft \
   --output artifacts/repro_comparison</pre>
 <p>优先先运行 --smoke 检查环境。完整记忆评测必须保留初始化依赖，不能只提交后续问答；重做完整实验建议使用新目录。已完成生成、仅需评分时可用 --evaluate-only。</p>
@@ -201,6 +201,6 @@ USE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \
 <pre>tar -xzf artifacts/run_archives/extended_base_v1.tar.gz
 tar -xzf artifacts/run_archives/extended_sft_v1.tar.gz
 gzip -dk artifacts/extended_comparison/paired_cases.jsonl.gz
-.venv-report/bin/python scripts/build_preliminary_report.py</pre>
+.venv-report/bin/python analyze/build_preliminary_report.py</pre>
 <p class="small">压缩包保持 runs/ 相对路径。恢复前确认不会覆盖已有同名运行目录。完整 run 的 score 和输入轨迹可离线阅读；训练包只含配置、状态及日志，不含 adapter、优化器或 RNG 二进制。由原始模型重新训练可以重现方法，但浮点并行与环境差异不保证逐 token 或逐位一致。</p>
 </section></body></html>

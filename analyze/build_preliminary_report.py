@@ -1,6 +1,6 @@
 """Build the Chinese preliminary PDF and editable HTML from verified artifacts.
 
-Run: .venv-report/bin/python scripts/build_preliminary_report.py
+Run: .venv-report/bin/python analyze/build_preliminary_report.py
 No training or inference is performed. The proposed exploration stays unfilled.
 """
 import html
@@ -39,7 +39,7 @@ def code(text):
 
 
 def filelink(path, label=None):
-    return f'<a href="{REPO}/blob/main/{path}">{html.escape(label or path)}</a>'
+    return f'<a href="{REPO}/blob/tool-use-sft/{path}">{html.escape(label or path)}</a>'
 
 
 CSS = '''
@@ -230,7 +230,7 @@ def main():
 <figure><img src="call_decision_comparison.svg"><figcaption>图 1　两个诊断指标均以更低为好。SFT 减少了应调用时的漏调用，却增加了无适用工具时的调用。该图是解析器诊断，不等同于执行成功率。</figcaption></figure>
 ''' + table(['基线 → SFT（无适用工具）','不调用','调用'],[['不调用',737,169],['调用',10,208]],'dense') + '''
 <p>逐题比较中，169 条从不调用变成调用，10 条反向改善，净增加 159 条，过度调用率增加 14.15 个百分点。该比例按 1,124 条样本合并计算；前文 Irrelevance 分项对两类等权，因此其下降 14.76 个百分点与这里的增幅并不完全相同。</p>
-<p class="small">数据与实现：''' + filelink('artifacts/extended_single_decisions.json') + '；' + filelink('scripts/compare_sft.py','compare_sft.py 中的 decision_rates') + '''。本阶段尚未把“不调用”进一步区分为正确拒绝、主动澄清和直接回答。</p>
+<p class="small">数据与实现：''' + filelink('artifacts/extended_single_decisions.json') + '；' + filelink('analyze/compare_sft.py','compare_sft.py 中的 decision_rates') + '''。本阶段尚未把“不调用”进一步区分为正确拒绝、主动澄清和直接回答。</p>
 '''))
 
     sections.append(page('4 典型案例与评价局限', '''
@@ -298,17 +298,17 @@ def main():
     sections.append(page('附录 A　可复现材料（作业 6.2）', '''
 <p>仓库：<a href="''' + REPO + '''">''' + REPO + '''</a>。报告、源文件、配置、清单和压缩日志随本次提交提供；不上传模型或适配器权重。原始数据通过来源地址获取，不把大体积原始训练数据再次放入 Git。</p>
 ''' + table(['材料','仓库路径 / 说明'],[
-        ['数据获取与清洗','scripts/download_resources.py；prepare_sft.py；sft_common.py；test_sft_data.py'],
-        ['训练与权重导出','scripts/train_lora.py；merge_lora_for_eval.py；configs/lora_sft.json'],
-        ['推理与评测','scripts/run_extended_eval.py；bfcl_extended_cli.py；bfcl_cli.py；check_results.py'],
-        ['比较与兼容验证','scripts/compare_extended.py；compare_sft.py；test_bfcl_compat.py'],
+        ['数据获取与清洗','train/download_resources.py；prepare_sft.py；sft_common.py；test/test_sft_data.py'],
+        ['训练与权重导出','train/train_lora.py；eval/merge_lora_for_eval.py；configs/lora_sft.json'],
+        ['推理与评测','eval/run_extended_eval.py；bfcl_extended_cli.py；bfcl_cli.py；check_results.py'],
+        ['比较与兼容验证','analyze/compare_extended.py；compare_sft.py；test/test_bfcl_compat.py'],
         ['配置与依赖','configs/extended_eval.json；sft_requirements.txt；full_eval_requirements.txt'],
         ['数据来源 / 样本清单','artifacts/resources.json；data_resources.json；sft_data_manifest.json；configs/sft_eval_ids.json'],
         ['完整评测 ID','各 run 压缩档案中的 test_case_ids_to_generate.json（含初始化；评分排除 prereq）'],
         ['主要输出','artifacts/extended_comparison/；format_comparison/；extended_single_decisions.json'],
         ['原始日志与输出','artifacts/run_archives/*.tar.gz；manifest.json 含成员文件与 SHA-256'],
         ['模型获取说明','adapter 不公开上传；联系仓库维护者获取，或按固定配置重训；校验值见 lora_adapter_manifest.json'],
-        ['报告与可编辑源','reports/preliminary_report_zh.pdf / .html；scripts/build_preliminary_report.py'],
+        ['报告与可编辑源','reports/preliminary_report_zh.pdf / .html；analyze/build_preliminary_report.py'],
         ['完整运行说明','docs/reproduce_sft.html；README.md']],'dense') + '''
 <h2>固定资源版本</h2>
 ''' + table(['资源','版本 / revision'],[
@@ -322,13 +322,13 @@ def main():
     sections.append(page('附录 B　核心复现流程', '''
 <p>以下命令从仓库根目录执行。详细的环境创建、资源下载、路径修改、日志恢复及注意事项见 <b>docs/reproduce_sft.html</b>。先在 configs 中改成本机路径；merge_lora_for_eval.py 的基础权重路径同样需要对应调整。GPU 编号与端口是运行时选择，须使用可用资源。</p>
 <h2>B.1 数据处理与训练</h2>
-''' + code('USE_TF=0 .venv-sft/bin/python scripts/prepare_sft.py\nUSE_TF=0 .venv-sft/bin/python scripts/test_sft_data.py\nCUDA_VISIBLE_DEVICES=0 USE_TF=0 \\\n  .venv-sft/bin/python scripts/train_lora.py\nUSE_TF=0 .venv-sft/bin/python scripts/merge_lora_for_eval.py') + '''
+''' + code('USE_TF=0 .venv-sft/bin/python train/prepare_sft.py\nUSE_TF=0 .venv-sft/bin/python test/test_sft_data.py\nCUDA_VISIBLE_DEVICES=0 USE_TF=0 \\\n  .venv-sft/bin/python train/train_lora.py\nUSE_TF=0 .venv-sft/bin/python eval/merge_lora_for_eval.py') + '''
 <p>首次重训使用新的 output_dir，避免覆盖已归档实验。模型选择只看独立验证 loss；不根据 BFCL 测试成绩挑选检查点。断点恢复仅针对自己生成且可信的训练检查点。</p>
 <h2>B.2 完整非 Web 评测与比较</h2>
-''' + code('USE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \\\n  --model base --gpu 0 --port 18100 --run-dir runs/repro_base\nUSE_TF=0 .venv-sft/bin/python scripts/run_extended_eval.py \\\n  --model sft --gpu 0 --port 18101 --run-dir runs/repro_sft\n# 两条命令各加 --format-only，使用新的 run-dir，另跑格式敏感性。\nUSE_TF=0 .venv-sft/bin/python scripts/compare_extended.py \\\n  --baseline runs/repro_base --finetuned runs/repro_sft \\\n  --output artifacts/repro_comparison') + '''
+''' + code('USE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \\\n  --model base --gpu 0 --port 18100 --run-dir runs/repro_base\nUSE_TF=0 .venv-sft/bin/python eval/run_extended_eval.py \\\n  --model sft --gpu 0 --port 18101 --run-dir runs/repro_sft\n# 两条命令各加 --format-only，使用新的 run-dir，另跑格式敏感性。\nUSE_TF=0 .venv-sft/bin/python analyze/compare_extended.py \\\n  --baseline runs/repro_base --finetuned runs/repro_sft \\\n  --output artifacts/repro_comparison') + '''
 <p>优先先运行 --smoke 检查环境。完整记忆评测必须保留初始化依赖，不能只提交后续问答；重做完整实验建议使用新目录。已完成生成、仅需评分时可用 --evaluate-only。</p>
 <h2>B.3 恢复已提交日志与构建 PDF</h2>
-''' + code('tar -xzf artifacts/run_archives/extended_base_v1.tar.gz\ntar -xzf artifacts/run_archives/extended_sft_v1.tar.gz\ngzip -dk artifacts/extended_comparison/paired_cases.jsonl.gz\n.venv-report/bin/python scripts/build_preliminary_report.py') + '''
+''' + code('tar -xzf artifacts/run_archives/extended_base_v1.tar.gz\ntar -xzf artifacts/run_archives/extended_sft_v1.tar.gz\ngzip -dk artifacts/extended_comparison/paired_cases.jsonl.gz\n.venv-report/bin/python analyze/build_preliminary_report.py') + '''
 <p class="small">压缩包保持 runs/ 相对路径。恢复前确认不会覆盖已有同名运行目录。完整 run 的 score 和输入轨迹可离线阅读；训练包只含配置、状态及日志，不含 adapter、优化器或 RNG 二进制。由原始模型重新训练可以重现方法，但浮点并行与环境差异不保证逐 token 或逐位一致。</p>
 '''))
 

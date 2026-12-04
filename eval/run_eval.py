@@ -203,7 +203,7 @@ def wait_for_model(server, port: int, model_path: str, timeout: float) -> None:
 
 
 def run_bfcl(command, env, server=None) -> None:
-    with process_group([sys.executable, "-u", "scripts/bfcl_cli.py", *command], env=env) as child:
+    with process_group([sys.executable, "-u", "eval/bfcl_cli.py", *command], env=env) as child:
         while True:
             try:
                 status = child.wait(timeout=1)

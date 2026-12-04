@@ -1,7 +1,10 @@
 """Verify target masking, split isolation, state context, and no think tools."""
-import json,unittest
+import sys
+import unittest
 from pathlib import Path
-from sft_common import read_jsonl,make_prompt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'train'))
+from sft_common import read_jsonl, make_prompt
 
 class DataTest(unittest.TestCase):
     @classmethod

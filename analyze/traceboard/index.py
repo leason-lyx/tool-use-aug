@@ -11,7 +11,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from scripts.check_results import describe_inference_error
+from eval.check_results import describe_inference_error
 
 
 ARTIFACT = re.compile(r"BFCL_v\d+_(.+)_(result|score)\.json$")

@@ -25,17 +25,17 @@ case "$engine" in
             --gpu-memory-utilization 0.35 --seed 42 --enforce-eager --disable-log-requests)
         ;;
     bfcl-sglang)
-        command=(uv run --project backends/bfcl-sglang --locked python -m sglang.launch_server --model-path "$model")
+        command=(uv run --project configs/backends/bfcl-sglang --locked python -m sglang.launch_server --model-path "$model")
         defaults=(--dtype bfloat16 --mem-fraction-static 0.35 --random-seed 42 \
             --disable-cuda-graph --disable-radix-cache)
         ;;
     sglang)
-        command=(uv run --project backends/sglang --locked sglang serve --model-path "$model")
+        command=(uv run --project configs/backends/sglang --locked sglang serve --model-path "$model")
         defaults=(--dtype bfloat16 --mem-fraction-static 0.35 --random-seed 42 \
             --cuda-graph-backend-decode disabled --cuda-graph-backend-prefill disabled --disable-radix-cache)
         ;;
     vllm)
-        command=(uv run --project backends/vllm --locked vllm serve "$model")
+        command=(uv run --project configs/backends/vllm --locked vllm serve "$model")
         defaults=(--dtype bfloat16 --gpu-memory-utilization 0.35 --seed 42 \
             --enforce-eager --no-enable-prefix-caching)
         ;;
@@ -46,7 +46,7 @@ case "$engine" in
 esac
 
 if [[ "$engine" == sglang || "$engine" == vllm ]]; then
-    backend_project="$PWD/backends/$engine"
+    backend_project="$PWD/configs/backends/$engine"
     toolkit="$backend_project/.venv/lib/python3.12/site-packages/nvidia/cu13"
     # On a fresh checkout, install the project before looking for its compiler.
     if [[ ! -x "$toolkit/bin/nvcc" ]]; then

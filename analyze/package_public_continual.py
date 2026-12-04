@@ -14,13 +14,13 @@ def main():
             if any(part.startswith('checkpoint-') or part=='adapter' for part in p.relative_to(base).parts):continue
             files.append(p)
     files += [p for p in sorted((ROOT/'artifacts').glob('public_continual_*')) if p.is_file()]
-    code=['scripts/download_public_continual_data.py','scripts/prepare_public_continual.py','scripts/test_public_continual_data.py',
-          'scripts/train_lora.py','scripts/merge_lora_for_eval.py','scripts/run_extended_eval.py','scripts/bfcl_extended_cli.py','scripts/bfcl_cli.py',
-          'scripts/run_public_continual_after_training.py','scripts/compare_public_continual.py','scripts/diagnose_call_decisions.py','scripts/compare_sft.py',
-          'scripts/audit_multiturn_filesystem.py','scripts/sft_common.py','scripts/prepare_sft.py','scripts/build_public_continual_report.py',
-          'scripts/public_continual_diagnosis_section.py','scripts/build_preliminary_report.py','scripts/analyze_public_continual_feedback.py',
-          'scripts/analyze_filesystem_harness.py','scripts/harness_scoring_view.py','scripts/filesystem_harness.py',
-          'scripts/check_results.py','scripts/package_public_continual.py','scripts/package_experiment_records.py',
+    code=['train/download_public_continual_data.py','train/prepare_public_continual.py','test/test_public_continual_data.py',
+          'train/train_lora.py','eval/merge_lora_for_eval.py','eval/run_extended_eval.py','eval/bfcl_extended_cli.py','eval/bfcl_cli.py',
+          'eval/run_public_continual_after_training.py','analyze/compare_public_continual.py','analyze/diagnose_call_decisions.py','analyze/compare_sft.py',
+          'analyze/audit_multiturn_filesystem.py','analyze/sft_common.py','eval/sft_common.py','train/sft_common.py','train/prepare_sft.py','analyze/build_public_continual_report.py',
+          'analyze/public_continual_diagnosis_section.py','analyze/build_preliminary_report.py','analyze/analyze_public_continual_feedback.py',
+          'analyze/analyze_filesystem_harness.py','eval/harness_scoring_view.py','eval/filesystem_harness.py',
+          'eval/check_results.py','analyze/package_public_continual.py','analyze/package_experiment_records.py',
           'configs/public_continual_sft.json','configs/public_continual_protocol.json','configs/extended_eval.json','docs/public_continual_sft.html']
     files += [ROOT/p for p in code]
     files=sorted(set(files))
