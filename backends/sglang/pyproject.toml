@@ -1,0 +1,30 @@
+[project]
+name = "bfcl-sglang-server"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "sglang==0.5.23",
+    "cuda-toolkit[cccl,crt,nvcc,nvvm]==13.0.3.0",
+    "torch==2.14.1",
+    "torchaudio==2.11.0",
+    "torchvision==0.29.1",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+prerelease = "allow"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"
+default = true

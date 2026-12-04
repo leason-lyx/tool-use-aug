@@ -1,7 +1,0 @@
-/home/lijishuo/miniconda3/envs/movies/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
-  warnings.warn("Can't initialize NVML")
-[2026-12-01 01:33:13,836] [WARNING] [real_accelerator.py:183:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 53.70it/s]
-/home/lijishuo/miniconda3/envs/movies/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
-  warnings.warn("Can't initialize NVML")
-model_checkpoints/Qwen3-1.7B-LoRA-SFT

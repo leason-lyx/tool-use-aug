@@ -1,2 +1,0 @@
-category,n,baseline_correct,sft_correct,baseline_accuracy,sft_accuracy,delta_pp,wrong_to_right,right_to_wrong,bootstrap_unit,paired_bootstrap_95ci_pp
-format_sensitivity,5200,2454,2475,0.47192307692307695,0.47596153846153844,0.40384615384615385,411,390,underlying_question,"[-1.576923076923077, 2.3653846153846154]"

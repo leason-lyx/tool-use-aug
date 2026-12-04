@@ -1,63 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  4.29it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.48it/s]
-trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
-  0%|          | 0/8 [00:00<?, ?it/s] 25%|██▌       | 2/8 [00:00<00:00, 12.67it/s] 50%|█████     | 4/8 [00:00<00:00, 12.65it/s] 75%|███████▌  | 6/8 [00:01<00:00,  3.97it/s] 88%|████████▊ | 7/8 [00:01<00:00,  3.80it/s]100%|██████████| 8/8 [00:01<00:00,  5.00it/s]
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:16<00:16, 16.23s/it]                                              50%|█████     | 1/2 [00:16<00:16, 16.23s/it]{'loss': 0.5061, 'grad_norm': 1.1953125, 'learning_rate': 0.0, 'epoch': 0.5}
-
-  0%|          | 0/8 [00:00<?, ?it/s][A
- 25%|██▌       | 2/8 [00:00<00:00,  6.43it/s][A
- 38%|███▊      | 3/8 [00:00<00:01,  4.01it/s][A
- 50%|█████     | 4/8 [00:00<00:01,  3.90it/s][A
- 75%|███████▌  | 6/8 [00:01<00:00,  6.16it/s][A
- 88%|████████▊ | 7/8 [00:01<00:00,  4.57it/s][A
-100%|██████████| 8/8 [00:01<00:00,  4.14it/s][A                                             
-                                             [A 50%|█████     | 1/2 [00:18<00:16, 16.23s/it]
-100%|██████████| 8/8 [00:01<00:00,  4.14it/s][A
-                                             [A100%|██████████| 2/2 [00:33<00:00, 17.11s/it]                                             100%|██████████| 2/2 [00:33<00:00, 17.11s/it]{'eval_loss': 1.031785249710083, 'eval_model_preparation_time': 5.687, 'eval_runtime': -3.4191, 'eval_samples_per_second': -2.34, 'eval_steps_per_second': -2.34, 'epoch': 0.5}
-{'loss': 0.4205, 'grad_norm': 0.87109375, 'learning_rate': 3e-05, 'epoch': 1.0}
-
-  0%|          | 0/8 [00:00<?, ?it/s][A
- 25%|██▌       | 2/8 [00:00<00:00,  6.58it/s][A
- 50%|█████     | 4/8 [00:00<00:00,  9.47it/s][A
- 75%|███████▌  | 6/8 [00:01<00:00,  4.31it/s][A
- 88%|████████▊ | 7/8 [00:01<00:00,  3.81it/s][A                                             
-                                             [A100%|██████████| 2/2 [00:35<00:00, 17.11s/it]
-100%|██████████| 8/8 [00:01<00:00,  3.81it/s][A
-                                             [A                                             100%|██████████| 2/2 [00:36<00:00, 17.11s/it]100%|██████████| 2/2 [00:36<00:00, 18.38s/it]
-{'eval_loss': 0.9851881265640259, 'eval_model_preparation_time': 5.687, 'eval_runtime': -3.7223, 'eval_samples_per_second': -2.149, 'eval_steps_per_second': -2.149, 'epoch': 1.0}
-{'train_runtime': 36.7672, 'train_samples_per_second': 0.87, 'train_steps_per_second': 0.054, 'train_loss': 0.4633246958255768, 'epoch': 1.0}
-  0%|          | 0/8 [00:00<?, ?it/s] 25%|██▌       | 2/8 [00:00<00:01,  5.74it/s] 38%|███▊      | 3/8 [00:00<00:01,  3.77it/s] 50%|█████     | 4/8 [00:01<00:01,  3.32it/s] 62%|██████▎   | 5/8 [00:01<00:00,  3.70it/s] 75%|███████▌  | 6/8 [00:01<00:00,  3.18it/s]100%|██████████| 8/8 [00:01<00:00,  5.21it/s]100%|██████████| 8/8 [00:01<00:00,  4.34it/s]
-{
-  "initial_validation": {
-    "eval_loss": 1.031785249710083,
-    "eval_model_preparation_time": 5.687,
-    "eval_runtime": 2.9613,
-    "eval_samples_per_second": 2.701,
-    "eval_steps_per_second": 2.701
-  },
-  "final_validation": {
-    "eval_loss": 0.9851881265640259,
-    "eval_model_preparation_time": 5.687,
-    "eval_runtime": -3.3454,
-    "eval_samples_per_second": -2.391,
-    "eval_steps_per_second": -2.391,
-    "epoch": 1.0
-  },
-  "train_metrics": {
-    "train_runtime": 36.7672,
-    "train_samples_per_second": 0.87,
-    "train_steps_per_second": 0.054,
-    "total_flos": 759331400269824.0,
-    "train_loss": 0.4633246958255768,
-    "epoch": 1.0
-  },
-  "resumed_from": null,
-  "timing_scope": "This invocation only; interrupted attempts and recomputed steps are excluded from wall_seconds/train_metrics runtime.",
-  "best_checkpoint": "runs/public_continual_sft_v1_smoke/checkpoint-2",
-  "best_validation_loss": 0.9851881265640259,
-  "wall_seconds": 48.60906410217285,
-  "gpu": "NVIDIA A100-SXM4-80GB",
-  "peak_allocated_gib": 18.223418712615967,
-  "peak_reserved_gib": 21.271484375,
-  "trainable_parameters": 17432576,
-  "total_parameters": 1738007552
-}

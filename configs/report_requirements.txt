@@ -1,3 +1,0 @@
-weasyprint==66.0
-PyMuPDF==1.26.6
-matplotlib==3.10.8

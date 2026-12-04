@@ -1,1 +1,75 @@
-configs/python/pyproject.toml
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tool-use-aug"
+version = "0.1.0"
+description = "Training, evaluation, and trace analysis for tool calling"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "bfcl-eval==2026.3.23",
+    "fastapi",
+    "httpx2[socks]",  # BFCL uses SOCKS proxy transports.
+    "hydra-core==1.3.2",
+    "jsonschema",
+    "numpy==1.26.4",
+    "omegaconf==2.3.0",
+    "pydantic>=2",
+    "requests[socks]",
+    "rich",
+    "soundfile",  # BFCL's qwen-agent dependency imports it at startup.
+    "torch==2.6.0",
+    "transformers==4.51.3",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pre-commit", "ruff==0.17.6", "ty==1.1.0"]
+sft = ["accelerate==1.6.0", "peft==0.15.2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tool_use_aug"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/.python-version",
+    "/README.md",
+    "/backends/sglang",
+    "/configs",
+    "/pyproject.toml",
+    "/src",
+    "/uv.lock",
+    "/web",
+]
+exclude = ["/web/dist", "**/.venv", "**/node_modules", "**/__pycache__"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"
+default = true
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["third_party/"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PIE", "PGH", "RUF", "N", "NPY"]
+ignore = ["E501", "E741", "N803", "N806", "N812", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]

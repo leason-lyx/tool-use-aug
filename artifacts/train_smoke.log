@@ -1,57 +1,0 @@
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 49.50it/s]
-trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
-  0%|          | 0/4 [00:00<?, ?it/s] 50%|█████     | 2/4 [00:00<00:00,  3.53it/s] 75%|███████▌  | 3/4 [00:01<00:00,  2.57it/s]100%|██████████| 4/4 [00:01<00:00,  2.21it/s]100%|██████████| 4/4 [00:01<00:00,  2.40it/s]
-  0%|          | 0/2 [00:00<?, ?it/s]/home/lijishuo/miniconda3/envs/movies/lib/python3.10/site-packages/torch/autograd/graph.py:825: UserWarning: cuDNN SDPA backward got grad_output.strides() != output.strides(), attempting to materialize a grad_output with matching strides... (Triggered internally at ../aten/src/ATen/native/cudnn/MHA.cpp:674.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
- 50%|█████     | 1/2 [00:15<00:15, 15.12s/it]                                             {'loss': 0.535, 'grad_norm': 2.984375, 'learning_rate': 0.0, 'epoch': 1.0}
- 50%|█████     | 1/2 [00:15<00:15, 15.12s/it]
-  0%|          | 0/4 [00:00<?, ?it/s][A
- 75%|███████▌  | 3/4 [00:00<00:00, 26.83it/s][A                                             
-                                             [A{'eval_loss': 0.393893837928772, 'eval_model_preparation_time': 1.1122, 'eval_runtime': -0.8765, 'eval_samples_per_second': -9.128, 'eval_steps_per_second': -4.564, 'epoch': 1.0}
- 50%|█████     | 1/2 [00:15<00:15, 15.12s/it]
-100%|██████████| 4/4 [00:00<00:00, 26.83it/s][A
-                                             [A/home/lijishuo/miniconda3/envs/movies/lib/python3.10/site-packages/torch/autograd/graph.py:825: UserWarning: cuDNN SDPA backward got grad_output.strides() != output.strides(), attempting to materialize a grad_output with matching strides... (Triggered internally at ../aten/src/ATen/native/cudnn/MHA.cpp:674.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-100%|██████████| 2/2 [00:18<00:00,  7.94s/it]                                             {'loss': 0.535, 'grad_norm': 2.796875, 'learning_rate': 0.0001, 'epoch': 2.0}
-100%|██████████| 2/2 [00:18<00:00,  7.94s/it]
-  0%|          | 0/4 [00:00<?, ?it/s][A
-100%|██████████| 4/4 [00:00<00:00, 27.60it/s][A                                             
-                                             [A{'eval_loss': 0.4557047188282013, 'eval_model_preparation_time': 1.1122, 'eval_runtime': -0.9028, 'eval_samples_per_second': -8.861, 'eval_steps_per_second': -4.431, 'epoch': 2.0}
-100%|██████████| 2/2 [00:18<00:00,  7.94s/it]
-100%|██████████| 4/4 [00:00<00:00, 27.60it/s][A
-                                             [A                                             {'train_runtime': 18.5873, 'train_samples_per_second': 3.443, 'train_steps_per_second': 0.108, 'train_loss': 0.5350460410118103, 'epoch': 2.0}
-100%|██████████| 2/2 [00:18<00:00,  7.94s/it]100%|██████████| 2/2 [00:18<00:00,  9.29s/it]
-  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 28.06it/s]100%|██████████| 4/4 [00:00<00:00, 27.42it/s]
-{
-  "initial_validation": {
-    "eval_loss": 0.3421326279640198,
-    "eval_model_preparation_time": 1.1122,
-    "eval_runtime": 2.7078,
-    "eval_samples_per_second": 2.954,
-    "eval_steps_per_second": 1.477
-  },
-  "final_validation": {
-    "eval_loss": 0.4020686447620392,
-    "eval_model_preparation_time": 1.1122,
-    "eval_runtime": -0.9047,
-    "eval_samples_per_second": -8.842,
-    "eval_steps_per_second": -4.421,
-    "epoch": 2.0
-  },
-  "train_metrics": {
-    "train_runtime": 18.5873,
-    "train_samples_per_second": 3.443,
-    "train_steps_per_second": 0.108,
-    "total_flos": 145743412985856.0,
-    "train_loss": 0.5350460410118103,
-    "epoch": 2.0
-  },
-  "best_checkpoint": "runs/lora_sft_v1_smoke/checkpoint-1",
-  "best_validation_loss": 0.393893837928772,
-  "wall_seconds": 23.184419631958008,
-  "gpu": "NVIDIA A100-SXM4-80GB",
-  "peak_allocated_gib": 6.104879379272461,
-  "peak_reserved_gib": 6.703125,
-  "trainable_parameters": 17432576,
-  "total_parameters": 1738007552
-}

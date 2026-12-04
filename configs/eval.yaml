@@ -1,0 +1,22 @@
+model:
+  path: model_checkpoints/Qwen3-1.7B
+  bfcl_name: Qwen/Qwen3-1.7B-FC
+
+server:
+  devices: [0, 1, 2, 3, 4, 5, 6, 7]
+  port: 8107
+  tensor_parallel_size: 8
+  memory_fraction: 0.9
+  cuda_compat_dir: backends/.cuda-compat/13.2
+
+dataset:
+  categories: [single_turn, multi_turn, memory]
+
+generation:
+  temperature: 0.001
+  threads: 512
+
+execution:
+  stage: all
+  run_dir: runs/qwen3-1.7b-bfcl-v4
+  allow_overwrite: true

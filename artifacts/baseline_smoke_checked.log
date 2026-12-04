@@ -1,4 +1,0 @@
-Loading model to GPU
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 48.33it/s]
-Model ready
-Generating batch 0, input shape (8, 289)
