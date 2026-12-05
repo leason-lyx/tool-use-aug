@@ -94,7 +94,10 @@ def configure_score_summary() -> None:
 
 def main() -> None:
     """Run the official BFCL CLI with local compatibility patches."""
+    from tool_use_aug.eval.local_chat import register_local_models
+
     configure_logging()
+    register_local_models()
     if debug_seconds := os.environ.get("BFCL_DEBUG_STACK_SECONDS"):
         import faulthandler
 

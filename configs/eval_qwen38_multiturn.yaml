@@ -1,0 +1,36 @@
+defaults:
+  - eval
+  - _self_
+
+model:
+  path: model_checkpoints/Qwen3.8-27B
+  bfcl_name: Qwen/Qwen3.8-27B-FC
+
+server:
+  tensor_parallel_size: 2
+  startup_timeout_seconds: 900
+  extra_args:
+    - --dp-size
+    - '4'
+    - --reasoning-parser
+    - qwen3
+    - --tool-call-parser
+    - qwen3_coder
+    - --max-running-requests
+    - '64'
+
+dataset:
+  categories: [multi_turn]
+
+generation:
+  threads: 160
+  local_chat:
+    enable_thinking: true
+    reasoning_effort: xhigh
+    max_tokens: 8192
+    # Queuing and generating a long reasoning step can exceed the SDK's 600-second read timeout.
+    request_timeout_seconds: 1800
+
+execution:
+  run_dir: runs/qwen3.8-27b-bfcl-v4-multi-turn
+  allow_overwrite: false

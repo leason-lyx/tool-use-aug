@@ -107,6 +107,15 @@ class Dataset(Settings):
         return self
 
 
+class LocalChatOptions(Settings):
+    """Control the native Qwen chat template and per-step generation budget."""
+
+    enable_thinking: bool
+    reasoning_effort: Literal["low", "medium", "xhigh"]
+    max_tokens: int = Field(gt=0)
+    request_timeout_seconds: float | None = Field(default=None, gt=0)
+
+
 class Generation(Settings):
     """Configure BFCL generation and trace capture."""
 
@@ -114,6 +123,7 @@ class Generation(Settings):
     threads: int = Field(default=16, ge=1)
     include_input_log: bool = True
     exclude_state_log: bool = False
+    local_chat: LocalChatOptions | None = None
 
 
 class Execution(Settings):
@@ -177,9 +187,17 @@ def select_cases(
     from bfcl_eval.model_handler.local_inference.base_oss_handler import OSSHandler
     from bfcl_eval.utils import is_memory_prereq, load_dataset_entry, parse_test_category_argument
 
+    from tool_use_aug.eval.local_chat import LocalChatHandler, register_local_models
+
+    register_local_models()
     model = MODEL_CONFIG_MAPPING.get(config.model.bfcl_name)
-    if model is None or not issubclass(cast(type[OSSHandler], model.model_handler), OSSHandler):
+    if model is None or not issubclass(cast(type, model.model_handler), (OSSHandler, LocalChatHandler)):
         raise ValueError(f"{config.model.bfcl_name!r} must name a registered local BFCL model")
+
+    if config.execution.stage != "evaluate" and (cast(type, model.model_handler) is LocalChatHandler) != (
+        config.generation.local_chat is not None
+    ):
+        raise ValueError("set generation.local_chat exactly when using a local chat model")
 
     dataset = config.dataset
     requested = None
@@ -360,6 +378,18 @@ def bfcl_environment(config: RunConfig) -> dict[str, str]:
         Environment with loopback proxy bypass and local BFCL routing.
     """
     env = dict(os.environ, LOCAL_SERVER_ENDPOINT="127.0.0.1", LOCAL_BFCL_DATA_DIR=str(config.dataset.directory))
+    if chat := config.generation.local_chat:
+        env["BFCL_LOCAL_CHAT_MODEL"] = str(config.model.path)
+        if chat.request_timeout_seconds is not None:
+            env["BFCL_LOCAL_CHAT_TIMEOUT"] = str(chat.request_timeout_seconds)
+        env["BFCL_LOCAL_CHAT_OPTIONS"] = json.dumps(
+            {
+                "max_tokens": chat.max_tokens,
+                "extra_body": {
+                    "chat_template_kwargs": chat.model_dump(include={"enable_thinking", "reasoning_effort"})
+                },
+            }
+        )
     if config.server is not None:
         env["LOCAL_SERVER_PORT"] = str(config.server.port)
     # Keep proxy routing for external tools and Hugging Face, and bypass it for the local model.

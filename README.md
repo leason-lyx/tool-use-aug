@@ -158,6 +158,9 @@ execution:
 # 按默认配置执行完整流程（启动 SGLang → 生成 → 校验 → 官方评分）
 uv run python -m tool_use_aug.eval.run_eval configs/eval.yaml
 
+# Qwen3.8-27B 的 BFCL v4 多轮评测，四类各 200 题，使用 8 卡
+uv run python -m tool_use_aug.eval.run_eval configs/eval_qwen38_multiturn.yaml
+
 # 使用 Hydra 命令行覆写常用参数（如更换模型、单卡运行、新输出目录）
 uv run python -m tool_use_aug.eval.run_eval configs/eval.yaml \
   model.path=model_checkpoints/Qwen3-1.7B-LoRA-SFT \

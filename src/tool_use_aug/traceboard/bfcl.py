@@ -277,6 +277,10 @@ def make_evidence(root: Path, cache: Path, run_id: str) -> int:
     """
     from bfcl_eval.eval_checker.eval_runner import get_handler
 
+    from tool_use_aug.eval.local_chat import register_local_models
+
+    register_local_models()
+
     database = cache / "index.sqlite3"
     rebuild(root, database)
     with connect(database) as connection:
