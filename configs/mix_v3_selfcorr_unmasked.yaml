@@ -1,0 +1,24 @@
+output_dir: data/sft_v3_selfcorr_unmasked
+seed: 42
+deduplicate: true
+validation_source:
+  - data/synth_v3_teacher_p1_clean_20k/validation.jsonl
+train_inputs:
+  - name: v3_train_clean
+    path: data/synth_v3_teacher_p1_clean_20k/train.jsonl
+    think_weight_override: 0.25
+  - name: v3_expand_unmasked
+    path: data/synth_v3_expand_unmasked_20k/train.jsonl
+    think_weight_override: 0.25
+  - name: v3_obstacle_unmasked
+    path: data/synth_v3_obstacle_unmasked_20k/train.jsonl
+    think_weight_override: 0.25
+  - name: v2_p12_clean
+    path: data/synth_v2_p12_20k/train.jsonl
+    think_weight_override: 0.25
+  - name: v1_clean
+    path: data/synth_qwen38_thinking_sft_v1_clean_masked/train.jsonl
+    think_weight_override: 0.25
+  - name: v2_student_star_unmasked
+    path: data/synth_v2_star_unmasked_20k/train.jsonl
+    think_weight_override: 1.0

@@ -64,6 +64,10 @@ def dataset_entries(directory: str | None, category: str) -> dict[str, tuple[dic
     """
     from bfcl_eval import utils
 
+    from tool_use_aug.synth.registry import register_custom_envs
+
+    register_custom_envs()
+
     group = category.removesuffix("_prereq")
     with DATA_LOCK:
         path = Path(directory) if directory else utils.PROMPT_PATH
@@ -278,8 +282,10 @@ def make_evidence(root: Path, cache: Path, run_id: str) -> int:
     from bfcl_eval.eval_checker.eval_runner import get_handler
 
     from tool_use_aug.eval.local_chat import register_local_models
+    from tool_use_aug.synth.registry import register_custom_envs
 
     register_local_models()
+    register_custom_envs()
 
     database = cache / "index.sqlite3"
     rebuild(root, database)

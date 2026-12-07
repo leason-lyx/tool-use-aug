@@ -1,0 +1,25 @@
+output_dir: data/sft_v3_maskthink_only
+seed: 42
+deduplicate: true
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+validation_source:
+  - data/synth_v3_teacher_p1_clean_20k/validation.jsonl
+train_inputs:
+  - name: v3_train_clean
+    path: data/synth_v3_teacher_p1_clean_20k/train.jsonl
+    mask_think_block: true
+  - name: v3_expand_masked
+    path: data/synth_v3_expand_masked_20k/train.jsonl
+    mask_think_block: true
+  - name: v3_obstacle_masked
+    path: data/synth_v3_obstacle_masked_20k/train.jsonl
+    mask_think_block: true
+  - name: v2_p12_clean
+    path: data/synth_v2_p12_20k/train.jsonl
+    mask_think_block: true
+  - name: v1_clean
+    path: data/synth_qwen38_thinking_sft_v1_clean_masked/train.jsonl
+    mask_think_block: true
+  - name: dagger_v2_recovery
+    path: data/synth_dagger_v2_recovery/train.jsonl
+    mask_think_block: true

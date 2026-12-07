@@ -1,0 +1,28 @@
+output_dir: data/sft_v3_maskthink_clean_anchor
+seed: 42
+deduplicate: true
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+validation_source:
+  - data/synth_v3_teacher_p1_clean_20k/validation.jsonl
+train_inputs:
+  - name: v3_train_clean
+    path: data/synth_v3_teacher_p1_clean_20k/train.jsonl
+    mask_think_block: true
+    exclude_self_correction: true
+  - name: v3_expand_clean
+    path: data/synth_v3_expand_clean_20k/train.jsonl
+    mask_think_block: true
+    exclude_self_correction: true
+  - name: v2_p12_clean
+    path: data/synth_v2_p12_20k/train.jsonl
+    mask_think_block: true
+    exclude_self_correction: true
+  - name: v1_clean
+    path: data/synth_qwen38_thinking_sft_v1_clean_masked/train.jsonl
+    mask_think_block: true
+    exclude_self_correction: true
+  - name: v1_student_anchor_clean
+    path: data/synth_v1_student_anchor_20k/train.jsonl
+    mask_think_block: false
+    exclude_self_correction: true
+    think_weight_override: 1.0

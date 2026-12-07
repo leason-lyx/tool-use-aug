@@ -134,6 +134,8 @@ def main() -> None:
     args = parser.parse_intermixed_args()
     configure_logging()
     cfg = load_config(args.config, args.overrides)
+    if cfg["thinking"] is not False:
+        raise ValueError("prepare_sft for Glaive first-turn data requires thinking=false")
     from transformers import AutoTokenizer
 
     overlap_words = int(cfg.get("overlap_ngram_words", 13))

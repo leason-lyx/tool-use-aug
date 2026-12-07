@@ -1,0 +1,20 @@
+defaults:
+  - eval_qwen38_multiturn
+  - _self_
+
+dataset:
+  directory: data/synth_bfcl_v3_expand/train
+  categories: [multi_turn]
+
+generation:
+  temperature: 0.001
+  threads: 160
+  local_chat:
+    enable_thinking: true
+    reasoning_effort: xhigh
+    max_tokens: 8192
+    request_timeout_seconds: 1800
+
+execution:
+  run_dir: runs/synth-v3-expand-teacher-qwen38-pass1
+  allow_overwrite: false

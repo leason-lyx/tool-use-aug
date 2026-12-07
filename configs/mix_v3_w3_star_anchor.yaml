@@ -1,0 +1,61 @@
+output_dir: data/sft_v3_w3_star_anchor
+seed: 42
+deduplicate: true
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+validation_source:
+- data/synth_v3_teacher_p1_clean_20k/validation.jsonl
+train_inputs:
+- name: v3_train_clean
+  path: data/synth_v3_teacher_p1_clean_20k/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: v3_expand_masked
+  path: data/synth_v3_expand_masked_20k/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: v3_obstacle_masked
+  path: data/synth_v3_obstacle_masked_20k/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: v2_p12_clean
+  path: data/synth_v2_p12_20k/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: v1_clean
+  path: data/synth_qwen38_thinking_sft_v1_clean_masked/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: dagger_v2_recovery
+  path: data/synth_dagger_v2_recovery/train.jsonl
+  mask_think_block: true
+  repeat: 1
+- name: v1_student_base_p123
+  path: data/synth_v1_student_base_p123_20k/train.jsonl
+  repeat: 1
+  mask_think_block: false
+  think_weight_override: 1.0
+- name: v2_student_r2_star
+  path: data/synth_v2_student_r2_star_20k/train.jsonl
+  repeat: 2
+  mask_think_block: false
+  think_weight_override: 1.0
+- name: v3_student_r2_train
+  path: data/synth_v3_student_r2_train_20k/train.jsonl
+  repeat: 2
+  mask_think_block: false
+  think_weight_override: 1.0
+- name: v3_student_r2_expand
+  path: data/synth_v3_student_r2_expand_20k/train.jsonl
+  repeat: 2
+  mask_think_block: false
+  think_weight_override: 1.0
+- name: v3_student_r2_obstacle
+  path: data/synth_v3_student_r2_obstacle_20k/train.jsonl
+  repeat: 2
+  mask_think_block: false
+  think_weight_override: 1.0
+- name: v2_student_star_masked
+  path: data/synth_v2_star_masked_20k/train.jsonl
+  repeat: 2
+  mask_think_block: false
+  think_weight_override: 1.0

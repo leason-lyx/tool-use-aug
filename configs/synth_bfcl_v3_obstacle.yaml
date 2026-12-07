@@ -1,0 +1,29 @@
+output_dir: data/synth_bfcl_v3_obstacle
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+seed: 4621
+counts: {base: 80, miss_func: 30, miss_param: 30, long_context: 20}
+four_env_base_every: 3
+two_obstacle_base_every: 4
+miss_func_companions:
+  - BoxOfficeAPI
+  - CalendarAPI
+  - ComputeGridAPI
+  - IncidentDeskAPI
+  - ItineraryDeskAPI
+  - LabRigAPI
+  - ProjectBoardAPI
+long_context_peak_tokens: [8000, 14500]
+archive_records:
+  LibraryAPI: 59
+  NoteVaultAPI: 86
+  CalendarAPI: 52
+  OrderHubAPI: 64
+  ProjectBoardAPI: 46
+  RepoWorkspaceAPI: 62
+  LedgerCalcAPI: 49
+  TeamChatAPI: 68
+  ItineraryDeskAPI: 55
+  LabRigAPI: 62
+  IncidentDeskAPI: 55
+  ComputeGridAPI: 49
+  BoxOfficeAPI: 63

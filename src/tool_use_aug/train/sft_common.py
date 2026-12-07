@@ -16,7 +16,7 @@ Row: TypeAlias = dict[str, Any]
 
 
 def load_config(path: str | Path = DEFAULT_SFT_CONFIG, overrides: Sequence[str] = ()) -> Row:
-    """Load settings and enforce the common non-thinking prompt protocol.
+    """Load SFT settings and require an explicit boolean thinking mode.
 
     Args:
         path: Hydra YAML configuration.
@@ -26,11 +26,11 @@ def load_config(path: str | Path = DEFAULT_SFT_CONFIG, overrides: Sequence[str] 
         Resolved experiment configuration.
 
     Raises:
-        ValueError: The configuration enables thinking or omits its setting.
+        ValueError: The configuration omits or mis-types ``thinking``.
     """
     config = load_project_config(path, overrides)
-    if config.get("thinking") is not False:
-        raise ValueError("The SFT protocol requires thinking=false")
+    if not isinstance(config.get("thinking"), bool):
+        raise ValueError("The SFT protocol requires an explicit boolean thinking setting")
     return config
 
 

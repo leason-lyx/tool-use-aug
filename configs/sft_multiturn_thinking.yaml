@@ -1,0 +1,37 @@
+model_path: model_checkpoints/Qwen3-1.7B
+train_dataset_dir: data/synth_bfcl_v2/train
+dev_dataset_dir: data/synth_bfcl_v2/dev
+train_runs:
+  - runs/synth-v2-teacher-qwen38-train-pass1
+dev_runs:
+  - runs/synth-v2-teacher-qwen38-dev-pass1
+prepared_dir: data/synth_qwen38_thinking_sft_v2_pass1
+output_dir: runs/lora_v2_r16_attn_lr2e5_tw025
+merged_output_dir: model_checkpoints/Qwen3-1.7B-LoRA-V2-r16-attn-lr2e5-tw025
+
+seed: 42
+thinking: true
+max_length: 16384
+max_steps_per_turn: 12
+max_tool_errors_per_case: 0
+max_trajectories_per_case: 1
+require_thinking: true
+# Reject tool calls on empty-GT miss_func/miss_param turns so the student stops and clarifies cleanly.
+enforce_irrelevance: true
+overlap_ngram_words: 13
+# Downweight interior teacher reasoning tokens so 1.7B preserves native CoT depth while absorbing tool-calling gains.
+think_loss_weight: 0.25
+
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+cuda_visible_devices: "0"
+learning_rate: 2.0e-5
+epochs: 1
+micro_batch_size: 1
+eval_batch_size: 1
+gradient_accumulation_steps: 16
+eval_steps: 13
+save_total_limit: 4

@@ -188,8 +188,10 @@ def select_cases(
     from bfcl_eval.utils import is_memory_prereq, load_dataset_entry, parse_test_category_argument
 
     from tool_use_aug.eval.local_chat import LocalChatHandler, register_local_models
+    from tool_use_aug.synth.registry import register_custom_envs
 
     register_local_models()
+    register_custom_envs()
     model = MODEL_CONFIG_MAPPING.get(config.model.bfcl_name)
     if model is None or not issubclass(cast(type, model.model_handler), (OSSHandler, LocalChatHandler)):
         raise ValueError(f"{config.model.bfcl_name!r} must name a registered local BFCL model")

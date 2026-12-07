@@ -1,0 +1,55 @@
+package: v1_base
+
+model_path: model_checkpoints/Qwen3-1.7B
+seed: 42
+thinking: true
+max_length: 20480
+require_thinking: true
+per_turn_thinking_filter: true
+mask_error_steps: true
+require_error_recovery: true
+max_tool_errors_per_case: 3
+
+dev_dataset_dir: data/synth_bfcl_v3/dev
+dev_runs:
+  - runs/synth-v3-teacher-qwen38-dev-pass1
+
+prepared_dir: ${packages.${package}.prepared_dir}
+train_dataset_dir: ${packages.${package}.dataset_dir}
+train_runs: ${packages.${package}.runs}
+max_trajectories_per_case: ${packages.${package}.max_trajectories}
+
+packages:
+  v1_base:
+    prepared_dir: data/synth_v1_student_base_p123_20k
+    dataset_dir: data/synth_bfcl/train
+    max_trajectories: 3
+    runs:
+      - runs/synth-v1-student-base-anchor
+      - runs/synth-v1-student-base-t06-p2
+      - runs/synth-v1-student-base-t06-p3
+  v2_train:
+    prepared_dir: data/synth_v2_student_r2_star_20k
+    dataset_dir: data/synth_bfcl_v2/train
+    max_trajectories: 1
+    runs:
+      - runs/synth-v2-train-student-w2r64-p1
+  v3_train:
+    prepared_dir: data/synth_v3_student_r2_train_20k
+    dataset_dir: data/synth_bfcl_v3/train
+    max_trajectories: 1
+    runs:
+      - runs/synth-v3-train-student-w2full1e5-p1
+  v3_expand:
+    prepared_dir: data/synth_v3_student_r2_expand_20k
+    dataset_dir: data/synth_bfcl_v3_expand/train
+    max_trajectories: 1
+    runs:
+      - runs/synth-v3-expand-student-w2r64-p1
+  v3_obstacle:
+    prepared_dir: data/synth_v3_student_r2_obstacle_20k
+    dataset_dir: data/synth_bfcl_v3_obstacle/train
+    max_trajectories: 2
+    runs:
+      - runs/synth-v3-obstacle-student-w2full1e5-p1
+      - runs/synth-v3-obstacle-student-w2r64-p1

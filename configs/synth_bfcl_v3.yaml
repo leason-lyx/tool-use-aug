@@ -1,0 +1,29 @@
+output_dir: data/synth_bfcl_v3
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+seed: 3619
+new_train_primary_weight: 2
+splits:
+  train: {base: 240, miss_func: 170, miss_param: 170, long_context: 140}
+  dev: {base: 24, miss_func: 20, miss_param: 20, long_context: 16}
+acceptance:
+  turns: [4, 6]
+  visible_tools: [25, 42]
+  long_context_peak_tokens: [8000, 14500]
+archive_records:
+  LibraryAPI: 59
+  NoteVaultAPI: 86
+  CalendarAPI: 52
+  OrderHubAPI: 64
+  ProjectBoardAPI: 46
+  SmartHomeAPI: 56
+  ClinicAPI: 68
+  WarehouseAPI: 64
+  RepoWorkspaceAPI: 62
+  LedgerCalcAPI: 55
+  TeamChatAPI: 68
+  ItineraryDeskAPI: 58
+  LabRigAPI: 62
+  IncidentDeskAPI: 55
+  ComputeGridAPI: 49
+  BoxOfficeAPI: 63
+  CampusLabAPI: 65

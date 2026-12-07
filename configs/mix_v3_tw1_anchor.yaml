@@ -1,0 +1,30 @@
+output_dir: data/sft_v3_tw1_anchor
+seed: 42
+deduplicate: true
+validation_source:
+  - data/synth_v3_teacher_p1_clean_20k/validation.jsonl
+train_inputs:
+  - name: v3_train_clean
+    path: data/synth_v3_teacher_p1_clean_20k/train.jsonl
+    think_weight_override: 1.0
+  - name: v3_expand_masked
+    path: data/synth_v3_expand_masked_20k/train.jsonl
+    think_weight_override: 1.0
+  - name: v3_obstacle_masked
+    path: data/synth_v3_obstacle_masked_20k/train.jsonl
+    think_weight_override: 1.0
+  - name: v2_p12_clean
+    path: data/synth_v2_p12_20k/train.jsonl
+    think_weight_override: 1.0
+  - name: v1_clean
+    path: data/synth_qwen38_thinking_sft_v1_clean_masked/train.jsonl
+    think_weight_override: 1.0
+  - name: dagger_v2_recovery
+    path: data/synth_dagger_v2_recovery/train.jsonl
+    think_weight_override: 1.0
+  - name: v1_student_anchor
+    path: data/synth_v1_student_anchor_20k/train.jsonl
+    think_weight_override: 1.0
+  - name: v2_student_star_masked
+    path: data/synth_v2_star_masked_20k/train.jsonl
+    think_weight_override: 1.0

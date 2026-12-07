@@ -1,0 +1,24 @@
+output_dir: data/synth_bfcl_v2
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+seed: 1728
+splits:
+  train:
+    counts: {base: 88, miss_func: 68, miss_param: 68, long_context: 56}
+    visible_tools: [22, 36]
+  dev:
+    counts: {base: 16, miss_func: 14, miss_param: 14, long_context: 12}
+    visible_tools: [20, 32]
+acceptance:
+  turns: [4, 6]
+  min_multi_environment_fraction: 0.70
+  min_dependent_turn_fraction: 0.50
+  long_context_peak_tokens: [8000, 18000]
+archive_records:
+  LibraryAPI: 82
+  NoteVaultAPI: 109
+  CalendarAPI: 69
+  OrderHubAPI: 82
+  ProjectBoardAPI: 60
+  SmartHomeAPI: 70
+  ClinicAPI: 78
+  WarehouseAPI: 78

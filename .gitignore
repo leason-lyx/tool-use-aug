@@ -5,6 +5,10 @@ data/
 model_checkpoints/
 runs/
 outputs/
+*.jsonl
+*.pt
+*.safetensors
+*.log
 web/node_modules/
 web/dist/
 __pycache__/

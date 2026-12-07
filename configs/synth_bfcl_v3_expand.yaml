@@ -1,0 +1,17 @@
+output_dir: data/synth_bfcl_v3_expand
+tokenizer_path: model_checkpoints/Qwen3-1.7B
+seed: 7109
+counts: {base: 120, miss_func: 70, miss_param: 70, long_context: 60}
+four_env_every: 3
+obstacle_every: {base: 2, long_context: 3}
+archive_records:
+  BioBenchAPI: 64
+  ShipDockAPI: 64
+  EnergyGridAPI: 64
+  MediaStudioAPI: 64
+  LegalDocketAPI: 64
+acceptance:
+  turns: [4, 6]
+  visible_tools: [28, 44]
+  long_context_peak_tokens: [8000, 14500]
+  min_obstacle_cases: 60

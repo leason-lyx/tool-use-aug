@@ -1,0 +1,23 @@
+dataset_dir: data/synth_bfcl_v2/train
+student_runs:
+  - runs/synth-v2-student-v2tw025-s101
+  - runs/synth-v2-student-v2tw025-s102
+  - runs/synth-v2-student-v2tw025-s103
+  - runs/synth-v2-student-v2tw025-s104
+  - runs/synth-v2-student-base-s201
+  - runs/synth-v2-student-base-s202
+teacher_runs:
+  - runs/synth-v2-teacher-qwen38-train-pass1
+  - runs/synth-v2-teacher-qwen38-train-pass2
+output_path: data/synth_dagger_v2_recovery/train.jsonl
+report_path: data/synth_dagger_v2_recovery/report.json
+port: 8107
+model_path: model_checkpoints/Qwen3.8-27B
+student_model_path: model_checkpoints/Qwen3-1.7B
+max_cases: 250
+threads: 24
+max_recovery_steps: 8
+max_length: 16384
+mask_error_steps: true
+think_weight: 0.25
+request_timeout_seconds: 1800.0

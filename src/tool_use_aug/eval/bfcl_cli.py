@@ -47,13 +47,23 @@ def configure_data(directory: Path | None) -> Path:
     from bfcl_eval.constants import eval_config
 
     if directory is not None:
-        # BFCL 2026.3.23 has no data-directory flag. Set these before the CLI
-        # imports them so generation and scoring read the same dataset.
-        eval_config.PROMPT_PATH = directory
-        eval_config.POSSIBLE_ANSWER_PATH = directory / "possible_answer"
-        eval_config.MULTI_TURN_FUNC_DOC_PATH = directory / "multi_turn_func_doc"
-        eval_config.MEMORY_PREREQ_CONVERSATION_PATH = directory / "memory_prereq_conversation"
-        eval_config.FORMAT_SENSITIVITY_IDS_PATH = directory / f"{eval_config.VERSION_PREFIX}_format_sensitivity.json"
+        # BFCL 2026.3.23 has no data-directory flag. Update eval_config and any
+        # already-imported bfcl_eval modules that copied these constants via star-import.
+        overrides = {
+            "PROMPT_PATH": directory,
+            "POSSIBLE_ANSWER_PATH": directory / "possible_answer",
+            "MULTI_TURN_FUNC_DOC_PATH": directory / "multi_turn_func_doc",
+            "MEMORY_PREREQ_CONVERSATION_PATH": directory / "memory_prereq_conversation",
+            "FORMAT_SENSITIVITY_IDS_PATH": directory / f"{eval_config.VERSION_PREFIX}_format_sensitivity.json",
+        }
+        for attr, value in overrides.items():
+            setattr(eval_config, attr, value)
+        for name, module in list(sys.modules.items()):
+            if not name.startswith("bfcl_eval") or module is None:
+                continue
+            for attr, value in overrides.items():
+                if hasattr(module, attr):
+                    setattr(module, attr, value)
     return eval_config.PROMPT_PATH
 
 
@@ -94,16 +104,20 @@ def configure_score_summary() -> None:
 
 def main() -> None:
     """Run the official BFCL CLI with local compatibility patches."""
-    from tool_use_aug.eval.local_chat import register_local_models
-
     configure_logging()
-    register_local_models()
     if debug_seconds := os.environ.get("BFCL_DEBUG_STACK_SECONDS"):
         import faulthandler
 
         faulthandler.dump_traceback_later(int(debug_seconds), repeat=True)
+    # Configure external data paths before importing any module that star-imports eval_config.
     directory = os.environ.get("LOCAL_BFCL_DATA_DIR")
     configure_data(Path(directory) if directory else None)
+
+    from tool_use_aug.eval.local_chat import register_local_models
+    from tool_use_aug.synth.registry import register_custom_envs
+
+    register_local_models()
+    register_custom_envs()
     if sys.argv[1:2] == ["evaluate"]:
         configure_score_summary()
         configure_json_parser()
